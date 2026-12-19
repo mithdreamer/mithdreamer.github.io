@@ -30,6 +30,11 @@
   font-size: 28px;
   font-weight: bold;
 
+  flex-shrink: 0;
+  white-space: nowrap;
+
+  margin-right: 32px;
+
   color: var(--color-primary);
 }
 
@@ -40,7 +45,7 @@
 
   align-items: center;
 
-  gap: 32px;
+  gap: clamp(16px, 2vw, 32px);
 
   list-style: none;
 
@@ -50,6 +55,8 @@
 
 .nav-links a {
   font-size: 16px;
+
+  white-space: nowrap;
 
   color: var(--color-text-muted);
 
@@ -111,7 +118,7 @@
 
 /* MOBILE */
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
 
     .menu-toggle {
   display: flex;

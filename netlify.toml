@@ -1,0 +1,19 @@
+# Netlify yayın ayarları
+# Kök klasör doğrudan yayınlanır (build adımı yok).
+
+[build]
+  publish = "."
+
+# Varsayılan güvenlik başlıkları
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+# Görseller ve ikonlar: 1 hafta önbellek
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

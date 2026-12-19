@@ -4,6 +4,43 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:8f91bedf8c36 -->
+## 2026-12-19 16:47 - bc998f2 sonrasi
+- Branch: `main`
+- Eklendi: `404.html`
+- Eklendi: `assets/icons/favicon.svg`
+- Guncellendi: `components/navbar/navbar.css`
+- Guncellendi: `components/navbar/navbar.html`
+- Guncellendi: `games/Carkifelek/index.html`
+- Guncellendi: `games/Taskagitmakas/index.html`
+- Guncellendi: `games/tavla/index.html`
+- Guncellendi: `games/tetris/index.html`
+- Guncellendi: `games/zaratma/index.html`
+- Guncellendi: `index.html`
+- Eklendi: `netlify.toml`
+- Guncellendi: `pages/3d/index.html`
+- Guncellendi: `pages/3d/projeler/index.html`
+- Guncellendi: `pages/about/index.html`
+- Guncellendi: `pages/apps/index.html`
+- Guncellendi: `pages/arduino/egitimler.html`
+- Guncellendi: `pages/arduino/index.html`
+- Guncellendi: `pages/arduino/komponentler.html`
+- Guncellendi: `pages/arduino/projeler.html`
+- Guncellendi: `pages/blog/index.html`
+- Guncellendi: `pages/games/index.html`
+- Guncellendi: `pages/gumruk/faydali-linkler/index.html`
+- Guncellendi: `pages/gumruk/gtip/index.html`
+- Guncellendi: `pages/gumruk/hesaplama-araclari/index.html`
+- Guncellendi: `pages/gumruk/ihracat/index.html`
+- Guncellendi: `pages/gumruk/index.html`
+- Guncellendi: `pages/gumruk/ithalat/index.html`
+- Guncellendi: `pages/gumruk/mevzuat/index.html`
+- Guncellendi: `pages/gumruk/mevzuat/kanunlar.html`
+- Guncellendi: `pages/mini-capital-llm/index.html`
+- Guncellendi: `pages/store/index.html`
+- Eklendi: `robots.txt`
+- Eklendi: `sitemap.xml`
+
 <!-- AUTOLOG:63a9a83dabd3 -->
 ## 2026-07-05 23:27 - 262a68b sonrasi
 - Branch: `main`
