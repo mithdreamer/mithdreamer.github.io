@@ -5,17 +5,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Gümrük vergisi ve dış ticaret hesaplama araçları.">
+  <meta name="description" content="İthalat vergi hesaplayıcı: CIF kıymeti, gümrük vergisi ve KDV'yi yaklaşık olarak hesaplayın.">
 
-  <title>Hesaplama Araçları</title>
+  <title>Hesaplama Araçları | Korhan Onat Örs</title>
 
+  <!-- GLOBAL -->
   <link rel="stylesheet" href="/css/variables.css">
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/utilities.css">
   <link rel="stylesheet" href="/css/buttons.css">
+  <link rel="stylesheet" href="/css/heroes.css">
+  <link rel="stylesheet" href="/css/tables.css">
+  <link rel="stylesheet" href="/css/forms.css">
+  <link rel="stylesheet" href="/css/content.css">
+
+  <!-- PAGE -->
   <link rel="stylesheet" href="/css/gumruk.css">
 
+  <!-- COMPONENTS -->
   <link rel="stylesheet" href="/components/navbar/navbar.css">
   <link rel="stylesheet" href="/components/footer/footer.css">
 </head>
@@ -23,6 +31,8 @@
 <body>
 
 <div id="navbar"></div>
+
+<!-- HERO -->
 
 <section class="page-hero">
   <div class="container">
@@ -33,11 +43,118 @@
   </div>
 </section>
 
+<!-- VERGİ HESAPLAYICI -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">İthalat Vergi Hesaplayıcı</h2>
+
+    <form id="vergi-formu">
+
+      <div class="form-grid">
+
+        <div class="form-field">
+          <label class="form-label" for="fob">FOB Bedel (döviz)</label>
+          <input class="form-input" type="number" id="fob" min="0" step="0.01" placeholder="Örn. 10000" required>
+          <span class="form-hint">Faturadaki mal bedeli</span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="navlun">Navlun (döviz)</label>
+          <input class="form-input" type="number" id="navlun" min="0" step="0.01" placeholder="Örn. 800">
+          <span class="form-hint">Taşıma ücreti</span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="sigorta">Sigorta (döviz)</label>
+          <input class="form-input" type="number" id="sigorta" min="0" step="0.01" placeholder="Örn. 50">
+          <span class="form-hint">Nakliye sigortası</span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="kur">Döviz Kuru (TL)</label>
+          <input class="form-input" type="number" id="kur" min="0" step="0.0001" placeholder="Örn. 42.50" required>
+          <span class="form-hint">Beyanname tarihindeki kur</span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="gv-orani">Gümrük Vergisi Oranı (%)</label>
+          <input class="form-input" type="number" id="gv-orani" min="0" step="0.1" value="0">
+          <span class="form-hint">GTİP ve menşeye göre</span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="kdv-orani">KDV Oranı (%)</label>
+          <input class="form-input" type="number" id="kdv-orani" min="0" step="1" value="20">
+          <span class="form-hint">Genel oran %20</span>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Hesapla</button>
+        <button type="reset" class="btn btn-outline">Temizle</button>
+      </div>
+
+    </form>
+
+  </div>
+</section>
+
+<!-- SONUÇ (JavaScript doldurana kadar gizli) -->
+
+<section class="section hidden" id="sonuc">
+  <div class="container">
+
+    <h2 class="section-heading">Sonuç</h2>
+
+    <div class="table-wrapper">
+      <table class="table table-striped">
+        <tbody>
+          <tr><td>CIF Bedel (döviz)</td><td id="sonuc-cif">-</td></tr>
+          <tr><td>Gümrük Kıymeti (TL)</td><td id="sonuc-kiymet">-</td></tr>
+          <tr><td>Gümrük Vergisi</td><td id="sonuc-gv">-</td></tr>
+          <tr><td>KDV Matrahı</td><td id="sonuc-matrah">-</td></tr>
+          <tr><td>KDV</td><td id="sonuc-kdv">-</td></tr>
+          <tr><td><strong>Toplam Vergi</strong></td><td><strong id="sonuc-toplam">-</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- NASIL HESAPLANIR -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">Nasıl Hesaplanır?</h2>
+
+    <ol class="steps">
+      <li><strong>CIF</strong>FOB + Navlun + Sigorta</li>
+      <li><strong>Gümrük Kıymeti</strong>CIF × Döviz kuru</li>
+      <li><strong>Gümrük Vergisi</strong>Gümrük kıymeti × GV oranı</li>
+      <li><strong>KDV</strong>(Gümrük kıymeti + GV) × KDV oranı</li>
+    </ol>
+
+    <p class="info-note mt-lg">
+      Bu araç basitleştirilmiş, yaklaşık bir hesap yapar. İlave gümrük vergisi,
+      ÖTV, damga vergisi, KKDF ve yurt içi masraflar (ardiye, liman vb.) dahil
+      değildir. Kesin tutar için gümrük müşavirinize danışın.
+    </p>
+
+  </div>
+</section>
+
 <div id="footer"></div>
 
 <script src="/js/theme.js"></script>
 <script src="/components/navbar/navbar.js"></script>
 <script src="/components/footer/footer.js"></script>
+<script src="/js/gumruk-hesaplama.js"></script>
 
 </body>
+
 </html>

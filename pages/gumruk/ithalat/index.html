@@ -5,17 +5,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="İthalat süreçleri ve prosedürleri hakkında bilgiler.">
+  <meta name="description" content="İthalat süreci adım adım: GTİP tespiti, belgeler, gümrük beyannamesi, muayene hatları ve ithalatta ödenen vergiler.">
 
-  <title>İthalat</title>
+  <title>İthalat | Korhan Onat Örs</title>
 
+  <!-- GLOBAL -->
   <link rel="stylesheet" href="/css/variables.css">
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/utilities.css">
   <link rel="stylesheet" href="/css/buttons.css">
+  <link rel="stylesheet" href="/css/heroes.css">
+  <link rel="stylesheet" href="/css/tables.css">
+  <link rel="stylesheet" href="/css/content.css">
+  <link rel="stylesheet" href="/components/cards/card.css">
+
+  <!-- PAGE -->
   <link rel="stylesheet" href="/css/gumruk.css">
 
+  <!-- COMPONENTS -->
   <link rel="stylesheet" href="/components/navbar/navbar.css">
   <link rel="stylesheet" href="/components/footer/footer.css">
 </head>
@@ -24,11 +32,217 @@
 
 <div id="navbar"></div>
 
+<!-- HERO -->
+
 <section class="page-hero">
   <div class="container">
     <h1 class="page-title">İthalat Süreçleri</h1>
     <p class="page-description">
       İthalat operasyonları, süreçler ve uygulama örnekleri.
+    </p>
+  </div>
+</section>
+
+<!-- SÜREÇ -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">İthalat Süreci Adım Adım</h2>
+
+    <ol class="steps">
+      <li>
+        <strong>GTİP Tespiti</strong>
+        Eşyanın 12 haneli GTİP kodu belirlenir. Vergi oranları ve uygulanacak
+        önlemler bu koda göre ortaya çıkar.
+      </li>
+      <li>
+        <strong>Mevzuat Kontrolü</strong>
+        Eşyanın ithalat rejimindeki durumu incelenir: izin, uygunluk denetimi
+        (TAREKS), gözetim veya ek mali yükümlülük olup olmadığı kontrol edilir.
+      </li>
+      <li>
+        <strong>Belgelerin Hazırlanması</strong>
+        Fatura, taşıma belgesi, çeki listesi ve gerekiyorsa menşe / dolaşım
+        belgesi tedarikçiden temin edilir.
+      </li>
+      <li>
+        <strong>Gümrük Beyannamesi</strong>
+        Beyanname BİLGE sistemi üzerinden, genellikle bir gümrük müşaviri
+        aracılığıyla elektronik olarak verilir.
+      </li>
+      <li>
+        <strong>Muayene ve Kontrol</strong>
+        Beyanname risk analizine göre bir hatta yönlenir; belge kontrolü ve
+        gerekirse fiziki muayene yapılır.
+      </li>
+      <li>
+        <strong>Vergiler ve Serbest Dolaşım</strong>
+        Vergiler ödenir, eşya serbest dolaşıma girer ve gümrükten çekilir.
+      </li>
+    </ol>
+
+  </div>
+</section>
+
+<!-- MUAYENE HATLARI -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">Muayene Hatları</h2>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-content">
+          <div class="badge-row"><span class="badge badge-primary">Yeşil Hat</span></div>
+          <p class="card-description">
+            Belge kontrolü ve fiziki muayene yapılmadan işlem tamamlanır.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <div class="badge-row"><span class="badge badge-primary">Sarı Hat</span></div>
+          <p class="card-description">
+            Belgeler kontrol edilir, fiziki muayene yapılmaz.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <div class="badge-row"><span class="badge badge-primary">Kırmızı Hat</span></div>
+          <p class="card-description">
+            Belge kontrolüne ek olarak eşyanın fiziki muayenesi yapılır.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <div class="badge-row"><span class="badge badge-primary">Mavi Hat</span></div>
+          <p class="card-description">
+            Onaylanmış kişi statüsündeki firmalar için; kontroller işlem
+            sonrasında yapılır.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- VERGİLER -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">İthalatta Ödenen Vergiler</h2>
+
+    <div class="table-wrapper">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>Vergi</th>
+            <th>Ne Zaman Uygulanır?</th>
+            <th>Hesaplama Esası</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gümrük Vergisi (GV)</td>
+            <td>GTİP ve menşe ülkeye göre</td>
+            <td>Gümrük kıymeti (CIF) × oran</td>
+          </tr>
+          <tr>
+            <td>İlave Gümrük Vergisi (İGV)</td>
+            <td>Belirli ürün ve menşelerde</td>
+            <td>Gümrük kıymeti × oran</td>
+          </tr>
+          <tr>
+            <td>Özel Tüketim Vergisi (ÖTV)</td>
+            <td>Otomobil, akaryakıt, tütün, alkol vb.</td>
+            <td>Ürün grubuna göre oran veya maktu tutar</td>
+          </tr>
+          <tr>
+            <td>Katma Değer Vergisi (KDV)</td>
+            <td>Hemen her ithalatta</td>
+            <td>(Gümrük kıymeti + GV + diğer vergi ve masraflar) × oran</td>
+          </tr>
+          <tr>
+            <td>Damga Vergisi</td>
+            <td>Her beyannamede</td>
+            <td>Beyanname başına maktu tutar</td>
+          </tr>
+          <tr>
+            <td>KKDF</td>
+            <td>Vadeli ve kabul kredili ödemelerde</td>
+            <td>Kıymet × oran</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- BELGELER -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">Temel Belgeler</h2>
+
+    <div class="table-wrapper">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>Belge</th>
+            <th>Açıklama</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ticari Fatura</td>
+            <td>Eşyanın bedelini, miktarını ve teslim şeklini gösterir.</td>
+          </tr>
+          <tr>
+            <td>Taşıma Belgesi</td>
+            <td>Deniz yolunda konşimento (B/L), kara yolunda CMR, hava yolunda AWB.</td>
+          </tr>
+          <tr>
+            <td>Çeki Listesi</td>
+            <td>Kap adedi, ağırlık ve ambalaj bilgilerini içerir.</td>
+          </tr>
+          <tr>
+            <td>A.TR / EUR.1 / Menşe Şahadetnamesi</td>
+            <td>Tercihli vergi uygulaması veya menşe tespiti için kullanılır.</td>
+          </tr>
+          <tr>
+            <td>İzin / Uygunluk Belgeleri</td>
+            <td>Ürüne göre TAREKS, sağlık, tarım veya TSE gibi kurumlardan alınır.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- UYARI -->
+
+<section class="section">
+  <div class="container">
+    <p class="info-note">
+      Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır. Oranlar ve uygulamalar
+      sık değiştiği için işlem öncesinde güncel mevzuatı kontrol edin.
+      Vergi tutarlarını kabaca görmek için
+      <a href="/pages/gumruk/hesaplama-araclari/">Hesaplama Araçları</a>
+      sayfasını kullanabilirsiniz.
     </p>
   </div>
 </section>
@@ -40,4 +254,5 @@
 <script src="/components/footer/footer.js"></script>
 
 </body>
+
 </html>

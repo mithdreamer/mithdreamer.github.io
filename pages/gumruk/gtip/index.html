@@ -5,17 +5,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="GTİP (Gümrük Tarife İstatistik Pozisyonu) rehberi.">
+  <meta name="description" content="GTİP rehberi: 12 haneli kodun yapısı, örnek ürünler ve sınıflandırmada kullanılan Genel Yorum Kuralları.">
 
-  <title>GTİP Rehberi</title>
+  <title>GTİP Rehberi | Korhan Onat Örs</title>
 
+  <!-- GLOBAL -->
   <link rel="stylesheet" href="/css/variables.css">
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/utilities.css">
   <link rel="stylesheet" href="/css/buttons.css">
+  <link rel="stylesheet" href="/css/heroes.css">
+  <link rel="stylesheet" href="/css/tables.css">
+  <link rel="stylesheet" href="/css/content.css">
+  <link rel="stylesheet" href="/components/cards/card.css">
+
+  <!-- PAGE -->
   <link rel="stylesheet" href="/css/gumruk.css">
 
+  <!-- COMPONENTS -->
   <link rel="stylesheet" href="/components/navbar/navbar.css">
   <link rel="stylesheet" href="/components/footer/footer.css">
 </head>
@@ -23,6 +31,8 @@
 <body>
 
 <div id="navbar"></div>
+
+<!-- HERO -->
 
 <section class="page-hero">
   <div class="container">
@@ -33,6 +43,170 @@
   </div>
 </section>
 
+<!-- GTİP NEDİR -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">GTİP Nedir?</h2>
+
+    <p class="info-note">
+      GTİP (Gümrük Tarife İstatistik Pozisyonu), dış ticarete konu her eşyaya
+      verilen 12 haneli koddur. Vergi oranları, ithalat ve ihracat rejimindeki
+      önlemler ve istatistikler bu koda göre belirlenir.
+    </p>
+
+  </div>
+</section>
+
+<!-- KODUN YAPISI -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">12 Haneli Kodun Yapısı</h2>
+
+    <div class="table-wrapper">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>Haneler</th>
+            <th>Adı</th>
+            <th>Kapsam</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1–2</td>
+            <td>Fasıl</td>
+            <td rowspan="3">Armonize Sistem (HS) – dünya genelinde ortak</td>
+          </tr>
+          <tr>
+            <td>3–4</td>
+            <td>Pozisyon</td>
+          </tr>
+          <tr>
+            <td>5–6</td>
+            <td>Alt pozisyon</td>
+          </tr>
+          <tr>
+            <td>7–8</td>
+            <td>Kombine Nomenklatür (KN)</td>
+            <td>Avrupa Birliği ile ortak</td>
+          </tr>
+          <tr>
+            <td>9–12</td>
+            <td>Ulusal pozisyon</td>
+            <td>Türkiye'ye özgü</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ÖRNEKLER -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">Örnek Ürünler (6 Haneli HS Kodu)</h2>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-content">
+          <div class="badge-row"><span class="badge badge-primary">0901.21</span></div>
+          <h3 class="card-title">Kavrulmuş Kahve</h3>
+          <p class="card-description">Fasıl 09: Kahve, çay, paraguay çayı ve baharat.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <div class="badge-row"><span class="badge badge-primary">6109.10</span></div>
+          <h3 class="card-title">Pamuklu Tişört</h3>
+          <p class="card-description">Fasıl 61: Örme giyim eşyası ve aksesuarları.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <div class="badge-row"><span class="badge badge-primary">8471.30</span></div>
+          <h3 class="card-title">Dizüstü Bilgisayar</h3>
+          <p class="card-description">Fasıl 84: Makineler ve mekanik cihazlar.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="info-note mt-lg">
+      Kalan 6 hane (KN ve ulusal pozisyon) ürünün detayına göre değişir. Tam kodu
+      her zaman güncel Türk Gümrük Tarife Cetvelinden kontrol edin.
+    </p>
+
+  </div>
+</section>
+
+<!-- GENEL YORUM KURALLARI -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">Genel Yorum Kuralları (GYK)</h2>
+
+    <ol class="steps">
+      <li>
+        <strong>GYK 1</strong>
+        Sınıflandırma, bölüm ve fasıl başlıklarına göre değil; pozisyon metinleri
+        ve notlara göre yapılır.
+      </li>
+      <li>
+        <strong>GYK 2</strong>
+        (a) Eksik, bitmemiş veya sökülmüş eşya, tamamlanmış eşya gibi
+        sınıflandırılabilir. (b) Karışımlar ve bileşik eşya bu kurala göre ele alınır.
+      </li>
+      <li>
+        <strong>GYK 3</strong>
+        Birden fazla pozisyon mümkünse: (a) en özel tanım, (b) esas karakter,
+        (c) numara sırasına göre en son pozisyon.
+      </li>
+      <li>
+        <strong>GYK 4</strong>
+        Hiçbir pozisyona girmeyen eşya, en çok benzediği eşyanın pozisyonunda
+        sınıflandırılır.
+      </li>
+      <li>
+        <strong>GYK 5</strong>
+        Eşyaya özel kutu, kılıf ve ambalajlar belirli koşullarda eşyayla birlikte
+        sınıflandırılır.
+      </li>
+      <li>
+        <strong>GYK 6</strong>
+        Alt pozisyon düzeyindeki sınıflandırma, aynı kuralların alt pozisyon
+        metinlerine uygulanmasıyla yapılır.
+      </li>
+    </ol>
+
+  </div>
+</section>
+
+<!-- BTB -->
+
+<section class="section">
+  <div class="container">
+    <div class="cta-box">
+      <h2 class="section-heading">Emin değil misiniz?</h2>
+      <p>
+        Bir ürünün GTİP'inden emin olamadığınızda Ticaret Bakanlığından
+        Bağlayıcı Tarife Bilgisi (BTB) talep edebilirsiniz.
+      </p>
+      <a href="/pages/gumruk/faydali-linkler/" class="btn btn-primary">Faydalı Linkler</a>
+    </div>
+  </div>
+</section>
+
 <div id="footer"></div>
 
 <script src="/js/theme.js"></script>
@@ -40,4 +214,5 @@
 <script src="/components/footer/footer.js"></script>
 
 </body>
+
 </html>

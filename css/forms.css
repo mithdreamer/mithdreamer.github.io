@@ -1,0 +1,62 @@
+/* FORM SYSTEM
+   Sitedeki tüm formlar için ortak stiller.
+   Kullanım: <div class="form-grid"> içinde <div class="form-field"> ...  */
+
+.form-grid {
+  display: grid;
+
+  /* Her sütun en az 220px; sığdığı kadar yan yana dizilir */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+
+  color: var(--color-text-muted);
+}
+
+.form-input {
+  padding: 12px 14px;
+
+  font-size: 16px;
+
+  color: var(--color-text);
+  background-color: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  transition: border-color var(--transition-fast);
+}
+
+/* Kutuya tıklanınca (odaklanınca) kenarlık ana renge döner */
+.form-input:focus {
+  outline: none;
+
+  border-color: var(--color-primary);
+}
+
+.form-hint {
+  font-size: 13px;
+
+  color: var(--color-text-muted);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 24px;
+}

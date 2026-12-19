@@ -5,17 +5,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="İhracat süreçleri ve prosedürleri hakkında bilgiler.">
+  <meta name="description" content="İhracat süreci adım adım: ihracatçı birliği üyeliği, belgeler, Incoterms teslim şekilleri ve menşe belgeleri.">
 
-  <title>İhracat</title>
+  <title>İhracat | Korhan Onat Örs</title>
 
+  <!-- GLOBAL -->
   <link rel="stylesheet" href="/css/variables.css">
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/utilities.css">
   <link rel="stylesheet" href="/css/buttons.css">
+  <link rel="stylesheet" href="/css/heroes.css">
+  <link rel="stylesheet" href="/css/tables.css">
+  <link rel="stylesheet" href="/css/content.css">
+  <link rel="stylesheet" href="/components/cards/card.css">
+
+  <!-- PAGE -->
   <link rel="stylesheet" href="/css/gumruk.css">
 
+  <!-- COMPONENTS -->
   <link rel="stylesheet" href="/components/navbar/navbar.css">
   <link rel="stylesheet" href="/components/footer/footer.css">
 </head>
@@ -24,11 +32,167 @@
 
 <div id="navbar"></div>
 
+<!-- HERO -->
+
 <section class="page-hero">
   <div class="container">
     <h1 class="page-title">İhracat Süreçleri</h1>
     <p class="page-description">
       İhracat operasyonları, süreçler ve uygulama örnekleri.
+    </p>
+  </div>
+</section>
+
+<!-- SÜREÇ -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">İhracat Süreci Adım Adım</h2>
+
+    <ol class="steps">
+      <li>
+        <strong>Sipariş ve Teslim Şekli</strong>
+        Alıcıyla fiyat, ödeme şekli ve Incoterms teslim şekli üzerinde anlaşılır.
+      </li>
+      <li>
+        <strong>Ürün Kontrolü</strong>
+        GTİP belirlenir; ürünün yasak, kayda bağlı veya izne tabi olup olmadığı
+        kontrol edilir.
+      </li>
+      <li>
+        <strong>İhracatçı Birliği</strong>
+        İhracat yapabilmek için ilgili sektörün ihracatçı birliğine üye olunur.
+      </li>
+      <li>
+        <strong>Belgeler</strong>
+        Fatura, çeki listesi ve gerekiyorsa A.TR, EUR.1 veya menşe şahadetnamesi
+        hazırlanır.
+      </li>
+      <li>
+        <strong>Gümrük Beyannamesi</strong>
+        Beyanname BİLGE sisteminde verilir, risk analizine göre kontrol yapılır.
+      </li>
+      <li>
+        <strong>Fiili İhracat</strong>
+        Eşya ülkeden çıkar, beyanname kapanır; ihracatçı KDV iadesi talep edebilir.
+      </li>
+    </ol>
+
+  </div>
+</section>
+
+<!-- INCOTERMS -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">Sık Kullanılan Incoterms 2020 Teslim Şekilleri</h2>
+
+    <div class="table-wrapper">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>Kod</th>
+            <th>Açılımı</th>
+            <th>Satıcının Sorumluluğu Nerede Biter?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>EXW</td>
+            <td>Ex Works</td>
+            <td>Malı kendi tesisinde alıcıya hazır ettiğinde.</td>
+          </tr>
+          <tr>
+            <td>FCA</td>
+            <td>Free Carrier</td>
+            <td>Malı ihracat işlemleri yapılmış olarak alıcının taşıyıcısına teslim ettiğinde.</td>
+          </tr>
+          <tr>
+            <td>FOB</td>
+            <td>Free On Board</td>
+            <td>Mal yükleme limanında gemiye yüklendiğinde (yalnız deniz yolu).</td>
+          </tr>
+          <tr>
+            <td>CFR</td>
+            <td>Cost and Freight</td>
+            <td>Mal gemiye yüklendiğinde; navlunu satıcı öder (yalnız deniz yolu).</td>
+          </tr>
+          <tr>
+            <td>CIF</td>
+            <td>Cost, Insurance and Freight</td>
+            <td>CFR'ye ek olarak sigortayı da satıcı yaptırır (yalnız deniz yolu).</td>
+          </tr>
+          <tr>
+            <td>DAP</td>
+            <td>Delivered at Place</td>
+            <td>Mal varış yerinde, boşaltılmaya hazır halde alıcıya sunulduğunda.</td>
+          </tr>
+          <tr>
+            <td>DDP</td>
+            <td>Delivered Duty Paid</td>
+            <td>Mal, ithalat vergileri de ödenmiş olarak varış yerinde teslim edildiğinde.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- MENŞE BELGELERİ -->
+
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-heading">Menşe ve Dolaşım Belgeleri</h2>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-content">
+          <h3 class="card-title">A.TR</h3>
+          <p class="card-description">
+            Gümrük Birliği kapsamında AB ile ticarette, sanayi ürünlerinin serbest
+            dolaşımda olduğunu gösteren dolaşım belgesi.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <h3 class="card-title">EUR.1 / EUR-MED</h3>
+          <p class="card-description">
+            Serbest ticaret anlaşması olan ülkelere ihracatta tercihli
+            (indirimli) vergi için kullanılan menşe belgeleri.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <h3 class="card-title">Menşe Şahadetnamesi</h3>
+          <p class="card-description">
+            Eşyanın hangi ülke menşeli olduğunu gösteren genel belge; ticaret ve
+            sanayi odalarından alınır.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- UYARI -->
+
+<section class="section">
+  <div class="container">
+    <p class="info-note">
+      Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır. İşlem öncesinde güncel
+      mevzuatı ve alıcı ülkenin kurallarını kontrol edin. Resmi bağlantılar için
+      <a href="/pages/gumruk/faydali-linkler/">Faydalı Linkler</a> sayfasına bakabilirsiniz.
     </p>
   </div>
 </section>
@@ -40,4 +204,5 @@
 <script src="/components/footer/footer.js"></script>
 
 </body>
+
 </html>

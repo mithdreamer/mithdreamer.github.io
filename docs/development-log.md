@@ -4,6 +4,29 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:dfe0177e57c1 -->
+## 2026-12-19 20:33 - b884efd sonrasi
+- Branch: `main`
+- Guncellendi: `css/3d.css`
+- Guncellendi: `css/arduino.css`
+- Eklendi: `css/content.css`
+- Eklendi: `css/forms.css`
+- Eklendi: `js/gumruk-hesaplama.js`
+- Guncellendi: `pages/3d/3D_magaza/index.html`
+- Guncellendi: `pages/3d/baskilar/index.html`
+- Guncellendi: `pages/3d/hizmetler/index.html`
+- Guncellendi: `pages/3d/modeller/index.html`
+- Guncellendi: `pages/3d/projeler/index.html`
+- Guncellendi: `pages/3d/yazicilar/index.html`
+- Guncellendi: `pages/apps/index.html`
+- Guncellendi: `pages/arduino/index.html`
+- Guncellendi: `pages/blog/index.html`
+- Guncellendi: `pages/gumruk/gtip/index.html`
+- Guncellendi: `pages/gumruk/hesaplama-araclari/index.html`
+- Guncellendi: `pages/gumruk/ihracat/index.html`
+- Guncellendi: `pages/gumruk/ithalat/index.html`
+- Guncellendi: `pages/store/index.html`
+
 <!-- AUTOLOG:d6e2f3e27fa7 -->
 ## 2026-12-19 19:02 - b34bd87 sonrasi
 - Branch: `main`
