@@ -4,6 +4,14 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:ee0194637799 -->
+## 2026-12-19 21:55 - 58aebae sonrasi
+- Branch: `main`
+- Guncellendi: `pages/3d/projeler/index.html`
+- Guncellendi: `pages/gumruk/faydali-linkler/index.html`
+- Guncellendi: `pages/gumruk/mevzuat/index.html`
+- Guncellendi: `pages/gumruk/mevzuat/kanunlar.html`
+
 <!-- AUTOLOG:dfe0177e57c1 -->
 ## 2026-12-19 20:33 - b884efd sonrasi
 - Branch: `main`
