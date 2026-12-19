@@ -137,7 +137,9 @@
 
   display: grid;
 
-  grid-template-columns: repeat(5, 1fr);
+  /* Sütun sayısı ekran genişliğine göre otomatik:
+     her kutu en az 150px, sığmayan alt satıra iner */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 
   gap: 24px;
 
@@ -283,6 +285,11 @@
 
   .quick-link-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Telefonda dar kutulara sığsın diye widget başlıkları küçülür */
+  .widget-header h3 {
+    font-size: 20px;
   }
 
   .hero-bg-text {
