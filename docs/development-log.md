@@ -4,6 +4,12 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:93513ddf2d67 -->
+## 2026-12-19 23:23 - 43b624c sonrasi
+- Branch: `main`
+- Eklendi: `assets/images/projects/klikgitar/klikgitar.jpg`
+- Guncellendi: `pages/games/index.html`
+
 <!-- AUTOLOG:3e27a79b1f66 -->
 ## 2026-12-19 23:19 - 2c7383b sonrasi
 - Branch: `main`
