@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /pages/test.html
 
-Sitemap: https://korhanors.netlify.app/sitemap.xml
+Sitemap: https://mithdreamer.github.io/sitemap.xml

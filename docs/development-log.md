@@ -4,6 +4,20 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:7e2e45c903b8 -->
+## 2026-12-19 23:38 - 8ffebf7 sonrasi
+- Branch: `main`
+- Eklendi: `.nojekyll`
+- Yeniden adlandirildi: `games/Carkifelek/app.js` -> `games/carkifelek/app.js`
+- Yeniden adlandirildi: `games/Carkifelek/index.html` -> `games/carkifelek/index.html`
+- Yeniden adlandirildi: `games/Carkifelek/style.css` -> `games/carkifelek/style.css`
+- Yeniden adlandirildi: `games/Taskagitmakas/app.js` -> `games/taskagitmakas/app.js`
+- Yeniden adlandirildi: `games/Taskagitmakas/index.html` -> `games/taskagitmakas/index.html`
+- Yeniden adlandirildi: `games/Taskagitmakas/style.css` -> `games/taskagitmakas/style.css`
+- Guncellendi: `index.html`
+- Guncellendi: `robots.txt`
+- Guncellendi: `sitemap.xml`
+
 <!-- AUTOLOG:93513ddf2d67 -->
 ## 2026-12-19 23:23 - 43b624c sonrasi
 - Branch: `main`
