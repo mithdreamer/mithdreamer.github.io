@@ -4,6 +4,14 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:48397c793ca6 -->
+## 2026-12-19 22:22 - 14b6081 sonrasi
+- Branch: `main`
+- Eklendi: `assets/images/projects/harfkapan/harfkapan.jpg`
+- Eklendi: `assets/images/projects/klikkod/klikkod.jpg`
+- Eklendi: `assets/images/projects/made3d/made3d-home.jpg`
+- Guncellendi: `index.html`
+
 <!-- AUTOLOG:59a858c54e67 -->
 ## 2026-12-19 22:18 - 319f6ed sonrasi
 - Branch: `main`
