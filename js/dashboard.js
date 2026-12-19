@@ -52,7 +52,7 @@ async function updateAiNewsWidget() {
   try {
 
     const response = await fetch(
-      "https://ainews-system.netlify.app/data/stats/latest-statistics.json"
+      "https://mithdreamer.github.io/ai-news-system/data/stats/latest-statistics.json"
     );
 
     const data = await response.json();
