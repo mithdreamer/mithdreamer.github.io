@@ -4,6 +4,18 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:57bc47a78670 -->
+## 2026-12-19 16:52 - 891a043 sonrasi
+- Branch: `main`
+- Guncellendi: `css/3d.css`
+- Guncellendi: `pages/3d/3D_magaza/index.html`
+- Guncellendi: `pages/3d/baskilar/index.html`
+- Guncellendi: `pages/3d/hizmetler/index.html`
+- Guncellendi: `pages/3d/index.html`
+- Guncellendi: `pages/3d/modeller/index.html`
+- Guncellendi: `pages/3d/yazicilar/index.html`
+- Guncellendi: `sitemap.xml`
+
 <!-- AUTOLOG:8f91bedf8c36 -->
 ## 2026-12-19 16:47 - bc998f2 sonrasi
 - Branch: `main`
