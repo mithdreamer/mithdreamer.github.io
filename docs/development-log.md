@@ -4,6 +4,12 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:faeeb44833cc -->
+## 2026-12-20 19:47 - e39b533 sonrasi
+- Branch: `main`
+- Guncellendi: `pages/games/index.html`
+- Guncellendi: `sitemap.xml`
+
 <!-- AUTOLOG:7e2e45c903b8 -->
 ## 2026-12-19 23:38 - 8ffebf7 sonrasi
 - Branch: `main`
