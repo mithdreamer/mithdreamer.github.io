@@ -462,9 +462,18 @@ body.dokunmatik #ipucu {
 
   .alt { font-size: 14px; }
 
-  body.dokunmatik #ipucu { bottom: 6px; }
+  /* ipucu: sağdaki boş alanda, tuşların üstünde */
 
-  body.dokunmatik #tuslar .dg { flex: 0 0 72px; }
+  body.dokunmatik #ipucu {
+    left: auto;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: 92px;
+    width: 196px;
+    white-space: normal;
+    transform: none;
+  }
+
+  body.dokunmatik #tuslar .dg { flex: 0 0 60px; }
 
   body.dokunmatik #tuslar [data-is="cevir"] { margin-left: auto; }
 

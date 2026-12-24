@@ -91,7 +91,8 @@ const SATIR_ADI = ["", "", "İkili", "Üçlü", "Tetris!"];
 
 const OLAYLAR = {
 
-  dogdu: p => Sahne.dogdu(p),
+  // yeni parça gelince hızlı indirme biter: tuş basılı kalsa da yeni parça uçup gitmez
+  dogdu: p => { birakTus("in"); Sahne.dogdu(p); },
 
   kaydi: () => Ses.kay(),
 
@@ -227,7 +228,7 @@ const KOMUT = {
 
 /* Basılı tutunca tekrar eden komutlar: [ilk bekleme, sonraki aralık] saniye */
 
-const TEKRAR = { sol: [0.17, 0.04], sag: [0.17, 0.04], in: [0.04, 0.04] };
+const TEKRAR = { sol: [0.17, 0.04], sag: [0.17, 0.04], in: [0.18, 0.06] };
 
 const basili = new Map();
 
