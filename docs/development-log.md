@@ -4,6 +4,19 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:2475d21dc27b -->
+## 2026-12-24 21:54 - 0d2d70e sonrasi
+- Branch: `main`
+- Eklendi: `assets/images/projects/carkifelek/carkifelek.jpg`
+- Guncellendi: `games/carkifelek/app.js`
+- Eklendi: `games/carkifelek/cark.js`
+- Guncellendi: `games/carkifelek/index.html`
+- Eklendi: `games/carkifelek/ses.js`
+- Eklendi: `games/carkifelek/sorular.js`
+- Guncellendi: `games/carkifelek/style.css`
+- Guncellendi: `pages/games/index.html`
+- Guncellendi: `sitemap.xml`
+
 <!-- AUTOLOG:231345bb0b8d -->
 ## 2026-12-24 14:57 - 7468f1f sonrasi
 - Branch: `main`

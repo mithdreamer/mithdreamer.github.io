@@ -6,18 +6,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Tarayıcıda oynanabilen Çarkıfelek oyunu.">
+  <meta name="description" content="Çarkı çevir, konunu seç, soruyu bil, puanı kap. Tarayıcıda oynanan 10 soruluk Türkçe bilgi yarışması. Telefonda ve bilgisayarda çalışır.">
+
+  <meta property="og:title" content="Çarkıfelek: çevir, bil, puanı kap">
+  <meta property="og:image" content="https://mithdreamer.github.io/assets/images/projects/carkifelek/carkifelek.jpg">
 
   <title>Çarkıfelek</title>
+
+  <!-- GLOBAL -->
 
   <link rel="stylesheet" href="/css/variables.css">
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/utilities.css">
-  <link rel="stylesheet" href="/css/animations.css">
+
+  <!-- COMPONENTS -->
 
   <link rel="stylesheet" href="/components/navbar/navbar.css">
   <link rel="stylesheet" href="/components/footer/footer.css">
+
+  <!-- PAGE -->
 
   <link rel="stylesheet" href="/games/carkifelek/style.css">
 
@@ -25,73 +33,202 @@
 
 <body>
 
+  <!-- NAVBAR -->
+
   <div id="navbar"></div>
 
-  <section class="game-hero fade-in">
+  <main>
 
-    <div class="container">
+    <!-- OYUN
+         data-ekran hangi ekranın görüneceğini söyler.
+         app.js bunu değiştirir: basla, cevir, konu, soru, bitti -->
 
-      <h1 class="game-title">
-        Çarkıfelek
-      </h1>
+    <section class="sahne" id="sahne" data-ekran="basla">
 
-      <p class="game-description">
-        Şans çarkı mini oyunu.
-      </p>
+      <div class="container sahne-ici">
 
-    </div>
+        <!-- ÇARK -->
 
-  </section>
+        <div class="cark-pencere">
 
-  <section class="section">
+          <div class="cark">
 
-    <div class="container">
+            <svg class="cicek" id="cicek" viewBox="-202 -202 404 404" role="img" aria-label="Çarkıfelek çiçeği biçiminde, 10 yapraklı çark"></svg>
 
-      <div class="wheel-container">
+            <!-- Arı, kazanan yaprağı gösterir -->
 
-        <div class="wheel-wrapper">
+            <svg class="ari" id="ari" viewBox="0 0 60 76" aria-hidden="true">
+              <ellipse cx="13" cy="30" rx="13" ry="19" fill="#fff" opacity=".85" transform="rotate(38 13 30)"/>
+              <ellipse cx="47" cy="30" rx="13" ry="19" fill="#fff" opacity=".85" transform="rotate(-38 47 30)"/>
+              <path d="M30 4C43 12 45 34 30 54C15 34 17 12 30 4Z" fill="#ffc928"/>
+              <path d="M20 17H40M18.5 27H41.5M21 37H39" stroke="#2c1a3d" stroke-width="5"/>
+              <circle cx="30" cy="55" r="10" fill="#2c1a3d"/>
+              <path d="M26 63L23 72M34 63L37 72" stroke="#2c1a3d" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
 
-  <div
-    class="wheel"
-    id="wheel"
-  >
+          </div>
 
-    <div class="slice">100</div>
-    <div class="slice">200</div>
-    <div class="slice">300</div>
-    <div class="slice">400</div>
+        </div>
 
-  </div>
+        <!-- PANEL -->
 
-</div>
+        <div class="panel">
 
-<button
-  class="btn btn-primary"
-  id="spin-button"
->
-  Çarkı Çevir
-</button>
+          <!-- Üst bilgi: oyun sırasında görünür -->
 
-<p
-  class="wheel-result"
-  id="wheel-result"
->
-  Sonuç burada görünecek
-</p>
+          <div class="durum" id="durum" hidden>
+
+            <p class="puan"><span id="puan">0</span> <small>puan</small></p>
+
+            <p class="seri" id="seri"></p>
+
+            <button class="ses" id="ses" type="button" aria-pressed="true">Ses açık</button>
+
+            <ol class="tomurcuklar" id="tomurcuklar" aria-hidden="true"></ol>
+
+          </div>
+
+          <!-- 1. Başlangıç -->
+
+          <div class="ekran" data-ad="basla">
+
+            <h1>Çarkıfelek</h1>
+
+            <p class="giris">
+              Çarkı çevir, konunu seç, soruyu bil, puanı kap.
+              On soruda kaç puan toplayabilirsin?
+            </p>
+
+            <button class="dugme" id="basla" type="button">Oyunu başlat</button>
+
+            <p class="rekor" id="rekor" hidden></p>
+
+          </div>
+
+          <!-- 2. Çevirme -->
+
+          <div class="ekran" data-ad="cevir">
+
+            <h2 id="cevir-baslik"></h2>
+
+            <p id="cevir-yazi"></p>
+
+            <button class="dugme" id="cevir" type="button">Çarkı çevir</button>
+
+          </div>
+
+          <!-- 3. Konu seçimi -->
+
+          <div class="ekran" data-ad="konu">
+
+            <h2 id="konu-baslik"></h2>
+
+            <p>Hangi konudan sorayım?</p>
+
+            <div class="konular" id="konular"></div>
+
+          </div>
+
+          <!-- 4. Soru -->
+
+          <div class="ekran" data-ad="soru">
+
+            <p class="soru-ust" id="soru-ust"></p>
+
+            <h2 class="soru" id="soru"></h2>
+
+            <div class="sure" aria-hidden="true"><i id="sure"></i></div>
+
+            <div class="siklar" id="siklar"></div>
+
+            <button class="dugme-ince" id="joker" type="button"></button>
+
+            <div class="sonuc" id="sonuc" hidden>
+              <p aria-live="polite"><strong id="sonuc-baslik"></strong> <span id="sonuc-bilgi"></span></p>
+              <button class="dugme" id="devam" type="button">Devam et</button>
+            </div>
+
+          </div>
+
+          <!-- 5. Oyun sonu -->
+
+          <div class="ekran" data-ad="bitti">
+
+            <h2 id="bitti-baslik"></h2>
+
+            <p id="bitti-yazi"></p>
+
+            <button class="dugme" id="tekrar" type="button">Yeniden oyna</button>
+
+            <details id="kacanlar">
+              <summary>Kaçırdığın sorular</summary>
+              <dl id="kacan-liste"></dl>
+            </details>
+
+          </div>
+
+        </div>
 
       </div>
 
-    </div>
+    </section>
 
-  </section>
+    <!-- NASIL OYNANIR -->
+
+    <section class="section">
+
+      <div class="container bilgi">
+
+        <div>
+
+          <h2>Nasıl oynanır</h2>
+
+          <p>
+            Arının gösterdiği yaprak, sorunun kaç puanlık olduğunu belirler.
+            Puan büyüdükçe soru zorlaşır. Sana iki konu sunulur, birini
+            seçersin ve cevap için 20 saniyen olur. Yanlış cevap puan
+            götürmez ama serini bozar.
+          </p>
+
+        </div>
+
+        <div>
+
+          <h2>Yapraklar ve puanlar</h2>
+
+          <dl class="kurallar">
+            <div><dt>100, 200</dt><dd>Kolay soru</dd></div>
+            <div><dt>300, 400</dt><dd>Orta soru</dd></div>
+            <div><dt>500, 1000</dt><dd>Zor soru</dd></div>
+            <div><dt>2×</dt><dd>Sıradaki soru iki kat puan</dd></div>
+            <div><dt>Joker</dt><dd>İki yanlış şıkkı siler</dd></div>
+            <div><dt>Seri</dt><dd>Üst üste her doğruda +50 daha</dd></div>
+          </dl>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
 
   <div id="footer"></div>
+
+  <!-- JS -->
 
   <script src="/js/theme.js"></script>
 
   <script src="/components/navbar/navbar.js"></script>
   <script src="/components/footer/footer.js"></script>
 
+  <!-- Sıra önemli: app.js öncekileri kullanır -->
+
+  <script src="/games/carkifelek/sorular.js"></script>
+  <script src="/games/carkifelek/cark.js"></script>
+  <script src="/games/carkifelek/ses.js"></script>
   <script src="/games/carkifelek/app.js"></script>
 
 </body>
