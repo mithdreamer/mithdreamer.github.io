@@ -6,7 +6,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Tarayıcıda oynanabilen Tetris oyunu.">
+  <meta name="description" content="Tarayıcıda oynanan 3 boyutlu Tetris. Her satırda yüzen bir ada biraz daha yeşerir. İndirme yok, telefonda ve bilgisayarda çalışır.">
+
+  <meta property="og:title" content="Tetris: satırları doldur, ada yeşersin">
+  <meta property="og:image" content="https://mithdreamer.github.io/assets/images/projects/tetris/tetris.jpg">
 
   <title>Tetris</title>
 
@@ -16,7 +19,6 @@
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/utilities.css">
-  <link rel="stylesheet" href="/css/animations.css">
 
   <!-- COMPONENTS -->
 
@@ -27,6 +29,10 @@
 
   <link rel="stylesheet" href="/games/tetris/style.css">
 
+  <!-- Oyunun büyük dosyasını boş zamanda indir: "Oyunu başlat" daha hızlı açılır -->
+
+  <link rel="prefetch" href="/games/tetris/oyun/three.min.js">
+
 </head>
 
 <body>
@@ -35,72 +41,95 @@
 
   <div id="navbar"></div>
 
-  <!-- HERO -->
+  <main>
 
-  <section class="game-hero fade-in">
+    <!-- KAPAK -->
 
-    <div class="container">
+    <section class="kapak">
 
-      <h1 class="game-title">
-        Tetris
-      </h1>
+      <div class="container kapak-ici">
 
-      <p class="game-description">
+        <div class="kapak-yazi">
 
-        JavaScript ile geliştirdiğim modern tetris oyunu.
-
-      </p>
-
-    </div>
-
-  </section>
-
-  <!-- GAME AREA -->
-
-  <section class="section">
-
-    <div class="container">
-
-      <div class="game-layout">
-
-        <!-- LEFT -->
-
-        <div class="game-info slide-up">
-
-          <h2>
-            Oyun Hakkında
-          </h2>
+          <h1>Tetris</h1>
 
           <p>
-
-            Bu proje modern frontend mimarisi kullanılarak geliştirilmiştir.
-
+            Satırları doldur, ada yeşersin. Her satırda bir ağaç, bir ev
+            ya da bir koyun gelir; her seviyede gökyüzü değişir.
           </p>
 
-          <button class="btn btn-primary" id="start-game-btn">
-            Oyunu Başlat
-          </button>
+          <a class="basla" href="/games/tetris/oyun/">Oyunu başlat</a>
+
+          <p class="rekor" id="rekor" hidden></p>
 
         </div>
 
-        <!-- RIGHT -->
+        <a class="kapak-resim" href="/games/tetris/oyun/" tabindex="-1" aria-hidden="true">
+          <img src="/assets/images/projects/tetris/tetris-ada.webp" width="1400" height="1330" alt="">
+        </a>
 
-        <div class="game-preview slide-up"> 
-          <canvas
-              id="tetris"
-              width="300"
-              height="600"
-              class="hidden"
-          ></canvas>
+      </div>
 
-          
+    </section>
+
+    <!-- NASIL OYNANIR -->
+
+    <section class="section">
+
+      <div class="container bilgi">
+
+        <div>
+
+          <h2>Bilgisayarda</h2>
+
+          <dl class="tuslar">
+            <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Taşı</dd></div>
+            <div><dt><kbd>↑</kbd></dt><dd>Çevir</dd></div>
+            <div><dt><kbd>↓</kbd></dt><dd>Hızlı indir</dd></div>
+            <div><dt><kbd>Boşluk</kbd></dt><dd>Bırak</dd></div>
+            <div><dt><kbd>C</kbd></dt><dd>Parçayı sakla</dd></div>
+            <div><dt><kbd>P</kbd></dt><dd>Mola</dd></div>
+          </dl>
+
+        </div>
+
+        <div>
+
+          <h2>Telefonda</h2>
+
+          <dl class="tuslar">
+            <div><dt>Yana kaydır</dt><dd>Taşı</dd></div>
+            <div><dt>Dokun</dt><dd>Çevir</dd></div>
+            <div><dt>Aşağı sürükle</dt><dd>Hızlı indir</dd></div>
+            <div><dt>Aşağı fırlat</dt><dd>Bırak</dd></div>
+            <div><dt>Sakla kutusu</dt><dd>Parçayı sakla</dd></div>
+          </dl>
+
+        </div>
+
+        <div>
+
+          <h2>Puanlar</h2>
+
+          <dl class="tuslar">
+            <div><dt>1 satır</dt><dd>100</dd></div>
+            <div><dt>2 satır birden</dt><dd>300</dd></div>
+            <div><dt>3 satır birden</dt><dd>500</dd></div>
+            <div><dt>4 satır birden</dt><dd>800</dd></div>
+          </dl>
+
+          <p class="not">
+            Puanlar bulunduğun seviyeyle çarpılır. Üst üste satır
+            temizlemek ek puan getirir.
+          </p>
+
         </div>
 
       </div>
 
-    </div>
+    </section>
 
-  </section>
+  </main>
 
   <!-- FOOTER -->
 

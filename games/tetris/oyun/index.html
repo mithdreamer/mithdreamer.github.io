@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#58b6e6">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+
+  <title>Tetris · Oyna</title>
+
+  <link rel="preload" href="/games/tetris/oyun/marhey-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/games/tetris/oyun/style.css">
+
+</head>
+
+<body data-ekran="oyun">
+
+  <!-- 3B GÖRÜNTÜ -->
+
+  <canvas id="tuval" aria-label="Tetris tahtası. Ok tuşlarıyla oyna."></canvas>
+
+  <!-- ÜST BİLGİ -->
+
+  <button class="kutu" id="sakla" aria-label="Parçayı sakla">
+    <span class="kutu-ad">Sakla</span>
+    <img id="saklanan" alt="" hidden>
+    <kbd>C</kbd>
+  </button>
+
+  <div id="bilgi">
+    <div id="puan">0</div>
+    <div class="alt"><span id="seviye"></span><span id="satir"></span></div>
+    <div class="alt" id="rekor"></div>
+  </div>
+
+  <div class="kutu" id="sirada">
+    <span class="kutu-ad">Sıradaki</span>
+    <img alt=""><img alt=""><img alt="">
+  </div>
+
+  <button class="dg" id="dur" aria-label="Duraklat">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+  </button>
+
+  <!-- ORTADA ÇIKAN YAZILAR -->
+
+  <div id="ani" aria-live="polite"></div>
+  <div id="say" aria-hidden="true"></div>
+  <div id="ipucu" role="status"></div>
+
+  <!-- DOKUNMATİK TUŞLAR -->
+
+  <div id="tuslar">
+    <button class="dg" data-is="sol" aria-label="Sola"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="dg" data-is="sag" aria-label="Sağa"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="dg" data-is="cevir" aria-label="Çevir"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg></button>
+    <button class="dg ana" data-is="birak" aria-label="Bırak"><svg viewBox="0 0 24 24"><path d="M12 4v11M6 10l6 6 6-6M5 20h14"/></svg></button>
+  </div>
+
+  <!-- DURAKLATMA VE OYUN SONU KARTI -->
+
+  <div id="kart" role="dialog" aria-modal="true" aria-labelledby="kart-baslik" hidden>
+    <h1 id="kart-baslik"></h1>
+    <p id="kart-puan"></p>
+    <p id="kart-yazi"></p>
+    <div class="sira">
+      <button class="dg ana" id="devam"></button>
+      <button class="dg" id="bastan">Baştan başla</button>
+      <button class="dg" id="ses"></button>
+      <a class="dg" href="/games/tetris/">Çık</a>
+    </div>
+  </div>
+
+  <div id="hata" hidden>
+    <p>Tarayıcın 3 boyutlu görüntüyü açamadı. Güncel bir Chrome, Edge ya da Safari ile dene.</p>
+    <a class="dg" href="/games/tetris/">Geri dön</a>
+  </div>
+
+  <!-- JS: sıra önemli, her dosya bir öncekini kullanır -->
+
+  <script src="/games/tetris/oyun/three.min.js"></script>
+  <script src="/games/tetris/oyun/mantik.js"></script>
+  <script src="/games/tetris/oyun/ses.js"></script>
+  <script src="/games/tetris/oyun/sahne.js"></script>
+  <script src="/games/tetris/oyun/oyun.js"></script>
+
+</body>
+
+</html>

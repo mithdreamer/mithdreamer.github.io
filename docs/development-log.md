@@ -4,6 +4,25 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:e0964ad617e5 -->
+## 2026-12-24 14:43 - be67951 sonrasi
+- Branch: `main`
+- Eklendi: `assets/images/projects/tetris/tetris-ada.webp`
+- Eklendi: `assets/images/projects/tetris/tetris.jpg`
+- Guncellendi: `games/tetris/app.js`
+- Guncellendi: `games/tetris/index.html`
+- Eklendi: `games/tetris/oyun/index.html`
+- Eklendi: `games/tetris/oyun/mantik.js`
+- Eklendi: `games/tetris/oyun/marhey-latin-ext.woff2`
+- Eklendi: `games/tetris/oyun/marhey-latin.woff2`
+- Eklendi: `games/tetris/oyun/oyun.js`
+- Eklendi: `games/tetris/oyun/sahne.js`
+- Eklendi: `games/tetris/oyun/ses.js`
+- Eklendi: `games/tetris/oyun/style.css`
+- Eklendi: `games/tetris/oyun/three.min.js`
+- Guncellendi: `games/tetris/style.css`
+- Guncellendi: `pages/games/index.html`
+
 <!-- AUTOLOG:faeeb44833cc -->
 ## 2026-12-20 19:47 - e39b533 sonrasi
 - Branch: `main`
