@@ -6,18 +6,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Tarayıcıda oynanabilen Zar Atma oyunu.">
+  <meta name="description" content="Zar at, kilimini doku, ip kopmadan düğüm at. Bilgisayara ya da arkadaşına karşı oynanan zar oyunu. İstersen 1'den 6'ya kadar zarı kendi oyunun için at.">
+
+  <meta property="og:title" content="Zar Atma: 1 gelirse ip kopar">
+  <meta property="og:image" content="https://mithdreamer.github.io/assets/images/projects/zaratma/zaratma.jpg">
 
   <title>Zar Atma</title>
+
+  <!-- GLOBAL -->
 
   <link rel="stylesheet" href="/css/variables.css">
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/utilities.css">
-  <link rel="stylesheet" href="/css/animations.css">
+
+  <!-- COMPONENTS -->
 
   <link rel="stylesheet" href="/components/navbar/navbar.css">
   <link rel="stylesheet" href="/components/footer/footer.css">
+
+  <!-- PAGE -->
 
   <link rel="stylesheet" href="/games/zaratma/style.css">
 
@@ -25,75 +33,199 @@
 
 <body>
 
+  <!-- NAVBAR -->
+
   <div id="navbar"></div>
 
-  <section class="game-hero fade-in">
+  <main>
 
-    <div class="container">
+    <!-- OYUN
+         data-ekran hangi parçaların görüneceğini söyler:
+         basla, oyun, serbest, bitti. app.js değiştirir.
+         Her parçanın data-ad'ı hangi ekranda göründüğüdür. -->
 
-      <h1 class="game-title">
-        Zar Atma
-      </h1>
+    <section class="sahne" id="sahne" data-ekran="basla" data-sira="0">
 
-      <p class="game-description">
-        Rastgele zar oyunu.
-      </p>
+      <div class="container sahne-ici">
 
-    </div>
+        <!-- Karşı tarafın kilimi. İçini kilim.js çizer -->
 
-  </section>
+        <div class="tezgah" id="tezgah-1">
+          <canvas aria-hidden="true"></canvas>
+          <p class="ad"></p>
+          <p class="skor"></p>
+        </div>
 
-  <section class="section">
+        <!-- ORTA: yazı, zarlar, düğmeler -->
 
-    <div class="container">
+        <div class="orta">
 
-      <div class="dice-container">
+          <div class="ust">
 
-       <div class="dice-wrapper">
+            <div data-ad="basla">
+              <h1>Zar Atma</h1>
+            </div>
 
-  <div
-    class="dice"
-    id="dice-1"
-  >
-    🎲
-  </div>
+            <div data-ad="oyun serbest" aria-live="polite" hidden>
+              <h2 id="mesaj"></h2>
+              <p id="mesaj-alt"></p>
+            </div>
 
-  <div
-    class="dice"
-    id="dice-2"
-  >
-    🎲
-  </div>
+            <div data-ad="bitti" hidden>
+              <h2 id="bitti-baslik"></h2>
+              <p id="bitti-yazi"></p>
+            </div>
 
-</div>
+          </div>
 
-<button
-  class="btn btn-primary"
-  id="roll-button"
->
-  Zar At
-</button>
+          <!-- Zarları zarlar.js çizer (three.js) -->
 
-        <p
-          class="dice-result"
-          id="dice-result"
-        >
-          Zar sonucu burada görünecek
-        </p>
+          <div class="zar-alani" id="zar-alani">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+
+          <div class="alt">
+
+            <form id="ayarlar" data-ad="basla">
+
+              <p class="giris">Zar at, kilimini doku. 1 gelirse ip kopar.</p>
+
+              <fieldset>
+                <legend>Kime karşı dokuyacaksın?</legend>
+                <div class="secenekler">
+                  <label><input type="radio" name="mod" value="temkinli" checked><span>Temkinli</span></label>
+                  <label><input type="radio" name="mod" value="gozukara"><span>Gözü kara</span></label>
+                  <label><input type="radio" name="mod" value="hesapli"><span>Hesaplı</span></label>
+                  <label><input type="radio" name="mod" value="iki"><span>Arkadaşım</span></label>
+                </div>
+                <p class="ipucu" id="mod-ipucu"></p>
+              </fieldset>
+
+              <div class="dugmeler">
+                <button class="dugme" type="submit">Oyunu başlat</button>
+                <button class="dugme dugme-acik" id="serbest-ac" type="button">Sadece zar at</button>
+              </div>
+
+            </form>
+
+            <div data-ad="oyun" hidden>
+              <div class="dugmeler">
+                <button class="dugme" id="zar-at" type="button">Zar at</button>
+                <button class="dugme dugme-acik" id="dugum-at" type="button">Düğüm at</button>
+              </div>
+            </div>
+
+            <div data-ad="serbest" hidden>
+              <fieldset>
+                <legend>Kaç zar?</legend>
+                <div class="secenekler" id="adetler">
+                  <label><input type="radio" name="adet" value="1"><span>1</span></label>
+                  <label><input type="radio" name="adet" value="2" checked><span>2</span></label>
+                  <label><input type="radio" name="adet" value="3"><span>3</span></label>
+                  <label><input type="radio" name="adet" value="4"><span>4</span></label>
+                  <label><input type="radio" name="adet" value="5"><span>5</span></label>
+                  <label><input type="radio" name="adet" value="6"><span>6</span></label>
+                </div>
+              </fieldset>
+              <div class="dugmeler">
+                <button class="dugme" id="serbest-at" type="button">Zar at</button>
+              </div>
+              <p class="ipucu" id="onceki"></p>
+            </div>
+
+            <div data-ad="bitti" hidden>
+              <div class="dugmeler">
+                <button class="dugme" id="tekrar" type="button">Bir daha oyna</button>
+                <button class="dugme dugme-acik" id="degistir" type="button">Rakibi değiştir</button>
+              </div>
+            </div>
+
+            <div class="alt-dugmeler" data-ad="oyun serbest" hidden>
+              <button class="dugme-ince" id="ses" type="button" aria-pressed="true">Ses açık</button>
+              <button class="dugme-ince" id="cik" type="button">Başa dön</button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Senin kilimin -->
+
+        <div class="tezgah" id="tezgah-0">
+          <canvas aria-hidden="true"></canvas>
+          <p class="ad"></p>
+          <p class="skor"></p>
+        </div>
 
       </div>
 
-    </div>
+    </section>
 
-  </section>
+    <!-- NASIL OYNANIR -->
+
+    <section class="section">
+
+      <div class="container bilgi">
+
+        <div>
+
+          <h2>Nasıl oynanır</h2>
+
+          <p>
+            İki zar atarsın, toplamı kadar sıra dokursun. Sıran sürdükçe
+            istediğin kadar atabilirsin, ama dokuduğun sıralar düğüm
+            atana kadar gevşektir.
+          </p>
+
+          <p>
+            Zarlardan biri 1 gelirse ip kopar: o turda dokuduğun her şey
+            sökülür ve sıra karşıya geçer. Düğüm atarsan sıralar senindir,
+            bir daha sökülmez. 100 sıralık kilimi önce bitiren kazanır.
+          </p>
+
+          <p>
+            Zarlar rastgele atılır. Bilgisayar bir sonraki zarı bilmez.
+          </p>
+
+        </div>
+
+        <div>
+
+          <h2>Zarlar ne yapar</h2>
+
+          <dl class="kurallar">
+            <div><dt>3 ve 5</dt><dd>Toplamı kadar: 8 sıra</dd></div>
+            <div><dt>Çift 4</dt><dd>Çift gelince iki katı: 16 sıra</dd></div>
+            <div><dt>1 ve 6</dt><dd>İp kopar, tur boşa gider</dd></div>
+            <div><dt>İpin kopma olasılığı</dt><dd>Her atışta 36'da 11, yani üçte birden biraz az</dd></div>
+          </dl>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
 
   <div id="footer"></div>
+
+  <!-- JS -->
 
   <script src="/js/theme.js"></script>
 
   <script src="/components/navbar/navbar.js"></script>
   <script src="/components/footer/footer.js"></script>
 
+  <!-- three.js Tetris ile ortak. Sıra önemli: app.js öncekileri kullanır -->
+
+  <script src="/games/tetris/oyun/three.min.js"></script>
+  <script src="/games/zaratma/mantik.js"></script>
+  <script src="/games/zaratma/kilim.js"></script>
+  <script src="/games/zaratma/zarlar.js"></script>
+  <script src="/games/zaratma/ses.js"></script>
   <script src="/games/zaratma/app.js"></script>
 
 </body>

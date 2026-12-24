@@ -4,6 +4,19 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:7cface75cf14 -->
+## 2026-12-24 23:33 - 5f9b878 sonrasi
+- Branch: `main`
+- Eklendi: `assets/images/projects/zaratma/zaratma.jpg`
+- Guncellendi: `games/zaratma/app.js`
+- Guncellendi: `games/zaratma/index.html`
+- Eklendi: `games/zaratma/kilim.js`
+- Eklendi: `games/zaratma/mantik.js`
+- Eklendi: `games/zaratma/ses.js`
+- Guncellendi: `games/zaratma/style.css`
+- Eklendi: `games/zaratma/zarlar.js`
+- Guncellendi: `pages/games/index.html`
+
 <!-- AUTOLOG:407d23efdba9 -->
 ## 2026-12-24 23:31 - 481ecec sonrasi
 - Branch: `main`
