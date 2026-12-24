@@ -4,6 +4,20 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:d10e15b1c9ab -->
+## 2026-12-24 22:42 - b85a853 sonrasi
+- Branch: `main`
+- Eklendi: `assets/images/projects/tavla/tavla.jpg`
+- Guncellendi: `games/tavla/app.js`
+- Guncellendi: `games/tavla/index.html`
+- Eklendi: `games/tavla/mantik.js`
+- Eklendi: `games/tavla/rakip.js`
+- Eklendi: `games/tavla/ses.js`
+- Guncellendi: `games/tavla/style.css`
+- Eklendi: `games/tavla/tahta.js`
+- Guncellendi: `pages/games/index.html`
+- Guncellendi: `sitemap.xml`
+
 <!-- AUTOLOG:2475d21dc27b -->
 ## 2026-12-24 21:54 - 0d2d70e sonrasi
 - Branch: `main`

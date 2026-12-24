@@ -6,18 +6,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Tarayıcıda oynanabilen Tavla oyunu.">
+  <meta name="description" content="Tarayıcıda çayına tavla: bilgisayara karşı üç seviyede ya da aynı cihazda iki kişi oyna. Telefonda ve bilgisayarda çalışır.">
+
+  <meta property="og:title" content="Tavla: kaybeden çayları ısmarlar">
+  <meta property="og:image" content="https://mithdreamer.github.io/assets/images/projects/tavla/tavla.jpg">
 
   <title>Tavla</title>
+
+  <!-- GLOBAL -->
 
   <link rel="stylesheet" href="/css/variables.css">
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/utilities.css">
-  <link rel="stylesheet" href="/css/animations.css">
+
+  <!-- COMPONENTS -->
 
   <link rel="stylesheet" href="/components/navbar/navbar.css">
   <link rel="stylesheet" href="/components/footer/footer.css">
+
+  <!-- PAGE -->
 
   <link rel="stylesheet" href="/games/tavla/style.css">
 
@@ -25,105 +33,197 @@
 
 <body>
 
+  <!-- NAVBAR -->
+
   <div id="navbar"></div>
 
-  <section class="game-hero fade-in">
+  <main>
 
-    <div class="container">
+    <!-- OYUN
+         data-ekran hangi panelin görüneceğini söyler.
+         app.js bunu değiştirir: basla, oyun, bitti -->
 
-      <h1 class="game-title">
-        Tavla
-      </h1>
+    <section class="sahne" id="sahne" data-ekran="basla">
 
-      <p class="game-description">
-        Tavla oyunu altyapısı.
-      </p>
+      <div class="container sahne-ici">
 
-    </div>
+        <!-- TAHTA: içini tahta.js çizer -->
 
-  </section>
+        <div class="tahta-pencere">
 
-  <section class="section">
+          <div class="tahta" id="tahta">
 
-    <div class="container">
+            <svg id="cizim" viewBox="0 0 800 824" role="group" aria-label="Tavla tahtası"></svg>
 
-      <div class="backgammon-layout">
+            <div class="zarlar" id="zarlar-1" data-yan="sol"></div>
+            <div class="zarlar" id="zarlar-0" data-yan="sag"></div>
 
-  <!-- PLAYER TOP -->
+            <div class="dugmeler" id="dugmeler" data-yan="sag">
+              <button class="dugme" id="zar-at" type="button" hidden>Zar at</button>
+              <button class="dugme dugme-acik" id="geri-al" type="button" hidden>Geri al</button>
+              <button class="dugme" id="bitir" type="button" hidden>Bitir</button>
+            </div>
 
-  <div class="player-panel">
+          </div>
 
-    Oyuncu 2
+        </div>
 
-  </div>
+        <!-- PANEL -->
 
-  <!-- BOARD -->
+        <div class="panel">
 
-  <div class="board">
+          <!-- 1. Başlangıç -->
 
-    <!-- LEFT SIDE -->
+          <div class="ekran" data-ad="basla">
 
-    <div class="board-side">
+            <h1>Tavla</h1>
 
-      <div class="point dark"></div>
-      <div class="point light"></div>
-      <div class="point dark"></div>
-      <div class="point light"></div>
-      <div class="point dark"></div>
-      <div class="point light"></div>
+            <p class="giris">Kaybeden çayları ısmarlar.</p>
 
-    </div>
+            <button class="dugme" id="devam" type="button" hidden>Yarım kalan oyuna dön</button>
 
-    <!-- CENTER -->
+            <form id="ayarlar">
 
-    <div class="board-center"></div>
+              <fieldset>
+                <legend>Kiminle oynayacaksın?</legend>
+                <div class="secenekler">
+                  <label><input type="radio" name="mod" value="cirak"><span>Çırak</span></label>
+                  <label><input type="radio" name="mod" value="kalfa" checked><span>Kalfa</span></label>
+                  <label><input type="radio" name="mod" value="usta"><span>Usta</span></label>
+                  <label><input type="radio" name="mod" value="iki"><span>Arkadaşım</span></label>
+                </div>
+                <p class="ipucu" id="mod-ipucu"></p>
+              </fieldset>
 
-    <!-- RIGHT SIDE -->
+              <fieldset>
+                <legend>Kaç çayına?</legend>
+                <div class="secenekler">
+                  <label><input type="radio" name="hedef" value="1"><span>1</span></label>
+                  <label><input type="radio" name="hedef" value="3" checked><span>3</span></label>
+                  <label><input type="radio" name="hedef" value="5"><span>5</span></label>
+                </div>
+              </fieldset>
 
-    <div class="board-side">
+              <button class="dugme" type="submit">Oyunu başlat</button>
 
-      <div class="point light"></div>
-      <div class="point dark"></div>
-      <div class="point light"></div>
-      <div class="point dark"></div>
-      <div class="point light"></div>
-      <div class="point dark"></div>
+            </form>
 
-    </div>
+          </div>
 
-  </div>
+          <!-- 2. Oyun -->
 
-  <!-- DICE -->
+          <div class="ekran" data-ad="oyun">
 
-  <div class="dice-area">
+            <div class="oyuncu" id="oyuncu-1">
+              <p class="ad"></p>
+              <p class="yol"></p>
+              <div class="caylar"></div>
+            </div>
 
-    <div class="dice">⚄</div>
+            <div class="mesaj" aria-live="polite">
+              <h2 id="mesaj"></h2>
+              <p id="mesaj-alt"></p>
+            </div>
 
-    <div class="dice">⚂</div>
+            <div class="oyuncu" id="oyuncu-0">
+              <p class="ad"></p>
+              <p class="yol"></p>
+              <div class="caylar"></div>
+            </div>
 
-  </div>
+            <div class="alt-dugmeler">
+              <button class="dugme-ince" id="ses" type="button" aria-pressed="true">Ses açık</button>
+              <button class="dugme-ince" id="cik" type="button">Masadan kalk</button>
+            </div>
 
-  <!-- PLAYER BOTTOM -->
+          </div>
 
-  <div class="player-panel">
+          <!-- 3. Oyun sonu -->
 
-    Oyuncu 1
+          <div class="ekran" data-ad="bitti">
 
-  </div>
+            <h2 id="bitti-baslik"></h2>
 
-</div>
+            <p class="giris" id="bitti-yazi"></p>
 
-    </div>
+            <div class="caylar caylar-buyuk" id="bitti-caylar"></div>
 
-  </section>
+            <button class="dugme" id="sonraki" type="button"></button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- NASIL OYNANIR -->
+
+    <section class="section">
+
+      <div class="container bilgi">
+
+        <div>
+
+          <h2>Nasıl oynanır</h2>
+
+          <p>
+            Zarı at, oynatmak istediğin pula dokun, sonra parlayan
+            hanelerden birine dokun. İstersen pulu sürükleyip de
+            bırakabilirsin. Bitir demeden önce hamleni geri alabilirsin.
+          </p>
+
+          <p>
+            Beyaz (sedef) pullar tahtayı sağ üstten başlayıp sola, sonra alttan
+            sağa doğru dolaşır. Hepsi sağ alttaki eve girince toplamaya
+            başlarsın. Pullarını önce toplayan kazanır.
+          </p>
+
+          <p>
+            Zarlar rastgele atılır. Bilgisayar bir sonraki zarı bilmez.
+          </p>
+
+        </div>
+
+        <div>
+
+          <h2>Kurallar</h2>
+
+          <dl class="kurallar">
+            <div><dt>Kapı</dt><dd>İki pul yan yana gelince rakip o haneye giremez</dd></div>
+            <div><dt>Açık</dt><dd>Tek kalan pul kırılabilir</dd></div>
+            <div><dt>Kırık pul</dt><dd>Önce o girer, girmeden başka pul oynamaz</dd></div>
+            <div><dt>Çift zar</dt><dd>Aynı sayı dört kere oynanır</dd></div>
+            <div><dt>Gele</dt><dd>Oynayacak yer yoksa sıra geçer</dd></div>
+            <div><dt>Mars</dt><dd>Rakip hiç pul toplayamadıysa iki çay</dd></div>
+          </dl>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
 
   <div id="footer"></div>
+
+  <!-- JS -->
 
   <script src="/js/theme.js"></script>
 
   <script src="/components/navbar/navbar.js"></script>
   <script src="/components/footer/footer.js"></script>
 
+  <!-- Sıra önemli: app.js öncekileri kullanır -->
+
+  <script src="/games/tavla/mantik.js"></script>
+  <script src="/games/tavla/rakip.js"></script>
+  <script src="/games/tavla/tahta.js"></script>
+  <script src="/games/tavla/ses.js"></script>
   <script src="/games/tavla/app.js"></script>
 
 </body>
