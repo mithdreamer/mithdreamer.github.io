@@ -6,18 +6,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Tarayıcıda oynanabilen Taş Kağıt Makas oyunu.">
+  <meta name="description" content="Tarayıcıda Taş Kağıt Makas: alışkanlığını okumaya çalışan Kurnaz'a karşı ya da aynı ekranda iki kişi oyna. Telefonda ve bilgisayarda çalışır.">
+
+  <meta property="og:title" content="Taş Kağıt Makas: rakibin seni okuyor">
+  <meta property="og:image" content="https://mithdreamer.github.io/assets/images/projects/taskagitmakas/taskagitmakas.jpg">
 
   <title>Taş Kağıt Makas</title>
+
+  <!-- GLOBAL -->
 
   <link rel="stylesheet" href="/css/variables.css">
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/utilities.css">
-  <link rel="stylesheet" href="/css/animations.css">
+
+  <!-- COMPONENTS -->
 
   <link rel="stylesheet" href="/components/navbar/navbar.css">
   <link rel="stylesheet" href="/components/footer/footer.css">
+
+  <!-- PAGE -->
 
   <link rel="stylesheet" href="/games/taskagitmakas/style.css">
 
@@ -25,90 +33,251 @@
 
 <body>
 
+  <!-- NAVBAR -->
+
   <div id="navbar"></div>
 
-  <section class="game-hero fade-in">
+  <!-- Çizimlerin ortak desenleri: kareli kağıt ve kesik yarılar -->
 
-    <div class="container">
+  <svg class="desenler" width="0" height="0" aria-hidden="true">
+    <defs>
+      <pattern id="kareli" width="14" height="14" patternUnits="userSpaceOnUse">
+        <path d="M14 0H0V14" fill="none" stroke="#a9c3e8" stroke-width="1.5"/>
+      </pattern>
+      <clipPath id="ust-yari"><path d="M-100 -130H100V4L50 -4L0 5L-50 -3L-100 4Z"/></clipPath>
+      <clipPath id="alt-yari"><path d="M-100 130H100V4L50 -4L0 5L-50 -3L-100 4Z"/></clipPath>
+    </defs>
+  </svg>
 
-      <h1 class="game-title">
-        Taş Kağıt Makas
-      </h1>
+  <main>
 
-      <p class="game-description">
-        Bilgisayara karşı oynayın.
-      </p>
+    <!-- OYUN
+         data-ekran hangi ekranın görüneceğini söyler.
+         app.js bunu değiştirir: basla, oyun, bitti -->
 
-    </div>
+    <section class="sahne" id="sahne" data-ekran="basla" data-mod="kurnaz">
 
-  </section>
+      <!-- Sağdaki lacivert yaprak ve yırtık kenarı -->
 
-  <section class="section">
+      <div class="sag-yaprak" aria-hidden="true">
+        <svg id="yirtik" viewBox="0 0 40 1000" preserveAspectRatio="none"></svg>
+      </div>
 
-    <div class="container">
+      <!-- 1. Başlangıç -->
 
-      <div class="choices">
+      <div class="ekran ikili" data-ad="basla">
 
-  <!-- ROCK -->
+        <div class="yari">
 
-  <button
-    class="choice-btn"
-    id="rock"
-  >
-    ✊ Rock
-  </button>
+          <h1>Taş Kağıt Makas</h1>
 
-  <!-- PAPER -->
+          <p class="giris">Rastgele seçtiğini sanıyorsun. Kurnaz öyle düşünmüyor.</p>
 
-  <button
-    class="choice-btn"
-    id="paper"
-  >
-    ✋ Paper
-  </button>
+          <form id="ayarlar">
 
-  <!-- SCISSORS -->
+            <fieldset>
+              <legend>Kiminle oynayacaksın?</legend>
+              <div class="secenekler">
+                <label><input type="radio" name="mod" value="kurnaz" checked><span>Kurnaz</span></label>
+                <label><input type="radio" name="mod" value="sansli"><span>Şanslı</span></label>
+                <label><input type="radio" name="mod" value="iki"><span>Arkadaşım</span></label>
+              </div>
+              <p class="ipucu" id="mod-ipucu"></p>
+            </fieldset>
 
-  <button
-    class="choice-btn"
-    id="scissors"
-  >
-    ✌️ Scissors
-  </button>
+            <fieldset>
+              <legend>Kaç puanda bitsin?</legend>
+              <div class="secenekler">
+                <label><input type="radio" name="hedef" value="3"><span>3</span></label>
+                <label><input type="radio" name="hedef" value="5" checked><span>5</span></label>
+                <label><input type="radio" name="hedef" value="10"><span>10</span></label>
+              </div>
+            </fieldset>
 
-</div>
+            <button class="dugme" type="submit">Oyunu başlat</button>
 
-<!-- COMPUTER -->
+          </form>
 
-<div class="computer-choice">
+          <p class="rekor" id="rekor" hidden></p>
 
-  Bilgisayar seçimi:
-  <span id="computer-choice">
-    ?
-  </span>
+        </div>
 
-</div>
+        <!-- Kim kimi yener: üçgen döngü -->
 
-<!-- RESULT -->
+        <div class="yari">
 
-<div
-  class="game-result"
-  id="game-result"
->
-  Seçimini yap
-</div>
+          <div class="dongu" role="img" aria-label="Taş makası kırar, makas kağıdı keser, kağıt taşı sarar.">
+            <svg class="oklar" viewBox="0 0 500 460" aria-hidden="true">
+              <g fill="none" stroke="#fff6e9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M338 128Q396 172 408 236M392 220L409 238L421 217"/>
+                <path d="M300 388Q250 408 200 388M222 379L199 388L213 408"/>
+                <path d="M92 236Q104 172 162 128M138 129L163 127L156 151"/>
+              </g>
+            </svg>
+            <div class="d-tas" data-resim="0"></div>
+            <div class="d-makas" data-resim="2"></div>
+            <div class="d-kagit" data-resim="1"></div>
+            <span class="d-kirar">kırar</span>
+            <span class="d-keser">keser</span>
+            <span class="d-sarar">sarar</span>
+          </div>
 
-    </div>
+        </div>
 
-  </section>
+      </div>
+
+      <!-- 2. Oyun -->
+
+      <div class="ekran" data-ad="oyun">
+
+        <div class="skorlar">
+
+          <div class="skor">
+            <p class="ad" id="ad-0">Sen</p>
+            <div class="cizgiler" id="cetele-0"></div>
+            <p class="hedef-yazi"></p>
+          </div>
+
+          <div class="serit" aria-live="polite">
+            <p id="mesaj"></p>
+            <p id="mesaj-alt"></p>
+          </div>
+
+          <div class="skor skor-sag">
+            <p class="ad" id="ad-1">Kurnaz</p>
+            <div class="cizgiler" id="cetele-1"></div>
+            <p class="hedef-yazi"></p>
+          </div>
+
+        </div>
+
+        <!-- Nesnelerin çarpıştığı yer: içini cizim.js çizer -->
+
+        <div class="arena" id="arena" aria-hidden="true">
+          <div class="taraf"><div class="nesne" id="nesne-0"></div></div>
+          <div class="taraf taraf-sag"><div class="nesne" id="nesne-1"></div></div>
+        </div>
+
+        <div class="alt">
+
+          <div class="secimler" role="group" aria-label="Seçimin">
+            <button class="secim" type="button" data-taraf="0" data-ne="0"><i data-resim="0"></i>Taş <kbd class="tek">1</kbd><kbd class="iki">A</kbd></button>
+            <button class="secim" type="button" data-taraf="0" data-ne="1"><i data-resim="1"></i>Kağıt <kbd class="tek">2</kbd><kbd class="iki">S</kbd></button>
+            <button class="secim" type="button" data-taraf="0" data-ne="2"><i data-resim="2"></i>Makas <kbd class="tek">3</kbd><kbd class="iki">D</kbd></button>
+          </div>
+
+          <div class="secimler secimler-iki" role="group" aria-label="2. oyuncunun seçimi">
+            <button class="secim" type="button" data-taraf="1" data-ne="0"><i data-resim="0"></i>Taş <kbd>J</kbd></button>
+            <button class="secim" type="button" data-taraf="1" data-ne="1"><i data-resim="1"></i>Kağıt <kbd>K</kbd></button>
+            <button class="secim" type="button" data-taraf="1" data-ne="2"><i data-resim="2"></i>Makas <kbd>L</kbd></button>
+          </div>
+
+          <div class="son">
+            <p id="son-baslik"></p>
+            <ol id="son-secimler"></ol>
+          </div>
+
+        </div>
+
+        <div class="alt-dugmeler">
+          <button class="dugme-ince" id="cik" type="button">Oyundan çık</button>
+          <button class="dugme-ince" id="ses" type="button" aria-pressed="true">Ses açık</button>
+        </div>
+
+      </div>
+
+      <!-- 3. Oyun sonu -->
+
+      <div class="ekran ikili" data-ad="bitti">
+
+        <div class="yari">
+
+          <h2 id="bitti-baslik"></h2>
+
+          <p class="giris" id="bitti-yazi"></p>
+
+          <button class="dugme" id="tekrar" type="button">Yeniden oyna</button>
+          <button class="dugme-ince" id="rakip-degistir" type="button">Rakibi değiştir</button>
+
+        </div>
+
+        <div class="yari">
+
+          <table class="tablo">
+            <caption>Kim neyi kaç kere seçti</caption>
+            <thead><tr><td></td><th scope="col" id="tablo-0"></th><th scope="col" id="tablo-1"></th></tr></thead>
+            <tbody id="tablo"></tbody>
+          </table>
+
+          <p class="aliskanlik" id="aliskanlik"></p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- NASIL OYNANIR -->
+
+    <section class="section">
+
+      <div class="container bilgi">
+
+        <div>
+
+          <h2>Nasıl oynanır</h2>
+
+          <p>
+            Taş, kağıt ya da makas seç. Üç sayışta iki kese birden açılır,
+            kazanan bir çizgi alır. Belirlediğin puana ilk ulaşan oyunu kazanır.
+          </p>
+
+          <p>
+            Bilgisayar, seçimini sen düğmeye basmadan önce yapar. Kesesindeki
+            mandal bunu gösterir; senin ne seçtiğine bakıp karar vermez.
+          </p>
+
+        </div>
+
+        <div>
+
+          <h2>Kurnaz nasıl düşünür</h2>
+
+          <p>
+            Son 200 turunu hatırlar ve tekrar eden bir şey arar: taştan sonra
+            hep kağıt mı geliyor, kazanınca aynısını mı seçiyorsun? Bulursa onu
+            yenen seçimi yapar. Bu bilgi yalnızca kendi tarayıcında durur.
+          </p>
+
+          <p>
+            Onu yenmenin yolu alışkanlığını bozmak, ya da bilerek bir
+            alışkanlık gösterip tam zamanında değiştirmek.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
 
   <div id="footer"></div>
+
+  <!-- JS -->
 
   <script src="/js/theme.js"></script>
 
   <script src="/components/navbar/navbar.js"></script>
   <script src="/components/footer/footer.js"></script>
 
+  <!-- Sıra önemli: app.js öncekileri kullanır -->
+
+  <script src="/games/taskagitmakas/rakip.js"></script>
+  <script src="/games/taskagitmakas/cizim.js"></script>
+  <script src="/games/taskagitmakas/ses.js"></script>
   <script src="/games/taskagitmakas/app.js"></script>
 
 </body>

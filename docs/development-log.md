@@ -4,6 +4,18 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:407d23efdba9 -->
+## 2026-12-24 23:31 - 481ecec sonrasi
+- Branch: `main`
+- Eklendi: `assets/images/projects/taskagitmakas/taskagitmakas.jpg`
+- Guncellendi: `games/taskagitmakas/app.js`
+- Eklendi: `games/taskagitmakas/cizim.js`
+- Guncellendi: `games/taskagitmakas/index.html`
+- Eklendi: `games/taskagitmakas/rakip.js`
+- Eklendi: `games/taskagitmakas/ses.js`
+- Guncellendi: `games/taskagitmakas/style.css`
+- Guncellendi: `pages/games/index.html`
+
 <!-- AUTOLOG:d10e15b1c9ab -->
 ## 2026-12-24 22:42 - b85a853 sonrasi
 - Branch: `main`

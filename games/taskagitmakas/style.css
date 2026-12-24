@@ -1,53 +1,506 @@
-.choices {
-  display: flex;
+/* ========================================
+   FONT (öbür oyunlarla aynı)
+======================================== */
 
-  justify-content: center;
-
-  gap: 24px;
-
-  flex-wrap: wrap;
-
-  margin-bottom: 40px;
+@font-face {
+  font-family: Marhey;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/games/tetris/oyun/marhey-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC;
 }
 
-/* BUTTON */
+@font-face {
+  font-family: Marhey;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/games/tetris/oyun/marhey-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0;
+}
 
-.choice-btn {
-  padding: 20px 32px;
 
-  border-radius: var(--radius-md);
+[hidden] { display: none !important; }
 
-  background-color: var(--color-primary);
+/* Yalnızca ekran okuyucular için yazı */
 
-  color: white;
+.gizli {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.desenler { position: absolute; }
+
+/* ========================================
+   SAHNE: iki renk el işi kağıdı
+======================================== */
+
+.sahne {
+  --pembe: #cc1a55;
+  --lacivert: #1c2750;
+  --krem: #fff6e9;
+  --murekkep: #221a33;
+  --sari: #ffc21f;
+
+  position: relative;
+
+  container-type: inline-size;  /* cqw birimi: sahnenin eninin %1'i */
+
+  scroll-margin-top: 70px;      /* yapışkan menünün yüksekliği */
+
+  background-color: var(--pembe);
+  color: var(--krem);
+
+  font-family: Marhey, sans-serif;
+
+  overflow: hidden;
+}
+
+.sahne p { color: inherit; line-height: 1.5; }
+
+.sag-yaprak {
+  position: absolute;
+  inset: 0 0 0 50%;
+
+  background-color: var(--lacivert);
+
+  transition: transform 0.5s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+#yirtik {
+  position: absolute;
+  top: 0;
+  left: -38px;
+
+  width: 40px;
+  height: 100%;
+}
+
+/* Aynı anda tek ekran görünür */
+
+.ekran {
+  position: relative;
+
+  display: none;
+
+  min-height: max(600px, calc(100vh - 70px));
+}
+
+.sahne[data-ekran="basla"] [data-ad="basla"],
+.sahne[data-ekran="oyun"] [data-ad="oyun"],
+.sahne[data-ekran="bitti"] [data-ad="bitti"] {
+  display: grid;
+}
+
+.ikili { grid-template-columns: 1fr 1fr; align-items: center; }
+
+.yari { padding: 32px max(48px, (100cqw - 1240px) / 2) 32px 64px; }
+
+.yari:first-child { padding: 32px 64px 32px max(32px, (100cqw - 1200px) / 2); }
+
+/* ========================================
+   BAŞLANGIÇ
+======================================== */
+
+.sahne h1,
+.sahne h2 {
+  margin-bottom: 14px;
+
+  font-size: clamp(46px, 6cqw, 84px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.sahne .giris {
+  max-width: 24em;
+  margin-bottom: 26px;
 
   font-size: 20px;
-
-  font-weight: bold;
-
-  transition: 0.2s ease;
 }
 
-.choice-btn:hover {
-  transform: translateY(-4px);
+.sahne fieldset { margin-bottom: 20px; border: 0; }
+
+.sahne legend { margin-bottom: 8px; font-size: 18px; font-weight: 600; }
+
+.secenekler { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.secenekler label { position: relative; cursor: pointer; }
+
+.secenekler input {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  opacity: 0;
+  cursor: pointer;
 }
 
-/* COMPUTER */
+.secenekler span {
+  display: grid;
+  place-items: center;
 
-.computer-choice {
+  min-width: 60px;
+  min-height: 48px;
+  padding: 5px 18px 2px;
+
+  border: 2px solid var(--krem);
+  border-radius: 4px;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.secenekler input:checked + span { background-color: var(--krem); color: var(--murekkep); }
+
+.secenekler input:focus-visible + span { outline: 3px solid var(--sari); outline-offset: 3px; }
+
+.sahne .ipucu { margin-top: 10px; font-size: 16px; }
+
+.dugme {
+  min-height: 56px;
+  padding: 6px 30px 3px;
+
+  border-radius: 4px;
+
+  background-color: var(--sari);
+  color: var(--murekkep);
+
+  font: 700 21px Marhey, sans-serif;
+
+  box-shadow: -5px 6px 0 rgb(0 0 0 / 0.28);
+
+  transition: transform 0.1s, box-shadow 0.1s, background-color 0.2s;
+}
+
+.dugme:hover { background-color: #ffd65c; }
+
+.dugme:active { transform: translate(-5px, 6px); box-shadow: 0 0 0 rgb(0 0 0 / 0.28); }
+
+.dugme-ince {
+  min-height: 44px;
+  padding: 0 4px;
+
+  background: none;
+  color: inherit;
+
+  font: 400 16px Marhey, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sahne button:focus-visible { outline: 3px solid var(--sari); outline-offset: 3px; }
+
+.sahne .dugme:focus-visible { outline-color: #fff; }
+
+.sahne .rekor { margin-top: 18px; font-size: 16px; }
+
+/* Kim kimi yener */
+
+.dongu {
+  position: relative;
+
+  width: min(100%, 520px, 78vh);
+  margin: 0 auto;
+
+  aspect-ratio: 500 / 460;
+}
+
+.dongu > div { position: absolute; width: 40%; }
+
+.dongu svg { display: block; width: 100%; overflow: visible; }
+
+.dongu .oklar { position: absolute; inset: 0; height: 100%; }
+
+.dongu .d-tas { left: 30%; top: -4%; }
+.dongu .d-makas { right: -1%; top: 51%; transform: rotate(-35deg); }
+.dongu .d-kagit { left: 0; top: 51%; }
+
+.dongu span { position: absolute; font-size: 20px; font-weight: 600; }
+
+.d-kirar { left: 82%; top: 31%; }
+.d-keser { left: 44%; top: 91%; }
+.d-sarar { right: 83%; top: 31%; }
+
+/* ========================================
+   NESNELER (cizim.js'in çizdikleri)
+======================================== */
+
+.kol-a { transform: rotate(18deg); }
+.kol-b { transform: rotate(-18deg); }
+
+.kapali-agiz { display: none; }
+.secti .kapali-agiz { display: inline; }
+.secti .acik-agiz { display: none; }
+
+/* ========================================
+   OYUN
+======================================== */
+
+.sahne [data-ad="oyun"] {
+  --n: min(42cqw, 42vh, 340px);   /* bir nesnenin eni */
+
+  grid-template-rows: auto 1fr auto auto;
+
+  padding: 24px 0 12px;
+}
+
+.skorlar {
+  position: relative;
+  z-index: 2;                   /* uçan taş yazının altından geçsin */
+
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 360px) 1fr;
+  align-items: start;
+  gap: 24px;
+
+  padding: 0 max(32px, (100cqw - 1200px) / 2);
+}
+
+.skor-sag { display: grid; justify-items: end; text-align: right; }
+
+.sahne .ad { font-size: 26px; font-weight: 700; line-height: 1.2; }
+
+.cizgiler { height: 46px; margin: 4px 0; }
+
+.cetele { display: block; height: 100%; }
+
+.cetele path { fill: none; stroke: var(--krem); stroke-width: 5; stroke-linecap: round; }
+
+.sahne .hedef-yazi { font-size: 15px; }
+
+/* Yazı şeridi: yırtık kenarın üstünde duran kağıt parçası */
+
+.serit {
+  display: grid;
+  align-content: center;
+
+  min-height: 92px;
+  padding: 12px 16px 8px;
+
+  background-color: var(--krem);
+  color: var(--murekkep);
+
   text-align: center;
 
-  margin-bottom: 24px;
-
-  font-size: 28px;
+  box-shadow: -5px 6px 0 rgb(0 0 0 / 0.25);
 }
 
-/* RESULT */
+#mesaj { font-size: 25px; font-weight: 700; line-height: 1.2; }
 
-.game-result {
-  text-align: center;
+#mesaj-alt { min-height: 1.5em; font-size: 17px; }
 
-  font-size: 36px;
+.arena { position: relative; min-height: calc(var(--n) * 1.02); }
 
-  font-weight: bold;
+.taraf {
+  position: absolute;
+  top: 50%;
+  left: 25%;
+
+  width: var(--n);
+  height: var(--n);
+
+  transform: translate(-50%, -50%);
+}
+
+/* Aynalama: sağdaki nesne de sola, yani ortaya bakar */
+
+.taraf-sag { left: 75%; transform: translate(-50%, -50%) scaleX(-1); }
+
+.taraf:has(.ustte) { z-index: 1; }
+
+.nesne { width: 100%; height: 100%; }
+
+.nesne svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Seçim düğmeleri */
+
+.alt { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+
+.secimler { display: flex; justify-content: center; gap: 14px; padding: 0 24px; }
+
+.secim {
+  width: 132px;
+  padding: 6px 6px 8px;
+
+  border-radius: 4px;
+
+  background-color: #a10f40;
+  color: var(--krem);
+
+  font: 600 19px/1.2 Marhey, sans-serif;
+
+  transition: transform 0.15s, background-color 0.15s, opacity 0.15s;
+}
+
+.secimler-iki .secim { background-color: #35437d; }
+
+.secim svg { display: block; width: 84px; margin: 0 auto; pointer-events: none; }
+
+.secim[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+
+@media (hover: hover) {
+  .secim:not([aria-disabled="true"]):hover { background-color: #870932; transform: translateY(-6px); }
+  .secimler-iki .secim:not([aria-disabled="true"]):hover { background-color: #45559a; }
+}
+
+.secim:not([aria-disabled="true"]):active { transform: translateY(2px); }
+
+.secim kbd {
+  padding: 2px 7px 0;
+
+  border: 1px solid currentcolor;
+  border-radius: 4px;
+
+  font: 400 14px Marhey, sans-serif;
+}
+
+/* Tek kişide 2. oyuncunun düğmeleri, iki kişide son seçimler gizli */
+
+.sahne:not([data-mod="iki"]) :is(.secimler-iki, kbd.iki),
+.sahne[data-mod="iki"] :is(.son, kbd.tek) {
+  display: none;
+}
+
+.son { justify-self: center; text-align: center; }
+
+.sahne .son p { font-size: 16px; }
+
+.son ol { display: flex; justify-content: center; min-height: 60px; list-style: none; }
+
+.son svg { display: block; width: 58px; }
+
+.alt-dugmeler {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 12px;
+  padding: 0 max(32px, (100cqw - 1200px) / 2);
+}
+
+/* ========================================
+   OYUN SONU
+======================================== */
+
+#tekrar { margin-right: 20px; }
+
+.tablo { width: 100%; max-width: 460px; border-collapse: collapse; font-size: 19px; }
+
+.tablo caption { margin-bottom: 12px; font-size: 22px; font-weight: 700; text-align: left; }
+
+.tablo th { font-weight: 600; text-align: left; }
+
+.tablo td, .tablo [scope="col"] { padding: 4px 8px; text-align: center; font-variant-numeric: tabular-nums; }
+
+.tablo tbody tr { border-top: 1px solid rgb(255 246 233 / 0.35); }
+
+.tablo tbody td { font-size: 26px; font-weight: 700; }
+
+.tablo tbody th { display: flex; align-items: center; gap: 12px; }
+
+.tablo svg { width: 64px; }
+
+.sahne .aliskanlik { max-width: 25em; margin-top: 22px; font-size: 18px; }
+
+/* ========================================
+   NASIL OYNANIR
+======================================== */
+
+.bilgi { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+
+.bilgi h2 { margin-bottom: 12px; font-size: 24px; }
+
+.bilgi p + p { margin-top: 12px; }
+
+/* ========================================
+   TABLET VE TELEFON
+======================================== */
+
+@media (max-width: 900px) {
+
+  /* Yazılı ekranlarda lacivert yaprak kenara çekilir, oyunda geri gelir */
+
+  .sahne:not([data-ekran="oyun"]) .sag-yaprak { transform: translateX(calc(100% + 40px)); }
+
+  .ikili { grid-template-columns: 1fr; align-content: start; }
+
+  .yari, .yari:first-child { width: 100%; max-width: 560px; margin: 0 auto; padding: 28px 20px; }
+
+  .yari + .yari { padding-top: 8px; }
+
+  .dongu { width: min(100%, 360px); margin-bottom: 20px; }
+
+  .sahne .giris { font-size: 18px; }
+
+  .sahne [data-ad="oyun"] {
+    --n: min(46cqw, 36vh, 300px);
+
+    min-height: max(520px, calc(100vh - 70px));
+    min-height: max(520px, calc(100svh - 70px));
+    padding: 14px 0 8px;
+  }
+
+  .skorlar { grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 0 16px; }
+
+  .serit { grid-row: 2; grid-column: 1 / -1; min-height: 80px; }
+
+  .sahne .ad { font-size: 21px; }
+
+  .cizgiler { height: 34px; }
+
+  #mesaj { font-size: 22px; }
+
+  .alt { grid-template-columns: 1fr; }
+
+  .secimler { gap: 10px; padding: 0 16px; }
+
+  .secim { flex: 1; width: auto; max-width: 150px; }
+
+  .son { display: none; }
+
+  .alt-dugmeler { margin-top: 6px; padding: 0 16px; }
+
+  /* İki kişide herkesin düğmeleri kendi tarafında, alt alta */
+
+  .sahne[data-mod="iki"] .alt { grid-template-columns: 1fr 1fr; }
+
+  .sahne[data-mod="iki"] .secimler { flex-direction: column; align-items: center; gap: 8px; }
+
+  .sahne[data-mod="iki"] .secimler:first-child { padding-right: 28px; }
+
+  .sahne[data-mod="iki"] .secim {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 56px;
+    padding: 4px 8px;
+  }
+
+  .sahne[data-mod="iki"] .secim svg { width: 48px; margin: 0; }
+
+  .sahne[data-mod="iki"] [data-ad="oyun"] { --n: min(44cqw, 28vh, 260px); }
+
+  .bilgi { grid-template-columns: 1fr; gap: 40px; }
+
+}
+
+@media (max-width: 420px) {
+  .secenekler { gap: 8px; }
+  .secenekler span { min-width: 54px; padding: 5px 11px 2px; font-size: 17px; }
+}
+
+@media (hover: none) {
+  .secim kbd { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sag-yaprak, .secim { transition: none; }
 }
