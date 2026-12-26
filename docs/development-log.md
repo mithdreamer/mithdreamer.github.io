@@ -4,6 +4,14 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:0ce4dd8c3ba0 -->
+## 2026-12-26 21:43 - e700a06 sonrasi
+- Branch: `main`
+- Eklendi: `games/harfkapan/NOTICE.txt`
+- Eklendi: `games/harfkapan/index.html`
+- Guncellendi: `pages/games/index.html`
+- Guncellendi: `sitemap.xml`
+
 <!-- AUTOLOG:7cface75cf14 -->
 ## 2026-12-24 23:33 - 5f9b878 sonrasi
 - Branch: `main`

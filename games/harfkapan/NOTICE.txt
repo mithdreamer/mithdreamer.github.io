@@ -1,0 +1,11 @@
+Harf Kapan
+
+Kelime listesi kısmen Zemberek projesinin sözlüğünden türetilmiştir.
+Zemberek-NLP — Copyright 2018 Ahmet A. Akın, Mehmet D. Akın
+Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Kaynak: https://github.com/ahmetaa/zemberek-nlp
+Değişiklik: yalnızca 3, 4 ve 5 harfli kökler alındı; kaba kelimeler, özel adlar ve kısaltmalar elle çıkarıldı.
+
+Uygulama ikonu ve açılış ekranındaki harfler Fraunces yazı tipinden çizilmiştir.
+Fraunces — Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+SIL Open Font License, Version 1.1: tasarim/kaynak/FRAUNCES-OFL.txt

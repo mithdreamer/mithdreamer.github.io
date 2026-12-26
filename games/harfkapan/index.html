@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harf Kapan</title>
+<!-- Bu sayfa harfkapan deposundan kopyalanır (araclar/siteye-kopyala.py); burada elle değiştirme.
+     Kelime listesi kısmen Zemberek sözlüğünden (Apache 2.0): NOTICE.txt -->
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://mithdreamer.github.io/games/harfkapan/">
+<meta name="theme-color" content="#f5efe3">
+<meta name="description" content="Bir harfi değiştir, yeni bir kelime bul. Her gün yeni bulmaca; arkadaşınla WhatsApp'tan düello.">
+<meta property="og:title" content="Harf Kapan">
+<meta property="og:description" content="Bir harfi değiştir, yeni bir kelime bul. Her gün yeni bulmaca; arkadaşınla WhatsApp'tan düello.">
+<meta property="og:url" content="https://mithdreamer.github.io/games/harfkapan/">
+<meta property="og:image" content="https://mithdreamer.github.io/assets/images/projects/harfkapan/harfkapan.jpg">
+<style>
+  :root{
+    --kagit:#f5efe3; --kagit2:#ece4d4; --murekkep:#2a2730; --soluk:#7d7568;
+    --kiremit:#b8532c; --yosun:#4d7a4b; --hardal:#c9962e; --cizgi:#d9cfbd;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--kagit);color:var(--murekkep);font-family:var(--sans)}
+  body{min-height:100vh;display:flex;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
+  main{width:100%;max-width:440px;padding:14px 14px 18px;display:flex;flex-direction:column;min-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));box-sizing:border-box}
+  header{text-align:center;margin-bottom:8px}
+  h1{display:flex;justify-content:center;gap:3px;margin:4px 0 6px;font:600 21px/1 var(--serif)}
+  h1 span{width:27px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:#fbf8f1;box-shadow:0 3px 0 var(--cizgi);animation:kon .45s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i)*55ms)}
+  h1 span.k{background:var(--kiremit);color:#fff;box-shadow:0 3px 0 #8f3f20}
+  h1 i{width:8px}
+  @keyframes kon{from{transform:translateY(-26px) rotate(-14deg);opacity:0}}
+  .alt{color:var(--soluk);font-size:13px;font-family:var(--serif);font-style:italic}
+  nav{display:flex;gap:4px;background:var(--kagit2);border-radius:10px;padding:3px;margin:10px 0 12px}
+  nav button{flex:1 1 0;min-width:0;white-space:nowrap;border:0;background:transparent;font:500 13px var(--sans);color:var(--soluk);padding:8px 4px;border-radius:8px;cursor:pointer}
+  nav button.on{background:var(--kagit);color:var(--murekkep);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .bilgi{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--soluk);min-height:20px;margin-bottom:6px}
+  .bilgi b{color:var(--murekkep);font-weight:600}
+  .hedef{font-family:var(--serif);letter-spacing:3px;color:var(--murekkep)}
+  .harfler{display:flex;justify-content:center;gap:22px;margin:-4px 0 8px}
+  .harfler button{border:0;border-bottom:2px solid transparent;background:transparent;padding:6px 4px;font:600 15px var(--serif);color:var(--soluk);cursor:pointer}
+  .harfler button.on{color:var(--murekkep);border-color:var(--kiremit)}
+  .gunler{display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:10px;font-size:14px;color:var(--soluk)}
+  .gunler button{border:1px solid var(--cizgi);background:transparent;border-radius:999px;width:40px;height:34px;font:17px var(--sans);color:var(--murekkep);cursor:pointer}
+  .gunler button:disabled{opacity:.3;cursor:default}
+  .gunler span{min-width:150px;text-align:center}
+  .gunler .ok{color:var(--yosun)}
+  #oyun{flex:1;min-height:0;display:flex;flex-direction:column}
+  .merdiven{flex:1 1 0;min-height:52px;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 0;font-family:var(--serif);font-size:17px;letter-spacing:4px;color:var(--soluk)}
+  .merdiven div{line-height:1.55}
+  .merdiven div span.d{color:var(--kiremit);font-weight:600}
+  .merdiven div span.d.iyi{color:var(--yosun)} .merdiven div span.d.ayni{color:var(--hardal)}
+  .merdiven small{letter-spacing:0;font-family:var(--sans);font-size:11px;margin-left:8px}
+  .tahta{display:flex;justify-content:center;gap:8px;margin:10px 0 6px}
+  .tas{width:64px;height:72px;border:1.5px solid var(--murekkep);border-radius:8px;display:flex;align-items:center;justify-content:center;font:600 34px var(--serif);background:#fbf8f1;cursor:pointer;user-select:none;position:relative;box-shadow:0 5px 0 var(--cizgi);transition:transform .12s,background .2s,border-color .2s}
+  .tas small{position:absolute;right:6px;bottom:4px;font:600 11px var(--sans);color:var(--soluk)}
+  .tas.sec small{color:inherit} .tas.doner small{visibility:hidden}
+  .tas.tamam{border-color:var(--yosun);color:var(--yosun);box-shadow:0 5px 0 #a9c0a4}
+  .arti{position:absolute;top:-10px;right:-6px;font:700 17px var(--sans);color:var(--kiremit);pointer-events:none}
+  .konfeti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+  .konfeti b{position:absolute;top:-40px;width:26px;height:30px;border-radius:5px;display:flex;align-items:center;justify-content:center;font:600 16px var(--serif);color:#fff}
+  .skor{display:flex;gap:8px;margin:0 0 12px} .skor div{flex:1;text-align:center;background:var(--kagit2);border-radius:8px;padding:8px 4px;font-size:12px;color:var(--soluk)} .skor b{display:block;font:600 22px var(--serif);color:var(--murekkep)}
+  .tas.sec{background:var(--murekkep);border-color:var(--murekkep);color:var(--kagit);box-shadow:0 9px 0 var(--cizgi);transform:translateY(-4px)}
+  .tas.hata{border-color:var(--kiremit);color:var(--kiremit);animation:salla .35s}
+  .tas.hedefte{background:var(--yosun);border-color:var(--yosun);color:#fff;box-shadow:0 5px 0 #355a34}
+  .tahta{perspective:520px}
+  .tas.doner{background:var(--murekkep);color:var(--kagit)}
+  .tas.dalga{animation:zipla .5s cubic-bezier(.3,.7,.3,1) backwards;animation-delay:calc(var(--i)*90ms + .3s)}
+  .tas.dalga.hedefte{animation:zipla .5s cubic-bezier(.3,.7,.3,1) backwards,yesillen .5s backwards;animation-delay:calc(var(--i)*90ms + .3s)}
+  @keyframes zipla{0%{transform:none}40%{transform:translateY(-20px) rotateX(180deg)}100%{transform:rotateX(360deg)}}
+  @keyframes yesillen{0%,35%{background:#fbf8f1;border-color:var(--murekkep);color:var(--murekkep)}}
+  .hedef span{display:inline-block}
+  .merdiven .indi{animation:in .3s ease-out}
+  @keyframes in{from{transform:translateY(16px) scale(1.25);opacity:0}}
+  @keyframes salla{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .mesaj{text-align:center;min-height:22px;font-size:14px;margin:4px 0 8px;color:var(--soluk)}
+  .mesaj.kotu{color:var(--kiremit)} .mesaj.iyi{color:var(--yosun)}
+  .sure{height:4px;background:var(--kagit2);border-radius:2px;overflow:hidden;margin:0 0 8px}
+  .sure i{display:block;height:100%;background:var(--murekkep);width:100%;transition:width .1s linear}
+  .sure i.az{background:var(--kiremit)}
+  .klavye{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:6px}
+  .satir{display:flex;gap:4px;justify-content:center}
+  .tus{flex:1;max-width:38px;height:48px;border:0;border-radius:6px;background:var(--kagit2);font:600 17px var(--sans);color:var(--murekkep);cursor:pointer;padding:0;box-shadow:0 2px 0 var(--cizgi)}
+  .tus{transition:transform .1s} .tus:active{background:var(--cizgi);transform:translateY(2px);box-shadow:none}
+  .klavye.kapali .tus{opacity:.35;pointer-events:none}
+  .alt-dugmeler{display:flex;gap:8px;justify-content:center;margin-top:8px}
+  .btn{border:1.5px solid var(--murekkep);background:transparent;color:var(--murekkep);border-radius:8px;padding:9px 16px;font:600 14px var(--sans);cursor:pointer}
+  .btn.dolu{background:var(--murekkep);color:var(--kagit)}
+  .btn.ince{border-color:var(--cizgi);color:var(--soluk);font-weight:500}
+  .perde{position:fixed;inset:0;background:rgba(42,39,48,.35);display:none;align-items:flex-end;justify-content:center;z-index:5}
+  .perde.acik{display:flex}
+  .kart{background:var(--kagit);width:100%;max-width:440px;border-radius:16px 16px 0 0;padding:22px 20px 26px;animation:yuksel .25s}
+  @keyframes yuksel{from{transform:translateY(40px);opacity:0}}
+  .kart h2{font-family:var(--serif);font-weight:600;margin:0 0 4px;font-size:24px}
+  .kart p{margin:4px 0 12px;color:var(--soluk);font-size:14px;line-height:1.5}
+  .paylas{white-space:pre-wrap;background:#fbf8f1;border:1px solid var(--cizgi);border-radius:8px;padding:12px;font:14px/1.5 var(--sans);margin:0 0 12px;user-select:all}
+  .kart .alt-dugmeler{justify-content:stretch} .kart .btn{flex:1}
+  .kurulum{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .kurulum label{font-size:13px;color:var(--soluk)}
+  .secim{display:flex;gap:6px}
+  .secim button{flex:1;border:1px solid var(--cizgi);background:transparent;border-radius:8px;padding:8px;font:600 15px var(--sans);color:var(--soluk);cursor:pointer}
+  .secim button.on{border-color:var(--murekkep);color:var(--murekkep)}
+  .kurulum input{width:100%;border:1px solid var(--cizgi);background:#fbf8f1;border-radius:8px;padding:10px;font:15px var(--sans);color:var(--murekkep);margin-top:6px}
+  .kurallar{font-size:13px;color:var(--soluk);line-height:1.55;border-top:1px solid var(--cizgi);padding-top:10px}
+  .oyuncular{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+  .oyuncular span{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--cizgi);color:var(--soluk)}
+  .oyuncular span.sira{border-color:var(--murekkep);color:var(--murekkep);font-weight:600}
+  .oyuncular span.elendi{text-decoration:line-through;opacity:.5}
+  .tahta.bes{gap:6px} .tahta.bes .tas{width:58px}
+  /* Ekrana sığsın: uzayan yalnızca kelime merdiveni, klavye hep görünür */
+  main{height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:0}
+  body{min-height:0}
+  @media (max-height:700px){.alt{display:none}.tahta{margin-top:6px}.klavye{gap:5px}main{padding-bottom:10px}.tus{height:42px}}
+  .lobi{display:flex;flex-direction:column;gap:10px;margin-top:2px;overflow:auto;min-height:0}
+  .kutu{flex-shrink:0;border:1px solid var(--cizgi);border-radius:12px;padding:12px 14px;background:#fbf8f1}
+  .kutu h3{font:600 18px var(--serif);margin:0 0 2px} .kutu p{margin:0 0 6px;font-size:13px;color:var(--soluk);line-height:1.45}
+  .ad{display:block;width:100%;border:1px solid var(--cizgi);background:#fff;border-radius:8px;padding:10px;font:16px var(--sans);color:var(--murekkep);resize:none}
+  .btn.genis{flex:1} a.btn{text-align:center;text-decoration:none}
+  .liste{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+  .liste button{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--cizgi);background:var(--kagit);border-radius:8px;padding:10px 12px;font:14px var(--sans);color:var(--murekkep);cursor:pointer;text-align:left}
+  .liste small{color:var(--soluk);font-size:12px} .liste .sende>small{color:var(--kiremit);font-weight:600}
+  .baslat-panel{display:flex;flex-direction:column;gap:8px;width:100%} .baslat-panel p{margin:0;font-size:13px;color:var(--soluk);text-align:center;line-height:1.45}
+  .tas.gizli{background:var(--kagit2);color:var(--soluk);cursor:default}
+  .paylas{overflow-wrap:anywhere} .paylas.kisa{max-height:150px;overflow:auto;font-size:13px}
+  [hidden]{display:none!important}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media (max-width:360px){.tas{width:56px;height:64px;font-size:30px}.tus{height:44px;font-size:15px}.tahta.bes{gap:5px}.tahta.bes .tas{width:52px}}
+</style>
+</head>
+<body>
+<main>
+  <a href="/pages/games/" style="align-self:flex-start;margin:-6px 0 2px;padding:4px 6px 4px 0;font-size:13px;color:var(--soluk);text-decoration:none">‹ Oyunlar</a>
+  <header>
+    <h1 id="ad" aria-label="harf kapan"></h1>
+    <div class="alt">bir harf değiştir, yeni bir kelime bul</div>
+  </header>
+
+  <nav>
+    <button data-mod="gunluk" class="on">Günün bulmacası</button>
+    <button data-mod="arkadas">Arkadaşla</button>
+    <button data-mod="bot">Bilgisayara karşı</button>
+  </nav>
+
+  <div class="harfler" id="harfler" role="group" aria-label="Kelime uzunluğu">
+    <button data-harf="3">3 harf</button><button data-harf="4">4 harf</button><button data-harf="5">5 harf</button>
+  </div>
+
+  <section id="lobi" class="lobi" hidden></section>
+
+  <div id="kurulum" class="kurulum" hidden>
+    <div>
+      <label>Kaç kişi oynuyor?</label>
+      <div class="secim" id="kisiSayisi">
+        <button data-n="2" class="on">2</button><button data-n="3">3</button><button data-n="4">4</button>
+      </div>
+    </div>
+    <div id="isimler"></div>
+    <button class="btn dolu" id="basla">Oyunu başlat</button>
+    <button class="btn ince" id="lobiyeDon">Geri dön</button>
+    <div class="kurallar">
+      Telefon elden ele geçer. Sırası gelen, kelimenin bir harfini değiştirip yeni bir kelime yapar.
+      Kullanılmış kelime tekrar kullanılamaz. 30 saniyede bulamayan elenir.
+      Kimsenin devam edemeyeceği bir kelime yazan oyunu hemen kazanır.
+      Koyduğun harfin puanını alırsın; az bulunan harfler daha değerlidir.
+      En fazla 20 hamle oynanır. Kimse kapana kısılmazsa puanı yüksek olan kazanır.
+    </div>
+  </div>
+
+  <section id="oyun">
+    <div class="gunler" id="gunler"></div>
+    <div class="oyuncular" id="oyuncular"></div>
+    <div class="bilgi" id="bilgi"></div>
+    <div class="sure" id="sureKutu" hidden><i id="sure"></i></div>
+    <div class="merdiven" id="merdiven"></div>
+    <div class="tahta" id="tahta"></div>
+    <div class="mesaj" id="mesaj"></div>
+    <div class="alt-dugmeler" id="altDugmeler"></div>
+    <div class="klavye" id="klavye"></div>
+  </section>
+</main>
+
+<div class="perde" id="perde"><div class="kart" id="kart"></div></div>
+
+<script>
+"use strict";
+// ---- Kelime listeleri ----
+// Geniş liste: oyuncunun yazabileceği bütün kelimeler. Zemberek sözlüğündeki 4 harfli
+// köklerden (github.com/ahmetaa/zemberek-nlp, Apache 2.0) ve elle seçilmiş kelimelerden
+// hazırlandı; kaba kelimeler, özel adlar ve kısaltmalar elle çıkarıldı.
+const KELIMELER = "ABAN ABAT ABES ABLA ABLİ ABRA ABUK ABUS ABİS ACAR ACEM ACEP ACIK ACIN ACUL ACUN ACUR ACİL ACİZ ADAK ADAM ADAP ADAY ADAŞ ADCI ADEM ADET ADIL ADIM ADLİ ADİL AFAK AFAL AFAT AFET AFRA AFUR AFİF AFİS AFİŞ AGAH AGEL AGUŞ AHAR AHDİ AHIR AHLA AHÇI AHİR AHİT AHİZ AHŞA AJAN AJUR AKAK AKAR AKAÇ AKIL AKIM AKIN AKIT AKLA AKLİ AKNE AKOR AKSA AKSE AKSU AKSİ AKUR AKUT AKVA AKÇA AKÇE AKİK AKİL AKİM AKİS AKİT ALAN ALAY ALAZ ALEM ALET ALEV ALFA ALGI ALIK ALIM ALIN ALIÇ ALIŞ ALLA ALTI ALTO ALÇI ALİL ALİM AMAL AMAÇ AMCA AMEL AMFİ AMMA AMME AMOR AMUT AMİL AMİN AMİP AMİR AMİT ANAÇ ANCA ANIK ANIR ANIT ANIZ ANLA ANMA ANNE ANOT ANUT ANİF AORT APAK APAR APAZ APAŞ APEL APIŞ APNE APRE APSE ARAF ARAK ARAN ARAP ARAZ ARAÇ ARDA ARGO ARIK ARIN ARIT ARIZ ARIŞ ARKA ARMA ARPA ARSA ARTI ARUZ ARYA ARZU ARİF ARŞE ASAL ASAP ASAR ASES ASIK ASIL ASIM ASIR ASKI ASLA ASLİ ASMA ASRİ ASİL ASİT ATAK ATAŞ ATEL ATEŞ ATIF ATIK ATIL ATIM ATIŞ ATKI ATLA ATOL ATOM ATİK AVAL AVAM AVAZ AVCI AVLA AVLU AVRO AVUN AVUT AVUÇ AYAK AYAL AYAN AYAR AYAZ AYET AYIK AYIL AYIN AYIP AYIR AYIT AYLA AYNA AYNI AYNİ AYRI AYVA AYÇA AYİN AZAL AZAP AZAR AZAT AZEL AZIK AZIT AZIŞ AZOL AZOT AZİL AZİM AZİT AZİZ AÇAR AÇIK AÇIM AÇIN AÇIT AÇKI AÇMA AĞAR AĞAÇ AĞDA AĞIL AĞIM AĞIN AĞIR AĞIT AĞIZ AĞLA AĞNA AĞRI AİLE AŞAR AŞER AŞIK AŞIM AŞIN AŞIR AŞIT AŞOZ AŞÇI AŞİR BABA BACA BACI BADE BADİ BAHA BAHT BAKI BAKİ BALA BALE BALO BANK BANT BANİ BARA BARI BARK BARO BARİ BASI BATI BATİ BAYİ BAZA BAZI BAĞA BAĞI BEBE BEKA BELA BELE BELİ BENT BERE BERK BERT BERİ BESİ BETA BETİ BEZE BEZM BEİS BLOK BLUM BLUZ BLÖF BOCA BOCİ BOKS BOLD BONE BONO BORA BORU BORÇ BOYA BOZA BOĞA BOŞA BREŞ BROM BROŞ BRÜT BRİK BRİZ BRİÇ BUAT BUDA BUJİ BUKE BULA BUNA BURA BURK BURS BURU BURÇ BUSE BUUT BUĞU BÖCE BÖCÜ BÖKE BÖLE BÖLÜ BÖRK BÖRT BÜFE BÜRO BÜRÜ BÜST BÜVE BÜYÜ BÜĞE BİAT BİBİ BİDE BİLE BİLİ BİNA BİNİ BİRA BİRİ BİYE CABA CADI CAKA CAMİ CANİ CART CARİ CAİZ CEBE CEFA CEHT CELP CELİ CEMİ CENK CERH CEZA CIDA CILK CIRT CIVA CIVI CUMA CURA CÖNK CÜCE CÜDA CÜZİ CİCİ CİFE CİLA CİLT CİMA CİNS CİPS CİRO DADI DAHA DAHİ DALA DAMA DANA DANE DANG DANK DANS DARA DARI DARP DART DARU DATA DAVA DAYA DAYE DAYI DAĞİ DAİM DAİR DEBİ DEDE DEFA DEFO DEHA DELK DELİ DEME DEMO DENE DENK DENİ DEPO DERE DERK DERS DERT DERZ DERÇ DERİ DEVA DEVE DEYİ DOKU DOLA DOLU DONA DONE DORE DORU DOST DOĞA DOĞU DRAM DREN DROG DRON DUBA DUDU DUKA DURU DUYU DÖRT DÖŞE DÜET DÜRT DÜRÜ DÜSE DÜVE DÜZE DÜĞÜ DİBA DİDE DİLE DİNE DİNÇ DİNİ DİRE DİRİ DİSK DİVA DİYA DİYE DİZE DİZİ DİŞE DİŞİ EBAT EBET EBRU ECEL ECZA ECİR EDAT EDEP EDER EDNA EDİK EDİM EDİN EDİP EFOR EHEM EHİL EKLE EKLİ EKOL EKRU EKSİ EKİM EKİN EKİP EKİT EKŞİ ELAN ELDE ELEK ELEM ELEN ELLE ELLİ ELMA ELTİ ELÇİ ELİF ELİK ELİM ELİT EMAY EMEK EMEL EMEN EMEÇ EMLE EMME EMMİ EMİK EMİN EMİR EMİŞ ENAM ENEK ENEN ENEZ ENSE ENVA ENİK ENİR EPER EPEY EPRİ EPİK ERAT EREK EREN ERGİ ERKE EROS ERSE ERİK ERİL ERİM ERİN ERİT ERİŞ ESAS ESEF ESEN ESER ESKİ ESLE ESNA ESNE ESRE ESRİ ESİK ESİM ESİN ESİR ETAP ETEK ETEN ETER ETKİ ETOL ETÜT ETÜV ETİK ETİL EVCE EVER EVET EVLA EVLİ EVRE EVSE EVİN EVİR EVİÇ EYER EYLE EZAN EZEL EZGİ EZİK EĞER EĞLE EĞRİ EĞSİ EĞİK EĞİL EĞİM EĞİN EĞİR EĞİT EĞİÇ EŞEK EŞEY EŞLE EŞYA EŞİK EŞİN EŞİT FAAL FABL FAKR FAKS FANİ FARE FARI FARK FARS FARZ FAUL FAVA FAÇA FAİK FAİL FAİZ FECİ FEDA FELÇ FENA FENT FERT FERZ FERÇ FERİ FEVK FEVT FEVÇ FEZA FIRT FIÇI FLAŞ FLOK FLOR FLOŞ FLÜT FLİT FOBİ FOLK FONT FORA FORM FORS FOTA FOTO FOYA FOŞA FRAK FREN FRER FRİZ FUAR FULE FUTA FÖTR FÜME FÜRU FÜZE FİDE FİLE FİLM FİLO FİNK FİNO FİRE FİİL FİŞE GABİ GACO GAGA GALA GALE GALİ GAMA GANG GANİ GARD GARK GARP GASP GATO GAYE GAYR GAYZ GAZA GAZİ GAİP GEBE GECE GEDA GELE GEMİ GENE GENÇ GERİ GEZİ GEÇE GIDA GIDI GINA GIRT GOLF GONK GRAM GREN GRES GREV GRUP GRİL GRİP GUAJ GUAŞ GURK GURU GUŞA GÖCE GÖMÜ GÖNÇ GÖRE GÖRK GÖRÜ GÖZE GÖÇÜ GÜDÜ GÜME GÜNÜ GÜRE GÜRZ GÜVE GÜYA GİBİ GİDİ GİNE GİŞE HACI HAFİ HAJE HAKİ HALA HALE HALI HALK HALT HAMT HAMİ HANE HANİ HARA HARE HARF HARP HARS HART HARÇ HASA HATA HAVA HAVİ HAYA HAZA HAİL HAİN HAİZ HEBA HECE HELA HELE HERK HIFZ HINÇ HIRS HIRT HOBİ HOCA HONA HORA HUNİ HURÇ HURİ HUŞU HİBE HİLE HİZA IHLA IHMA IKIN IKLA ILGA ILIK ILIM ILIN IRAK IRGA IRIP IRKİ IRLA ISIL ISIN ISIR ISIT ISKA ISLA ITIR IĞIL IŞIK IŞIL IŞIN IŞKI JALE JANR JANT JEST JUDO JURO JÖLE JÜRİ JİLE JİPS KABA KADI KAFA KAFE KAFİ KAJU KAKI KALA KALE KALK KALP KAMA KAMP KAMU KANA KANI KANO KANT KANİ KAOS KAPA KAPI KARA KARE KARI KARO KART KARİ KASA KASE KASK KAST KATI KATİ KAVİ KAYA KAZA KAZI KAİL KAİM KAİN KAŞE KAŞI KEBE KEDİ KEFE KEKE KELE KEME KENE KENT KERE KERH KERT KESE KESP KESİ KETE KEZA KEÇE KEÇİ KINA KIPI KIRA KIRK KIRP KIRÇ KISA KITA KIYA KIYI KIĞI KLAD KLAN KLAS KLON KLOR KLOŞ KLÜZ KLİK KLİP KOCA KOFA KOKA KOKU KOLA KOLİ KOMA KOMİ KONT KONU KONÇ KONİ KORA KORK KORO KORT KORU KOSA KOTA KOVA KOYU KOZA KOÇU KOŞA KOŞU KRAL KREM KREP KREŞ KROM KRON KROS KRİZ KUFİ KUKA KULA KULE KULP KUMA KUNT KUPA KURA KURK KURS KURT KURU KUTU KUYU KUZU KUĞU KUŞE KÖLE KÖRE KÖSE KÖTÜ KÖŞE KÖŞK KÜFE KÜLT KÜME KÜNH KÜNK KÜPE KÜRE KÜRK KÜRÜ KÜSÜ KİLE KİLO KİLS KİMİ KİPE KİRA KİRŞ KİST KİVİ KİŞİ LAKA LAKE LALA LALE LAMA LAME LAPA LARP LASO LATA LAZA LAİK LAİN LAŞE LEKE LENF LENS LEVA LEÇE LOBİ LOCA LODA LOGO LOLO LORT LOTA LOÇA LUTR LUTİ LÜKS LÜLE LİET LİFT LİGA LİKA LİNK LİNÇ LİRA LİSE LİVA MAAŞ MAKİ MALA MALT MALÇ MALİ MAMA MANA MANİ MAPA MARJ MARK MARN MARS MART MARŞ MASA MASK MAUN MAVİ MAYA MAYO MAYİ MAZI MAZİ MAÇA MAÇO MAİL MAİN MAŞA MEAL MEGA MEKE MELE MEME MENÜ MENİ MERA MERT MERİ MESH MEST META MEVT MEZE MEŞE MEŞK MIZI MODA MOKA MOLA MONT MORG MORS MUAF MUDİ MURT MURÇ MUTA MUTİ MUÇO MUİN MUİT MÖNÜ MÜFT MÜGE MÜLK MÜRT MÜTA MÜZE MİAT MİDE MİDİ MİHR MİKA MİNE MİNK MİNİ MİRA MİRİ MİSK MİSO MİZA MİÇO NAAT NAAŞ NAFİ NALE NAME NANE NARA NARH NATO NAİF NAİL NAİP NAŞİ NEBİ NECİ NEFT NEMA NEMF NENE NEON NERE NEVA NEVİ NEŞE NORM NOTA NOVA NÖTR NÜKS NÜVE NİCE NİDA NİNE NİSA NİTE NİYE NİZA OBEZ OBJE OBUA OBUR OBÜS OCAK ODAK ODUN OFLA OFİS OHLA OJİT OKAR OKEY OKKA OKLA OKRA OKUL OKUR OKŞA OLAY OLGU OLTA OLUK OLUR OLUŞ OMUR OMUZ OMÇA ONAM ONAR ONAT ONAY ONAŞ ONCA ONUL ONUM ONUR OPAK OPAL OPUS ORAK ORAL ORAN ORDU ORSA ORTA ORUN ORUÇ ORYA OTAR OTAĞ OTEL OTLA OTUR OTUZ OVAL OVUN OYLA OYNA OYSA OYUK OYUM OYUN OZAN OZON OĞUL OĞUZ PAHA PAKT PALA PANO PAPA PARA PARE PARK PARS PASO PATA PATİ PAYE PAZI PAÇA PAŞA PEKİ PENA PENS PENİ PEPE PERT PERİ PESO PEST PEYK PEZO PEÇE PLAJ PLAK PLAN POLO POSA POST POTA POŞU PRES PROB PRİM PRİZ PUAN PUHU PUMA PUNT PUNÇ PUPA PURO PUSU PÜRE PİDE PİKE PİKO PİPO PİRE PİST PİSİ PİŞİ RACA RACİ RAHT RAKI RAKS RAMP RAMİ RANT RAST RATE RAZI RAĞM RAŞE RAŞİ REEL REHA REJİ REMİ RENK REPO REST REVA REVÜ REYE REZE REİS RIZA RIZK ROBA RODA ROKA ROTA ROZA ROZE RUAM RUBA RUBU RUHİ RULO RUPİ RÖLE RÜCU RÜKU RÜYA RÜŞT RİCA RİKA RİNA RİNG RİNT RİSK RİTM RİYA SAAT SABA SABO SABİ SADA SADE SAFA SAFİ SAGU SAHA SAHN SAHİ SAKA SAKE SAKO SAKİ SALA SALI SALT SANI SANÇ SAPA SARA SARF SARI SARK SARP SARS SARİ SASI SATI SAVA SAYA SAYE SAYI SAĞI SAĞU SAİK SAİR SECİ SEDA SEFA SEKİ SELA SELE SELP SEMA SEMT SEMİ SENA SENE SENT SEPİ SERA SERE SERF SERP SERT SERİ SEVK SEVİ SEZA SEZÜ SEZİ SEÇİ SIDK SIKI SILA SINA SIPA SIRA SIRF SIRI SIRT SIVA SIVI SIZI SIĞA SKEÇ SKOR SKİF SLAP SLİP SMAÇ SNOP SOBA SOBE SODA SOFA SOFU SOKU SOLO SOLU SOMA SONE SOPA SORU SOTE SOYA SOĞU SPOR SPOT STAJ STAR STAT STEL STEN STEP STER STOK STOP STOR STİL SUAL SUFİ SULA SULH SULP SULU SUMO SUNA SUNU SUNİ SURA SURE SUSA SUŞİ SÖBE SÖBÜ SÖRF SÖVE SÜET SÜJE SÜLF SÜNE SÜRE SÜRT SÜRÇ SÜRÜ SÜİT SİKA SİLK SİLO SİMA SİNE SİNİ SİRK SİTE SİYA TAAM TABA TABI TABL TABU TABİ TAHT TAKA TAKI TAKT TALK TALİ TAMU TANE TANI TANK TAPA TAPI TAPU TAPİ TARA TARH TART TARZ TASA TAUN TAVA TAYA TAYF TAYT TAZE TAZI TAŞI TEFE TEHİ TEKE TELA TEMA TEPE TEPİ TERE TERK TERS TEST TEYP TEİN TEŞT TIKA TINI TIPA TIRS TOFU TOHT TOKA TOPU TORK TOST TOTO TOZA TOZU TRAP TRAS TREN TROK TROL TRUP TRÜK TRİO TUBA TUNÇ TURA TURP TUTU TÖRE TÜMÜ TÜNE TÜRE TÜYO TÜZE TİFO TİKE TİPO TİPİ TİRE UCUZ UFAK UFAL UFLA UFUK UHDE UKDE ULAK ULAM ULAÇ ULAŞ ULUM ULUS ULUŞ ULVİ UMAR UMDE UMRE UMUM UMUR UMUT UNLA UNUT URAN URAY URBA URUK URUP USAN USLU USTA USUL UTAN UTKU UYAK UYAN UYAR UYDU UYKU UYUM UYUR UYUZ UYUŞ UZAK UZAM UZAN UZAT UZAY UZUN UZUV UÇAK UÇAR UÇUK UÇUR UÇUŞ UĞRA UĞRU UĞUN UĞUR UĞUT UŞAK VAAT VAAZ VADE VADİ VAHA VAHİ VAKA VAKS VAKİ VALE VALF VALS VALİ VAMP VANA VASİ VAZI VAZO VAİZ VEBA VECA VEDA VEFA VELİ VENA VERE VERİ VETO VEYA VOLE VOLT VOLİ VUKU VURU VİDA VİDO VİNÇ VİRA VİRE VİRT VİYA VİZE YABA YAFA YAKA YAKI YALA YALI YAMA YANA YANİ YAPI YARA YARI YASA YATI YAVE YAYA YAZI YAĞI YAŞA YEDİ YEKE YELE YENİ YETİ YEİS YIKA YIKI YIRT YOGA YOGİ YOMA YONT YORT YUMA YUNA YURT YUVA YÖRE YÜCE YÜLÜ YÜRÜ YİNE ZAAF ZADE ZAMK ZAPT ZARF ZATİ ZAYİ ZAİL ZAİT ZEDE ZEKA ZEKİ ZERK ZEVK ZEVÇ ZINK ZIRH ZOKA ZONA ZULA ZÜHT ZİFT ZİRA ZİYA ÇABA ÇAKI ÇALA ÇALI ÇAPA ÇARE ÇARK ÇARP ÇATI ÇAÇA ÇAĞA ÇEKİ ÇENE ÇENK ÇENT ÇERİ ÇETE ÇEÇE ÇIDA ÇIKI ÇIMA ÇIPA ÇIRA ÇIRP ÇITA ÇIĞA ÇOĞU ÇUCU ÇUHA ÇUKA ÇÜRÜ ÇİFT ÇİLE ÇİNİ ÇİPO ÇİSE ÇİTA ÇİTİ ÇİVİ ÇİZİ ÖBEK ÖBÜR ÖDEM ÖDEV ÖDEŞ ÖDÜL ÖDÜN ÖFKE ÖKSE ÖKÇE ÖKÜZ ÖLET ÖLÇÜ ÖLÜM ÖLÜN ÖMÜR ÖNCE ÖNCÜ ÖNEL ÖNEM ÖNER ÖNLE ÖPÜŞ ÖREK ÖREN ÖRET ÖRFİ ÖRGE ÖRGÜ ÖRTÜ ÖRÜK ÖRÜM ÖTRE ÖTÜR ÖTÜŞ ÖVEÇ ÖVGÜ ÖVÜN ÖYKÜ ÖYLE ÖZEK ÖZEL ÖZEN ÖZET ÖZGE ÖZGÜ ÖZLE ÖZNE ÖZÜR ÖZÜT ÖĞLE ÖĞÜN ÖĞÜR ÖĞÜT ÖŞÜR ÜCRA ÜFLE ÜFUL ÜFÜR ÜLEN ÜLEŞ ÜLKE ÜLKÜ ÜMMİ ÜMÜK ÜMİT ÜNLE ÜNİK ÜRAT ÜREM ÜRET ÜRKÜ ÜRÜN ÜRÜŞ ÜSTE ÜVEY ÜVEZ ÜZGÜ ÜZME ÜZRE ÜZÜM ÜÇER ÜÇLE ÜÇÜZ ÜŞEN ÜŞÜR ÜŞÜŞ İADE İANE İARE İAŞE İBDA İBRA İBRE İBİK İBİS İBİŞ İCAP İCAR İCAT İCAZ İCRA İDAM İDEA İDOL İDİL İFNA İFTA İFŞA İHAM İHYA İKAZ İKEN İKNA İKON İKİZ İLAH İLAM İLAN İLAÇ İLCA İLEN İLET İLGA İLGİ İLKE İLLA İLLE İLMİ İLÇE İLİK İLİM İLİŞ İMAJ İMAL İMAM İMAN İMAR İMDİ İMGE İMHA İMLA İMLE İMZA İMİK İNAK İNAL İNAM İNAN İNAT İNCE İNCİ İNEK İNEÇ İNHA İNLE İNME İNTİ İNİK İNŞA İPEK İPKA İPLE İRAP İRAT İRCA İRSİ İRİN İRİS İRİŞ İSAF İSAL İSLE İSOT İSTE İSİM İTAP İTFA İTKİ İTİŞ İVAZ İVGİ İVME İYON İYOT İZAH İZAM İZAN İZAZ İZAÇ İZBE İZCİ İZGE İZLE İZİN İÇER İÇKİ İÇRE İÇİM İÇİN İÇİR İÇİT İĞDE İĞNE İŞAR İŞBA İŞBU İŞLE İŞTE İŞVE İŞÇİ İŞİT ŞAFT ŞAKA ŞAKI ŞAKİ ŞALE ŞALT ŞALİ ŞAMA ŞANO ŞANS ŞARJ ŞARK ŞART ŞASE ŞASİ ŞATO ŞAVK ŞAYİ ŞAİR ŞAŞI ŞECİ ŞELF ŞEMA ŞEMS ŞENİ ŞERH ŞERÇ ŞERİ ŞEVK ŞEYH ŞIRA ŞOKE ŞOLO ŞORT ŞOSE ŞUBE ŞUFA ŞULE ŞURA ŞUUR ŞÜYU ŞİAR ŞİFA ŞİKE ŞİLE ŞİLT ŞİRK ŞİST ŞİTA ŞİVE ŞİİR ŞİŞE".split(" ");
+// Yaygın liste: herkesin bildiği kelimeler. Başlangıç kelimeleri, en kısa yol,
+// ipucu ve bilgisayarın hamleleri sadece buradan seçilir.
+const YAYGIN = new Set("ABLA ACAR ACİL ADAK ADAM ADAY ADET ADIM ADLİ ADİL AFET AHIR AKIL AKIM AKIN AKIT AKSİ ALAN ALAY ALET ALEV ALGI ALIM ALIN ALIŞ ALTI AMAÇ AMCA ANAÇ ANIT ANLA ANMA ANNE ARAÇ ARIT ARKA ARMA ARSA ARTI ARZU ARİF ASIL ASKI ASMA ATEŞ ATIK ATKI ATLA AVCI AVRO AVUT AVUÇ AYAK AYAR AYAZ AYIL AYIP AYIR AYNA AYNI AYRI AYVA AZAL AZİZ AÇAR AÇIK AÇMA AĞAÇ AĞIL AĞIR AĞIZ AĞLA AĞRI AİLE AŞIK BABA BACA BALE BALO BANK BANT BATI BAYİ BAZI BELA BERE BLOK BONE BORA BORU BORÇ BOYA BOZA BOĞA BURS BURÇ BÜRO BÜRÜ BÜST BÜYÜ BİNA BİRA CAMİ CARİ CENK CEZA CUMA CÜCE CİLA CİLT DADI DAHİ DAMA DANA DANS DARI DARP DAVA DAYA DAYI DEDE DEHA DELİ DEME DENE DENK DERE DERS DERT DERİ DEVE DOKU DOLU DORU DOST DOĞA DOĞU DUBA DURU DUYU DÖRT DÜET DİLE DİNÇ DİZE DİZİ DİŞİ EBRU EDİN EDİP EFOR EKLE EKSİ EKİM EKİP ELEN ELMA EMEK EMİN EMİR ENSE ERİK ERİT ERİŞ ESAS ESER ESKİ ESNE ESİR ETEK ETKİ ETÜT ETİK EVET EVLİ EVRE EĞİL EĞİT EŞYA EŞİT FARE FARK FAİZ FEDA FELÇ FENA FOTO FUAR FÜZE FİDE FİLE FİLM FİRE GASP GAZİ GECE GEMİ GENÇ GERİ GEZİ GIDA GRAM GRUP GÜVE GİŞE HACI HALA HALE HALI HALK HANE HARF HARÇ HATA HAVA HAİN HECE HOCA HİBE HİLE ILIK IŞIK JÜRİ KABA KADI KAFA KAFE KALE KALK KALP KAMA KAMP KAMU KANO KAOS KAPA KAPI KARA KARE KART KASA KASE KATI KAYA KAZA KAZI KAŞE KAŞI KEDİ KEFE KENT KERE KESE KIRA KIRK KIRP KISA KIYI KOCA KOKU KOLA KOLİ KONU KORK KORU KOVA KOYU KOZA KOŞU KRAL KRİZ KULE KUPA KURA KURT KURU KUTU KUZU KÖTÜ KÖŞE KÜFE KÜME KÜPE KÜRE KİLO KİRA KİŞİ LALE LAMA LAİK LEKE LOCA LÜKS LİNK LİRA LİSE MAAŞ MALA MANA MART MASA MAVİ MAYA MAÇA MAİL MERA MODA MOLA MÜZE MİDE MİNİ NANE NARA NOTA NİNE OBUR OCAK ODUN OFİS OKUL OKUR OKŞA OLAY OLTA OLUR OLUŞ OMUZ ONAR ONAY ONUR ORAN ORDU ORTA ORUÇ OTEL OTUR OTUZ OYNA OYUN OZAN PALA PAPA PARA PARK PATİ PAŞA PERİ PLAN PRİM PUAN PÜRE PİDE PİKE PİRE RANT RAZI REEL RENK RIZA ROTA RÜYA RİCA RİSK SAAT SADE SAHA SAKA SALI SALT SARF SARI SARK SARS SAYA SAYI SEDA SELE SENE SERA SERT SERİ SEVK SIKI SIRA SIRT SIVI SKOR SOBA SODA SOFA SORU SOYA SPOR STAR SULA SULH SULU SURE SUSA SÜRE SÜRT SÜRÜ SİLK SİMA SİNE SİTE TABİ TAKI TANE TANI TAPA TAPU TARA TARZ TAVA TAZE TAŞI TEKE TEPE TERE TERK TERS TEST TIKA TOKA TOTO TREN TURA TURP TİPİ UCUZ UFAK UFUK ULAŞ ULUS UMUT UNUT USTA USUL UTAN UYAN UYAR UYDU UYKU UYUM UZAK UZAN UZAT UZAY UZUN UÇAK UÇUR UĞUR UŞAK VAAT VADİ VAKA VALİ VAZO VEDA VELİ VERİ VİZE YAKA YALA YALI YAPI YARA YARI YASA YAYA YAZI YAŞA YEDİ YELE YENİ YIKA YIRT YURT YUVA YÜCE YÜRÜ ZARF ZEKA ZEKİ ZEVK ÇABA ÇAKI ÇALI ÇARE ÇARP ÇATI ÇENE ÇETE ÇIRP ÇÜRÜ ÇİFT ÇİVİ ÖDEV ÖDÜL ÖFKE ÖKÜZ ÖLÇÜ ÖLÜM ÖMÜR ÖNCE ÖNCÜ ÖNEM ÖNER ÖNLE ÖPÜŞ ÖRGÜ ÖVÜN ÖYKÜ ÖZEL ÖZEN ÖZLE ÖZÜR ÖĞLE ÜFLE ÜLKE ÜMİT ÜRET ÜRÜN ÜZÜM İADE İBRE İCAT İCRA İDAM İKNA İKİZ İLAH İLAN İLAÇ İLET İLGİ İLKE İLÇE İLİK İMAM İMAN İMAR İMHA İMLA İMZA İNAN İNCE İNCİ İNEK İNŞA İPEK İSTE İSİM İVME İZAH İZCİ İZLE İZİN İÇKİ İÇİR İŞLE İŞÇİ İŞİT ŞAKA ŞALE ŞANS ŞARJ ŞARK ŞART ŞAİR ŞEYH ŞUBE ŞURA ŞİKE ŞİİR ŞİŞE".split(" "));
+// 3 ve 5 harfli listeler (aynı kaynak; araclar/kelime-listesi.py ile üretildi).
+const KELIMELER3 = "ABA ABİ ACI ADA ADİ AFT AFİ AGU AHA AHU AHİ AKA AKI AKS AKÜ ALA ALG ALP ALT ALİ AMA ANA ANI ANT ANİ ARA ARI ARK ARP ART ARZ ARİ ARŞ ASA ASI ASK AST ASİ ATA ATE ATİ AUT AYA AYI AYN AZA AZI AÇI AĞA AĞI AİT AŞI AŞK BAD BAK BAL BAN BAP BAR BAS BAT BAV BAY BAZ BAÇ BAĞ BAŞ BED BEJ BEK BEL BEN BET BEY BEZ BEŞ BIK BOA BOL BOM BOP BOR BOT BOY BOZ BOĞ BOŞ BRE BUL BUN BUR BUT BUY BUZ BÖL BÖN BÖS BÖĞ BÜK BÜZ BİL BİN BİR BİS BİT BİZ BİÇ CAM CAN CAR CAY CAZ CAĞ CEP CER CET CIV CIZ COP COŞ CUK CUP CÜZ CİF CİM CİN CİP DAL DAM DAR DAV DAZ DAĞ DEF DEK DEL DEM DER DEV DEĞ DEŞ DIŞ DOK DOL DON DOY DOZ DOĞ DUA DUL DUN DUR DUT DUY DUŞ DÖK DÖN DÖV DÖŞ DÜK DÜN DÜR DÜZ DÜĞ DÜŞ DİK DİL DİN DİP DİT DİZ DİŞ EBE ECE EDA EDE EDİ EFE EGE EGO EKE EKO EKÜ ELA ELE ENE EPE ERG ERK ERİ EZA EĞE FAL FAN FAR FAY FAZ FAŞ FEK FEL FEN FER FES FIR FOB FOK FOL FON FOS FUL FUT FÖN FÖY FİL FİT FİĞ FİŞ GAF GAG GAH GAK GAM GAR GAZ GED GEL GEM GEN GER GEV GEY GEZ GEÇ GIK GIR GOL GRİ GUT GÖK GÖL GÖM GÖN GÖR GÖY GÖZ GÖÇ GÜL GÜM GÜN GÜR GÜT GÜZ GÜÇ GİR GİT GİY GİZ HAB HAC HAD HAF HAK HAL HAM HAN HAP HAR HAS HAT HAV HAZ HAÇ HEM HEP HER HIK HIR HIZ HOL HOR HOŞ HUN HUY HUĞ HUŞ HÖL HÜR HİN HİS HİT HİÇ ILI IRA IRK IRZ ISI IŞI JEL JET JUL JÖN JÜT JİG KAH KAK KAL KAM KAN KAP KAR KAS KAT KAV KAY KAZ KAÇ KAŞ KEF KEK KEL KEM KEP KER KES KET KEZ KEŞ KIH KIL KIN KIP KIR KIS KIT KIY KIZ KIĞ KIŞ KOD KOF KOK KOL KOM KON KOP KOR KOT KOV KOY KOZ KOÇ KOŞ KUL KUM KUP KUR KUS KUT KUZ KUŞ KÖK KÖR KÖS KÖY KÖZ KÜF KÜL KÜP KÜR KÜS KÜT KİK KİL KİM KİN KİP KİR KİT LAF LAK LAL LAM LAV LEB LEF LEH LEP LEY LEŞ LIĞ LOB LOK LOP LOR LOT LOĞ LOŞ LUP LÖK LÖP LÖS LÜP LİF LİG LİM LİR LİÇ MAH MAL MAS MAT MAÇ MAİ MAŞ MEN MET MEY MEÇ MIH MOR MUM MUZ MUŞ MİL MİM MİR MİS MİT NAL NAM NAN NAR NAS NAZ NEM NET NEV NEY NOM NOT NUR NİM NİŞ OBA ODA OMA ONA ONS ORA ORG OTA OTO OVA OYA PAH PAK PAL PAS PAT PAY PED PEK PER PES PEY PEÇ PEŞ PIS PIT PLİ POF POG POP POS POT POY POZ PUF PUL PUS PUT PÖÇ PÜF PÜR PİK PİL PİM PİR PİS PİŞ RAF RAM RAP RAY RET REY RIH ROL ROM ROP ROT RUF RUH RUJ RUN RUZ SAC SAF SAH SAK SAL SAM SAN SAP SAR SAT SAV SAY SAZ SAÇ SAĞ SEK SEL SEM SEN SER SES SET SEV SEZ SEÇ SIK SIN SIR SIZ SIĞ SKİ SOF SOK SOL SOM SON SOP SOR SOS SOY SUN SUP SUR SUS SUT SUÇ SÖK SÖN SÖR SÖV SÖZ SÜN SÜR SÜS SÜT SÜZ SİF SİL SİM SİN SİS SİT SİY SİZ TAB TAK TAL TAM TAN TAP TAR TAS TAT TAV TAY TAÇ TAŞ TEF TEK TEL TEM TEN TEP TER TEZ TIK TIN TIP TIR TIS TIĞ TOK TOL TON TOP TOR TOS TOY TOZ TUL TUN TUR TUT TUZ TUĞ TUŞ TÖR TÖZ TÜF TÜK TÜL TÜM TÜN TÜP TÜR TÜT TÜY TİK TİM TİN TİP TİZ UDİ ULA ULU UMU UYU UZA UZO VAR VAT VAZ VEN VER VIN VIZ VUR YAD YAK YAL YAN YAP YAR YAS YAT YAY YAZ YAĞ YAŞ YED YEK YEL YEM YEN YER YET YEĞ YIK YIL YIR YIĞ YOK YOL YOM YON YOR YOZ YOĞ YUM YUN YUT YÖN YÜK YÜN YÜZ YİT YİV ZAM ZAN ZAR ZAT ZAÇ ZAĞ ZEM ZEN ZER ZIH ZIP ZIT ZOM ZOR ZUM ZÜL ZİL ZİR ÇAK ÇAL ÇAM ÇAN ÇAP ÇAR ÇAT ÇAV ÇAY ÇAĞ ÇEK ÇEL ÇEÇ ÇIK ÇIN ÇIT ÇIV ÇIĞ ÇOK ÇOR ÇUL ÇÖK ÇÖL ÇÖM ÇÖP ÇÖZ ÇÖĞ ÇİL ÇİM ÇİP ÇİR ÇİS ÇİT ÇİY ÇİZ ÇİĞ ÇİŞ ÖCÜ ÖDE ÖGE ÖKE ÖLÇ ÖLÜ ÖRE ÖRF ÖRK ÖRS ÖRT ÖRÜ ÖTE ÖZE ÜRE ÜRK ÜRÜ ÜST ÜTÜ ÜYE ÜŞÜ İDE İFA İKA İKİ İLA İLE İLK İMA İNÇ İNİ İRK İRS İRİ İSE İTA İTİ İYE İYİ İŞE ŞAD ŞAH ŞAK ŞAL ŞAN ŞAP ŞAT ŞAZ ŞAŞ ŞEB ŞEF ŞEK ŞEM ŞEN ŞER ŞET ŞEV ŞEY ŞEŞ ŞIK ŞIP ŞOK ŞOM ŞOV ŞUA ŞUH ŞUT ŞİF ŞİP ŞİŞ".split(" ");
+const YAYGIN3 = "ADA AKI ALT ANA ANI ARA ARI ARK ART ASİ ATA AYI AZA AĞA AĞI AŞI AŞK BAK BAL BAR BAS BAT BAY BAZ BAĞ BAŞ BEL BEN BEY BEZ BEŞ BOL BOT BOY BOZ BOĞ BOŞ BUL BUZ BÖL BÜK BİL BİN BİR BİT BİÇ CAM CAN CEP COŞ CİN DAL DAM DAR DAĞ DEL DEV DEĞ DOL DON DOY DOĞ DUL DUR DUT DUY DÖK DÖN DÖV DÜN DÜZ DÜŞ DİK DİL DİN DİP DİZ DİŞ EBE EGO ERİ FAL FAN FAR FEN FES FON FİL GAZ GEL GEN GER GEZ GEÇ GOL GÖK GÖL GÖM GÖR GÖZ GÖÇ GÜL GÜN GÜÇ GİR GİT GİY HAK HAL HAM HAN HAP HAT HAÇ HER HIZ HOŞ IRK ISI JEL KAL KAN KAP KAR KAT KAZ KAÇ KAŞ KEK KEL KES KEZ KIL KIR KIZ KIŞ KOD KOL KOP KOR KOV KOY KOZ KOÇ KOŞ KUL KUM KUR KUS KUŞ KÖK KÖR KÖY KÜL KÜP KİL KİR LAF LİF LİG MAL MAT MAÇ MOR MUM MUZ NAL NAR NEM NET NOT OBA ODA OTO OVA OYA PAS PAY POP POZ PUL PİL PİS PİŞ RAF RAY RUH RUJ SAF SAL SAN SAP SAR SAT SAV SAY SAZ SAÇ SAĞ SEL SEN SER SES SET SEV SEÇ SIK SIR SOK SOL SON SOR SOY SUN SUS SUÇ SÖK SÖN SÖZ SÜR SÜS SÜT SÜZ SİL SİS TAK TAM TAN TAT TAY TAÇ TAŞ TEK TEL TEN TER TIP TIR TON TOP TOY TOZ TUR TUT TUZ TUŞ TÜL TÜM TÜP TÜR TÜY TİP ULU UYU UZA UZO VAR VER VUR YAK YAN YAP YAR YAS YAT YAY YAZ YAĞ YAŞ YEL YEM YEN YER YIK YIL YOK YOL YUT YÖN YÜK YÜN YÜZ ZAM ZAR ZOR ZİL ÇAK ÇAL ÇAM ÇAN ÇAP ÇAY ÇEK ÇIK ÇOK ÇÖK ÇÖL ÇÖP ÇÖZ ÇİM ÇİT ÇİZ ÇİĞ ÖDE ÖLÇ ÖRS ÖRT ÖTE ÜYE İKİ İLK İNİ ŞAL ŞAN ŞAŞ ŞEF ŞEY ŞIK ŞOK".split(" ");
+const KELIMELER5 = "AFYON ALDAN ALDAT ALKAN ALYAN ALYON ANYON AİDAT BABAÇ BACAK BADAL BADAS BADAT BADEM BADYA BADİK BAGAJ BAGET BAHAR BAHİR BAHİS BAKAM BAKAN BAKAÇ BAKIM BAKIN BAKIR BAKIŞ BAKLA BAKİR BALAK BALAR BALAT BALDO BALET BALIK BALKI BALON BALOZ BALTA BALYA BALİĞ BAMYA BANAK BANAL BANDO BANJO BANKA BANKO BANLA BANYO BANÇO BARAJ BARAK BARAN BARBA BARDA BARDO BAREM BARET BARIN BARIŞ BARKA BAROK BARON BARUT BARÇA BARİT BARİZ BASAK BASAR BASEN BASIK BASIM BASIN BASKI BASMA BASTI BASUR BASYA BASİL BASİT BATAK BATAR BATIK BATIL BATIN BATIR BATKI BATON BATUR BATİK BAVLI BAVUL BAYAN BAYAT BAYIL BAYIR BAYRI BAZAL BAZAN BAZEN BAZİK BAZİT BAĞAN BAĞDA BAĞIL BAĞIM BAĞIN BAĞIR BAĞIT BAĞIŞ BAĞLA BAŞAK BAŞAR BAŞAT BAŞKA BAŞLA BAŞLI BAŞTA BEBEK BECER BECET BEDEL BEDEN BEDÜK BEDİK BEDİR BEDİİ BEHER BEHRE BEKAR BEKAS BEKLE BEKRİ BEKÇİ BEKİN BEKİT BELCE BELDE BELEK BELEN BELER BELET BELEŞ BELGE BELGİ BELKİ BELLE BELLİ BELİK BELİR BELİT BELİĞ BENCE BENCİ BENEK BENGİ BENZE BENİZ BERAT BERKİ BERRİ BERİL BESLE BESTE BESİN BETER BETON BETİK BETİM BEYAN BEYAZ BEYİN BEYİT BEZEK BEZEN BEZGİ BEZLE BEZİK BEZİL BEZİR BEĞEN BEŞER BEŞLE BEŞME BEŞON BEŞİK BEŞİZ BIDIK BIKIŞ BILKI BIRAK BIYIK BIÇAK BIÇIK BIÇKI BOCUK BOLAL BOLAR BOLCA BORAK BORAN BORAT BORDA BORDO BORSA BORUK BORİK BOYAR BOYCA BOYLA BOYNA BOYUN BOYUT BOZAR BOZCA BOZLA BOZUK BOZUL BOZUM BOZUN BOZUŞ BOĞAK BOĞAZ BOĞUK BOĞUM BOĞUŞ BOŞAL BOŞAN BOŞAT BOŞLA BUCAK BUDAK BUDUN BUHAR BUHUR BUKLE BULAK BULAN BULAŞ BULUN BULUT BULUĞ BULUŞ BUMLA BUNAK BUNAL BURUK BURUN BURUŞ BUTON BUTİK BUYUR BUZLA BUZUL BUÇUK BUĞRA BUĞUR BÖBÜR BÖCEK BÖLGE BÖLME BÖLÜK BÖLÜM BÖLÜT BÖLÜŞ BÖNCE BÖREK BÖĞÜR BÜKEN BÜKÜK BÜKÜM BÜKÜN BÜKÜÇ BÜLUĞ BÜNYE BÜRÜK BÜRÜN BÜTAN BÜTEN BÜTÜN BÜYÜK BÜYÜT BİBER BİCİK BİDAR BİDAT BİDON BİJON BİKİR BİLAR BİLEK BİLET BİLEŞ BİLGE BİLGİ BİLYE BİLİM BİLİR BİLİŞ BİNDİ BİNEK BİNER BİNGİ BİNİT BİNİŞ BİRER BİREY BİRLE BİRUN BİRİK BİRİM BİTAP BİTEK BİTEY BİTLE BİTÜM BİTİK BİTİM BİTİR BİTİŞ BİZAR BİZCE BİZLE BİZON BİÇEM BİÇİM BİŞEK CACIK CAHİL CALİP CAMIZ CAMLA CAMİA CAMİT CANLI CANİP CARLA CARTA CAVLA CAZİP CEBRİ CEBİN CEBİR CEDRE CEDİT CEHRE CEHRİ CEHİL CEHİT CEKET CELAL CELBE CELEP CELSE CELİL CEMAN CEMET CEMRE CENAH CENAP CENUP CENİN CEREN CESET CESİM CEVAP CEVAZ CEVİR CEVİZ CEZAİ CEZBE CEZRİ CEZVE CEZİR CICIK CIRLA CIVIK CIVIT CIZIK CIZLA CONTA COPLA CORUM CUMBA CUNDA CUNTA CÜCÜK CÜLUS CÜMLE CÜRÜM CİBRE CİBİN CİCİK CİCİM CİDAL CİDAR CİHAN CİHAR CİHAT CİHAZ CİHET CİRİM CİRİT CİSİM CİVAN CİVAR CİĞER DADAN DADAŞ DAHİL DAKİK DALAK DALAN DALAT DALAŞ DALGA DALGI DALIZ DALLA DALYA DAMAK DAMAR DAMAT DAMGA DAMIT DAMLA DANIŞ DARAL DARAÇ DARAŞ DARIL DASİT DATİF DAVAR DAVUL DAVYA DAYAK DAYAN DAYAT DAZLA DAĞAR DAĞCI DAĞIL DAĞIT DAĞLA DAĞLI DEBİL DEDİR DEFET DEFLE DEFNE DEFİN DEHLE DEKAN DEKAR DEKOR DELEP DELGİ DELİK DELİL DELİR DEMEK DEMET DEMEÇ DEMLE DEMİN DEMİR DENEK DENET DENEY DENGE DENİM DENİZ DEPAR DERBİ DERGİ DERLE DERUN DERİN DERİŞ DESEN DESTE DEVAM DEVRE DEVRİ DEVİM DEVİN DEVİR DEVİT DEYİM DEYİŞ DEĞER DEĞEÇ DEĞME DEĞİL DEĞİM DEĞİN DEĞİR DEĞİŞ DEİST DEŞİK DILAK DIZLA DIĞAN DIŞLA DOBRA DOGMA DOKUN DOKUZ DOLAK DOLAM DOLAN DOLAP DOLAR DOLAY DOLAŞ DOLMA DOLUK DOLUM DOLUŞ DOMAL DOMUR DOMUZ DONAM DONAN DONAT DONRA DONUK DORSE DORUK DORUM DOYUM DOYUR DOĞAL DOĞAN DOĞAÇ DOĞMA DOĞRA DOĞRU DOĞUM DOĞUR DUBAR DUDAK DUHUL DULUK DUMUR DURAK DURAL DURAÇ DURUK DURUL DURUM DUVAK DUVAR DUYAR DUYUM DUYUR DUŞAK DÖKME DÖKÜK DÖKÜM DÖKÜN DÖLEK DÖLLE DÖLÜT DÖNEK DÖNEL DÖNEM DÖNEN DÖNER DÖNEÇ DÖNME DÖNÜK DÖNÜM DÖNÜT DÖNÜŞ DÖVEÇ DÖVME DÖVÜN DÖVÜŞ DÖŞEK DÖŞEM DÜBEL DÜBEŞ DÜDEN DÜDÜK DÜMEN DÜNÜR DÜRME DÜRÜM DÜVEL DÜVEN DÜVER DÜYEK DÜZEL DÜZEM DÜZEN DÜZEY DÜZEÇ DÜZLE DÜZME DÜĞME DÜĞÜM DÜĞÜN DÜŞES DÜŞEY DÜŞEŞ DÜŞLE DÜŞÜK DÜŞÜM DÜŞÜN DÜŞÜR DÜŞÜT DİBEK DİDAR DİDON DİDİN DİDİŞ DİKEL DİKEN DİKEY DİKEÇ DİKLE DİKME DİKSE DİKTA DİKTE DİKİL DİKİM DİKİT DİKİZ DİKİŞ DİLEK DİLEN DİLİM DİLİN DİNAR DİNCE DİNCİ DİNEK DİNEL DİNEN DİNGİ DİNLE DİNİŞ DİPLE DİREK DİREN DİRET DİREY DİREŞ DİRİL DİRİM DİRİĞ DİVAL DİVAN DİVİK DİVİT DİYAR DİYET DİYEZ DİYOT DİZEK DİZEL DİZEM DİZEY DİZGE DİZGİ DİZLE DİZİM DİZİN DİĞER DİŞLE DİŞLİ DİŞİL FAHTE FAHUR FAKAT FAKIR FAKÜL FAKİH FAKİR FALAN FALYA FANTİ FANYA FARAŞ FARBA FARİL FARİĞ FASET FASIL FASON FASİH FASİT FAYDA FAZLA FECİR FEHİM FEKÜL FELAH FELEK FEMUR FENİK FERAH FERAĞ FERDA FERDE FERDİ FERMA FERİH FERİK FESAT FESİH FETİH FETİŞ FEVRİ FIKRA FIRIN FIRKA FIRLA FIRÇA FISLA FITIK FIŞLA FODLA FODRA FODUL FOLAT FONDA FONLA FORMA FORSA FORTE FORUM FORZA FOSLA FOTON FULAR FULYA FUNDA FURYA FÜLUS FÜLÜS FÜNYE FÜZEN FİBER FİDAN FİFRE FİGAN FİKİR FİLAN FİLAR FİLET FİLOZ FİLİZ FİNİŞ FİRAK FİRAR FİRMA FİRİK FİTLE FİTNE FİTRE FİTİL FİTİN FİZİK FİŞEK FİŞLE GABYA GABİN GADİR GAFUR GAFİL GAKLA GALAT GALON GALOŞ GALİP GALİZ GAMBA GAMET GARAJ GARAZ GAREZ GAROZ GARİP GASIP GASİL GAYDA GAYET GAYRI GAYRİ GAYUR GAYYA GAZAL GAZAP GAZEL GAZLA GAZOZ GAZUP GAİLE GEBER GEBEŞ GEBRE GECİK GEDİK GEDİL GELEN GELİN GELİR GELİŞ GEMLE GENEL GENİZ GENİŞ GEOİT GEREK GEREN GEREÇ GERGİ GERÇİ GERİN GERİZ GETİR GEVEN GEVRE GEVİŞ GEVŞE GEYİK GEZLE GEZİN GEÇEK GEÇEN GEÇER GEÇİM GEÇİN GEÇİR GEÇİT GEÇİŞ GEĞİR GICIK GICIR GIDIK GIDIM GIRLA GOCUK GOCUN GONCA GULAŞ GULET GURLA GÖBEK GÖBEL GÖCEN GÖDEN GÖDEŞ GÖLEK GÖLER GÖLET GÖLGE GÖLLE GÖMÜK GÖMÜT GÖNEN GÖRÜM GÖRÜN GÖRÜŞ GÖTÜR GÖVDE GÖVEK GÖVEL GÖVEM GÖVER GÖYÜK GÖYÜN GÖZDE GÖZER GÖZET GÖZLE GÖZÜK GÖÇER GÖÇÜK GÖÇÜM GÖÇÜR GÖĞEM GÜBRE GÜCEN GÜCÜK GÜCÜN GÜDEK GÜDÜK GÜDÜM GÜLEÇ GÜLLE GÜLÜK GÜLÜT GÜLÜŞ GÜMEÇ GÜMLE GÜMÜL GÜMÜŞ GÜNCE GÜNDE GÜNEY GÜNEÇ GÜNEŞ GÜNLE GÜREŞ GÜRLE GÜVEN GÜVEY GÜVEZ GÜVEÇ GÜZEL GÜZEY GÜZLE GÜZÜN GÜĞÜM GİCİŞ GİDON GİDİŞ GİRİM GİRİŞ GİYİM GİYİN GİYİT GİZEM GİZLE GİZLİ HABİP HABİS HACET HACİM HACİR HACİZ HADIM HADİM HADİS HAFIZ HAFTA HAFİF HAFİT HAHAM HAKEM HAKLA HAKİM HAKİR HALAS HALAT HALAY HALEF HALEL HALEN HALET HALFA HALKA HALİK HALİM HALİS HALİÇ HAMAK HAMAL HAMAM HAMIZ HAMLA HAMLE HAMSE HAMSİ HAMUR HAMUT HAMİL HAMİŞ HANAY HANIM HANUT HAPAZ HAPİS HARAM HARAP HARAR HARAÇ HARCA HAREM HARIM HARIN HARLA HARTA HARİM HARİR HARİS HARİÇ HASAR HASAT HASEP HASET HASIL HASIM HASIR HASPA HASSA HASSE HASTA HASUT HASİS HATIL HATIR HATTA HATİF HATİM HATİP HAVAN HAVAS HAVAİ HAVLA HAVLU HAVRA HAVUT HAVUZ HAVUÇ HAVYA HAVZA HAVİL HAYAL HAYAT HAYDA HAYDİ HAYIF HAYIR HAYIT HAYIZ HAYLA HAYLİ HAYTA HAZAN HAZAR HAZIK HAZIM HAZIN HAZIR HAZİN HAÇLA HAİLE HAŞAT HAŞIL HAŞLA HAŞİN HAŞİR HAŞİV HAŞİŞ HEDEF HEDER HEDİK HEKİM HELAK HELAL HELKE HELME HELVA HELİK HELİS HEMEN HEPSİ HEREK HERİF HERİK HIFIZ HIRKA HIRLA HISIM HIYAR HIZAR HIZLA HIZLI HIŞIM HIŞIR HIŞLA HODAN HOHLA HOPLA HOPPA HORLA HOZAN HULUL HULUS HULYA HUMAR HUMOR HUMUS HUSUF HUSUL HUSUS HUZUR HÖDÜK HÖYÜK HÜKÜM HÜLLE HÜRLE HÜSÜN HÜZME HÜZÜN HİCAP HİCAZ HİKEM HİLAF HİLAL HİLAT HİLYE HİNDİ HİSAR HİSSE HİSSİ HİTAM HİTAN HİTAP JAKAR JETON JİKLE JİLET KABAK KABAN KABAR KABIZ KABLO KABUK KABUL KABUS KABZA KABİL KABİN KABİR KADAR KADEH KADEM KADER KADIN KADİM KADİT KAFUR KAFİR KAGİR KAHIR KAHYA KAHİL KAHİN KAHİR KAKAO KAKAÇ KAKIM KAKIÇ KAKIŞ KAKMA KAKUM KAKÜL KALAK KALAS KALAY KALEM KALFA KALGI KALIM KALIN KALIP KALIT KALIÇ KALYA KALÇA KAMAŞ KAMER KAMET KAMGA KAMIŞ KAMUS KAMİL KANAL KANAT KANCA KANIK KANIR KANIT KANKA KANLA KANON KANTO KANUN KANİŞ KAPAK KAPAN KAPAT KAPIL KAPIŞ KAPLA KAPSA KAPUT KAPUZ KAPİK KARAR KARAT KARGA KARGI KARGO KARHA KARIK KARIN KARIŞ KARLA KARMA KARNE KARNİ KAROT KARST KARYE KARŞI KASEM KASET KASIK KASIM KASIN KASIR KASIT KASİS KATAR KATET KATIK KATIL KATIM KATIR KATIŞ KATKI KATLA KATOT KATRE KATİL KATİP KAVAF KAVAK KAVAL KAVAS KAVGA KAVKI KAVLA KAVRA KAVUK KAVUN KAVUR KAVUT KAVUZ KAVUŞ KAVZA KAVİL KAVİM KAVİS KAYAK KAYAN KAYAR KAYAÇ KAYGI KAYIK KAYIN KAYIP KAYIR KAYIT KAYIŞ KAYNA KAYPA KAYRA KAYŞA KAZAK KAZAN KAZAZ KAZIK KAZIL KAZIN KAÇAK KAÇAR KAÇIK KAÇIL KAÇIN KAÇIR KAÇIŞ KAĞAN KAĞIT KAĞŞA KAŞAN KAŞAR KAŞIK KAŞIN KAŞLA KAŞİF KEBİR KEDER KEFAL KEFEK KEFEN KEFNE KEFİL KEFİR KEHLE KEKLE KEKRE KEKİK KELAM KELEK KELEM KELEP KELER KELEŞ KELLE KELİK KEMAN KEMER KEMRE KEMİK KEMİR KENET KEPEK KEPEZ KEPİR KERDE KERES KERKİ KERTE KERTİ KERİH KERİZ KESAT KESEK KESEL KESER KESKİ KESME KESRE KESİF KESİK KESİM KESİN KESİR KESİT KESİŞ KETAL KETEN KETLE KETON KEVEL KEVEN KEYİF KEŞEN KEŞKE KEŞLE KEŞİF KEŞİK KEŞİŞ KIDEM KILGI KILIF KILIK KILIR KILIÇ KILIŞ KIMIL KIMIZ KINAT KINLA KIPIK KIPRA KIRAN KIRAT KIRAY KIRAÇ KIRBA KIRIK KIRIM KIRIN KIRIT KIRIŞ KIRMA KISAL KISAS KISIK KISIM KISIN KISIR KISIT KISIŞ KITAL KITIK KITIR KIVAM KIVAN KIVIL KIVIR KIVRA KIYAK KIYAM KIYAS KIYGI KIYIK KIYIM KIYIN KIYIŞ KIYMA KIZAK KIZAN KIZAR KIZIL KIZIŞ KIŞIN KIŞIR KIŞLA KOALA KOBAY KOBRA KOCAL KOCAT KODLA KODON KOFRA KOFUL KOKAK KOKET KOKLA KOKOT KOKOZ KOKOŞ KOKUT KOKUŞ KOLAJ KOLAN KOLAY KOLEJ KOLLA KOLON KOLZA KOLİK KOLİT KOMAR KOMOT KOMUT KOMİK KONAK KONUK KONUM KONUR KONUT KONUŞ KONİK KOPAL KOPAR KOPEK KOPUK KOPUZ KOPİL KORAL KORNA KORNO KORSE KORTE KORUK KORUN KORZA KOTAN KOTAR KOTLA KOTON KOTRA KOVAN KOVLA KOVUK KOYAK KOYAR KOYUN KOYUT KOZAK KOÇAK KOÇAN KOÇUŞ KOĞUŞ KOŞAM KOŞAÇ KOŞUK KOŞUL KOŞUM KOŞUN KOŞUT KOŞUŞ KOŞİN KUBAR KUBAT KUBAŞ KUBUR KUCAK KUDUR KUDUZ KUKLA KULAK KULAÇ KULUN KUMAR KUMAŞ KUMLA KUMUL KUMUÇ KUNDA KUPLE KUPÜR KURAK KURAL KURAM KURCA KURNA KURUL KURUM KURUT KURUŞ KURYA KURYE KUSUR KUTAN KUTLA KUTLU KUTNU KUTSA KUTSİ KUTUP KUTUR KUYUM KUĞUR KUŞAK KUŞAN KUŞAT KUŞET KÖKLE KÖMÜR KÖMÜŞ KÖPEK KÖPÜK KÖPÜR KÖREL KÖRLE KÖRPE KÖRÜK KÖSEM KÖTEK KÖZLE KÖÇEK KÖŞEK KÜKRE KÜLEK KÜLLE KÜLLİ KÜLTE KÜLÇE KÜNDE KÜNYE KÜRAR KÜREK KÜRNE KÜSUF KÜSUR KÜTLE KÜTİN KÜŞAT KÜŞNE KÜŞÜM KİBAR KİBİR KİKLA KİLER KİLLE KİLİM KİLİT KİLİZ KİNCİ KİNİK KİNİN KİNİŞ KİPLE KİRDE KİRPİ KİRVE KİRİK KİRİŞ KİSPİ KİSVE KİTAP KİTLE KİTRE KİTİN KİZİR KİŞNE LADEN LADES LADİN LAFIZ LAGAR LAHUT LAHİT LAKİN LAMBA LANDO LANET LARGO LASTA LATİF LAVAJ LAVAŞ LAVTA LAYIK LAZIM LAZUT LAÇIN LAĞIM LAĞIV LEHİM LEMUR LEZAR LEÇEK LEĞEN LIĞLA LOKAL LOKUM LONCA LONGA LOPUR LOĞLA LÖKLE LÜMEN LÜNET LİBRE LİFLE LİKEN LİKİT LİMAN LİMON LİMİT LİNET LİNİN LİPİT LİRET LİRİK LİSAN LİTRE LİVAR MAADA MABAT MABET MABUT MACUN MADAM MADEM MADEN MADER MADUN MAFYA MAHAL MAHNA MAHRA MAHUR MAHUT MAHYA MAHİR MAKAK MAKAM MAKAS MAKET MAKSİ MAKUL MAKUS MALAK MALAZ MALCA MALEN MALUL MALUM MALYA MALİK MAMUL MAMUR MAMUT MANAS MANAT MANAV MANCA MANDA MANEJ MANEN MANGA MANGO MANTI MANTO MANTİ MANYA MANİA MAPUS MARAL MARAZ MARDA MARKA MARKE MARKİ MARON MARTI MARUF MARUL MARUZ MARYA MARİZ MASAJ MASAL MASAT MASKE MASON MASTI MASUM MASUN MATAH MATEM MATLA MATUF MATUH MATİZ MAVAL MAVNA MAVRA MAYIN MAYIS MAYIŞ MAYNA MAZAK MAZUR MAİLE MAŞER MECAL MECAZ MEDAR MEDET MEFUL MEHAZ MEHEL MEHLE MEHİL MEKAN MEKİK MELAL MELAS MELEK MELES MELEZ MELEŞ MELON MELUL MELUN MELÜL MELİK MEMAT MEMUL MEMUR MENET MERAK MERAM MERCİ MEREK MERES MERET MERMİ MESAJ MESAİ MESEL MESEN MESES MESUL METAL METAN METRE METRO METİL METİN METİS MEVDU MEVKİ MEVZU MEVZİ MEYAN MEYİL MEZAR MEZAT MEZON MEZUN MEZÜR MEĞER MEŞİN MICIR MIHLA MIRLA MIRRA MISIR MISRA MODEL MODEM MODÜL MOLAS MOLLA MONAT MORAL MORAR MORTO MORUK MOTEL MOTTO MOZAK MUCUK MUCUR MUCİP MUCİR MUCİT MUDİL MUFLA MUHAL MUHAT MUHİK MUHİL MUHİP MUHİT MUJİK MUKUS MUMLA MUMYA MUSIR MUSON MUTAF MUTAT MUTLU MUYLU MUZIR MUZUR MUZİP MİKAP MİLAT MİLEL MİLİM MİLİS MİMAR MİMLE MİMİK MİNİK MİRAS MİRAT MİRAÇ MİRİM MİSAK MİSAL MİSEL MİSİL MİSİS MİTİL MİYAR MİYAV MİYAZ MİZAH MİZAN MİZAÇ MİÇEL NABIZ NACAK NADAN NADAS NADİM NADİR NAFIA NAFTA NAHAK NAHIR NAKIS NAKIZ NAKIŞ NAKİL NAKİP NAKİT NALAN NALIN NALLA NALÇA NAMUS NANAY NANİK NASIL NASIP NASIR NASİP NASİR NATIR NATUK NATÜR NAZAL NAZAR NAZIR NAZİK NAZİL NAZİR NAÇAR NAŞİR NEDEN NEDİM NEFER NEFES NEFİR NEFİS NEFİY NEHİR NEHİY NEKES NEKRE NELER NESİH NESİL NESİM NESİR NESİÇ NEVİR NEZLE NEZİF NEZİH NEZİR NEŞİR NODUL NODÜL NOKRA NOKTA NUMEN NUTUK NİCEL NİHAN NİHAİ NİKAH NİKAP NİKEL NİMET NİPEL NİSAN NİSAP NİSAİ NİSPİ NİTEL NİYAZ NİYET NİŞAN PAFTA PAGAN PAHAL PAHLA PAKET PAKLA PALAN PALAS PALAZ PALET PALTO PAMPA PAMUK PANDA PANEL PANİK PAPAK PAPAZ PAPEL PARAF PARKA PARKE PARLA PARPA PARSA PARYA PARÇA PASAJ PASAK PASTA PATAK PATEN PATLA PATİK PATİS PAYAM PAYAN PAYDA PAYEN PAYET PAYLA PAZAR PAZEN PAÇAL PEDER PEKİT PEKİŞ PELET PELİN PELİT PENES PERDE PEREN PERKİ PERMA PERMİ PERON PERVA PESEK PETEK PEYDA PEŞİN PIHTI PINAR PIRLA PIRPI PIRTI POLAR POLAT POMAT POMPA PORTE PORTO POSTA POTUK POTUR POZLA PUFLA PULLA PUMBA PÖÇÜK PÜREN PÜRÜZ PİKAJ PİKAP PİKET PİNEL PİNES PİPET PİRİT PİSİK PİSİN PİTON PİYAN PİYAZ PİYES PİYON PİŞEK PİŞİK PİŞİM PİŞİR RABIT RADAR RAFYA RAFİT RAHAT RAHLE RAHNE RAHİM RAHİP RAKAM RAKET RAKIM RAKOR RAKİK RAKİP RAKİT RAMAK RAMPA RANDA RANZA RAPOR RASAT RASIT RASPA RECİM REDİF REFET REFİK REJİM REKOR REKİZ REMEL REMİL REMİZ RESEN RESUL RESİF RESİM REVİR REVİŞ REZİL REÇEL REŞME RIZIK ROKET ROZET RULET RUMBA RUNİK RÜKÜN RÜKÜŞ RİJİT RİMEL RİNİT RİTİM SABAH SABAN SABIK SABIR SABUH SABUN SABUR SABİT SADAK SADIK SADIR SADİK SAFER SAFHA SAFRA SAFİR SAGAR SAHAF SAHAN SAHNE SAHRA SAHRE SAHTE SAHUR SAHİH SAHİL SAHİP SAKAF SAKAK SAKAL SAKAR SAKAT SAKIN SAKIT SAKIZ SAKLA SAKLI SAKSI SAKİL SAKİM SAKİN SAKİT SALAH SALAK SALAM SALAT SALAŞ SALEP SALGI SALIK SALIM SALIN SALKI SALLA SALON SALOZ SALPA SALSA SALTA SALTO SALVO SALYA SALÇA SALİM SALİP SAMAN SAMBA SAMSA SAMUR SAMUT SANAL SANAT SANCI SANGI SANIK SANRI SAPAK SAPAN SAPIK SAPIT SAPKI SAPLA SAPTA SARAK SARAR SARAT SARAY SARAÇ SARGI SARIK SARIM SARIN SARMA SARPA SARİG SARİH SATAŞ SATEN SATIH SATIM SATIR SATIŞ SATİR SAVAK SAVAN SAVAT SAVAŞ SAVCI SAVLA SAVSA SAVUL SAVUN SAVUR SAVUŞ SAYAÇ SAYFA SAYGI SAYHA SAYIM SAYIN SAYIŞ SAYLA SAYRI SAZAK SAZAN SAÇAK SAÇIK SAÇMA SAĞAL SAĞCI SAĞIM SAĞIN SAĞIR SAĞLA SAĞRI SEBUM SEBİL SEDEF SEDİR SEFER SEFİH SEFİL SEFİR SEGAH SEHER SEHİM SEHİV SEKEL SEKİL SEKİZ SELAM SELEF SELEK SELEN SELVA SELVİ SELİS SEMAH SEMAN SEMAİ SEMER SEMİR SEMİZ SENEK SENET SENİR SENİT SEPEK SEPET SERAK SERAP SEREN SERGİ SERUM SERVİ SERİM SERİN SERİŞ SESLE SESLİ SESÇİ SETER SETRE SETİK SETİR SEVAP SEVER SEVGİ SEVİM SEVİN SEYEK SEYİR SEYİS SEYİT SEZGİ SEZON SEZİN SEZİŞ SEÇAL SEÇİK SEÇİL SEÇİM SEĞİR SICAK SIFAT SIFIR SIKIL SIKIM SIKIN SIKIT SIKIŞ SIKÇA SINIF SINIK SINIR SIRAT SIRIK SIRIM SIRIT SIRLA SIRLI SIRMA SIRÇA SITMA SIVAT SIVAŞ SIVIK SIVIN SIVIŞ SIYGA SIYGI SIYIR SIZAK SIZIM SIZIR SIZLA SIĞIN SIĞIR SIĞIŞ SIĞLA SOFRA SOFTA SOKAK SOKET SOKRA SOKUL SOKUM SOKUR SOKUŞ SOLAK SOLLA SOLUK SOMAK SOMON SOMUN SOMUR SOMUT SONAR SONAT SONDA SONLA SONLU SONRA SORUM SORUN SORUŞ SOYLU SOYUN SOYUT SOĞAN SOĞUK SOĞUR SOĞUT SOĞUŞ STRES STREÇ SUBUK SUCUK SUCUL SUDAK SUDAN SULAK SULAN SULTA SULUK SUMAK SUMEN SUNAK SUNTA SURAT SURET SUSAK SUSAM SUSTA SUVAR SUVAT SUYUK SÖKEL SÖKÜK SÖKÜL SÖKÜM SÖKÜN SÖMÜR SÖNÜK SÖNÜM SÖVEN SÖVÜŞ SÖZDE SÖZEL SÖĞÜT SÖĞÜŞ SÜBEK SÜDRE SÜLUK SÜLÜK SÜLÜN SÜLÜS SÜMEK SÜMEN SÜMÜK SÜPER SÜPÜR SÜRAT SÜREK SÜREÇ SÜRFE SÜRME SÜRRE SÜRÜL SÜRÜM SÜRÜN SÜRÜT SÜSEN SÜSLE SÜSLÜ SÜTLÜ SÜTRE SÜVEN SÜYEK SÜYÜM SÜZEK SÜZÜK SÜZÜL SİBAK SİCİL SİCİM SİDİK SİFON SİFİN SİGAR SİHİR SİKKE SİKLE SİLAH SİLAJ SİLGİ SİLKİ SİLLE SİLME SİLİK SİLİN SİLİS SİMİT SİNEK SİNLE SİNİK SİNİR SİPER SİREN SİRKE SİTİL SİVİL SİYAH SİYAK SİYEK SİYER SİYEZ SİĞİL TABAK TABAN TABET TABLA TABLO TABUR TABUT TABYA TABİP TABİR TABİİ TACİL TACİR TACİZ TADAT TADIM TADİL TAFRA TAFTA TAHIL TAHRA TAHTA TAHİN TAKAS TAKAT TAKIK TAKIL TAKIM TAKIN TAKIŞ TAKKE TAKLA TAKSA TAKSİ TAKTİ TAKVA TAKİM TAKİP TALAK TALAN TALAZ TALAŞ TALEP TALİH TALİK TALİL TALİM TALİP TAMAH TAMAM TAMLA TAMİK TAMİM TAMİR TANEN TANGO TANIK TANIM TANIT TANIŞ TANLA TANRI TANİN TAPAN TAPIN TAPON TAPİR TARAF TARAK TARAN TARAZ TARAŞ TARET TARIM TARLA TARTI TARİF TARİH TARİK TARİZ TASAR TASIM TASLA TASMA TATAR TATİL TAVAF TAVAN TAVIR TAVLA TAVSA TAVUK TAVUS TAVİK TAVİZ TAYFA TAYGA TAYIN TAYLA TAYİN TAYİP TAZİM TAZİP TAZİZ TAŞIL TAŞIM TAŞIN TAŞIR TAŞIT TAŞLA TAŞRA TEBER TECİL TECİM TEFEK TEHİR TEKEL TEKER TEKKE TEKLE TEKME TEKNE TEKST TEKİL TEKİN TEKİR TEKİT TELAŞ TELEF TELEK TELEM TELES TELLE TELVE TELİF TELİN TELİS TEMAS TEMEK TEMEL TEMİN TEMİZ TENGE TENTE TENİS TEPKE TEPKİ TEPSİ TEPİK TEPİN TEPİR TEPİŞ TERAS TERBİ TEREK TERES TERFİ TERKİ TERLE TERME TERZİ TERİM TESİR TESİS TESİT TETİK TETİR TEVDİ TEVEK TEVKİ TEVSİ TEVZİ TEVİL TEYEL TEYİT TEZAT TEZEK TEZLE TEİST TEŞNE TIFIL TIKAÇ TIKIM TIKIN TIKIR TIKIZ TIKIŞ TIKLA TIMAR TINLA TIRAK TIRAŞ TIRIK TIRIL TIRIS TISLA TOHUM TOKAT TOKAÇ TOKUZ TOKUŞ TOMAK TOMAR TOMUR TONER TONGA TONLA TONİK TOPAK TOPAL TOPAZ TOPAÇ TOPLA TOPLU TOPUK TOPUR TOPUT TOPUZ TOPİK TORAK TORBA TORNA TORUM TORUN TORİK TOSLA TOSUN TOTAL TOYGA TOZAN TOZAR TOZAT TOZUT TULUK TULUM TULUP TUMBA TUNİK TURAÇ TURBA TURBO TURFA TURLA TURNA TURNE TURNO TURTA TUTAK TUTAM TUTAR TUTAÇ TUTUK TUTUL TUTUM TUTUN TUTUŞ TUZAK TUZLA TUĞLA TUĞRA TUŞLA TVİST TÖREL TÖREN TÖZEL TÜFEK TÜKEN TÜKET TÜMCE TÜMEL TÜMEN TÜMLE TÜNEK TÜNEL TÜPLE TÜREL TÜREV TÜRÜM TÜRÜZ TÜTÜN TÜZEL TÜZÜK TİKEL TİLKİ TİNER TİPLE TİPİK TİRAJ TİRAN TİRAT TİRLE TİRİT TİRİZ TİRŞE TİTAN TİTRE TİTİZ VAHİM VAHİT VAHİY VAKAR VAKIA VAKIF VAKLA VAKUM VAKUR VAKİT VALİZ VAPUR VARAK VARAN VARGI VARTA VARİL VARİS VARİT VASAL VASAT VASIF VASIL VATAN VAŞAK VECİH VECİT VECİZ VEHİM VEKİL VELET VELEV VELUR VELUT VERDİ VEREM VEREV VERGİ VERİM VERİT VEZİN VEZİR VICIK VINLA VIRLA VIZLA VOKAL VOLAN VURAÇ VURUK VURUL VURUŞ VUSUL VÜSAT VİRAJ VİRAL VİRAN VİSAL VİTİR VİYAK VİZON VİŞNE YABAN YADSI YAFTA YAHUT YAKAR YAKIM YAKIN YAKIT YAKIŞ YAKUT YAKİN YALAK YALAN YALAZ YALIM YALIN YALIT YALIZ YALPA YALPI YAMAK YAMAL YAMAN YAMAÇ YAMUK YAMUL YANAK YANAL YANAY YANAZ YANAŞ YANGI YANIK YANIL YANIT YANKI YANLA YANLI YANSI YANŞA YAPAK YAPAY YAPIK YAPIM YAPIN YAPIT YAPIŞ YARAN YARAR YARAT YARAŞ YARDA YAREN YARGI YARIK YARIM YARIN YARIŞ YARKA YARMA YASAK YASAL YASLA YASSI YASTA YATAK YATAY YATIK YATIM YATIR YATIŞ YATSI YATUK YAVAN YAVAŞ YAVSI YAVUZ YAYAN YAYGI YAYIK YAYIL YAYIM YAYIN YAYLA YAZAR YAZGI YAZIK YAZIM YAZIN YAZIT YAZIŞ YAZLA YAZMA YAĞCI YAĞIR YAĞIZ YAĞLA YAĞMA YAŞAM YAŞAR YAŞIT YEDEK YEDİR YEDİZ YEGAH YEGAN YEKUN YEKİN YELEK YELEÇ YELLE YELSE YELVE YELİN YEMEK YEMLE YEMİN YEMİŞ YENGE YENGİ YENİK YENİŞ YERGİ YERLİ YERİN YETER YETİK YETİM YETİN YETİR YETİŞ YEYGİ YEĞEN YEĞLE YEĞİN YEŞER YEŞİL YEŞİM YIKAN YIKIK YIKIM YIKIŞ YILAN YILGI YILIK YILIŞ YILKI YILLA YIPRA YIRIK YIRLA YIVIŞ YIĞIN YOKLA YOKSA YOKUM YOKUŞ YOLAK YOLLA YOLUK YOLUN YONCA YONGA YORGA YORUM YOSUN YOĞAL YOĞUN YOĞUR YOĞUŞ YUDUM YULAF YULAR YUMAK YUMUK YUMUR YUNAK YUTAK YUTUM YUVAK YUVAR YÖNEL YÖNET YÜKLE YÜKÜM YÜKÜN YÜLÜK YÜLÜN YÜPÜR YÜREK YÜRÜK YÜRÜN YÜRÜT YÜZDE YÜZER YÜZEY YÜZLE YÜZÜK YİRİK YİTİK YİTİM YİTİR YİYİM YİĞİT ZABIT ZABİT ZAFER ZAHİR ZAHİT ZALİM ZAMAN ZAMİR ZANKA ZANLI ZARAR ZARTA ZARİF ZATEN ZAYIF ZAĞAR ZAĞLA ZECİR ZEFİR ZEHİR ZELVE ZELİL ZEMİN ZERDE ZERRE ZEYİL ZIHLA ZIPIR ZIPKA ZIPLA ZIRLA ZIRVA ZIVIR ZORBA ZORLA ZUHUR ZURNA ZİFİN ZİFİR ZİHİN ZİKİR ZİRVE ZİYAN ÇABUK ÇADIR ÇAKAL ÇAKAR ÇAKER ÇAKIL ÇAKIM ÇAKIN ÇAKIR ÇAKIŞ ÇAKMA ÇAKRA ÇALAK ÇALAP ÇALAR ÇALGI ÇALIK ÇALIM ÇALIŞ ÇALKA ÇALKI ÇALMA ÇALTI ÇAMAT ÇAMUR ÇANAK ÇAPAK ÇAPAR ÇAPKI ÇAPLA ÇAPUL ÇAPUT ÇARIK ÇARKA ÇARPI ÇARŞI ÇASAR ÇATAK ÇATAL ÇATIK ÇATIN ÇATIŞ ÇATKI ÇATLA ÇAVUN ÇAVUŞ ÇAYAN ÇAYIR ÇAĞIR ÇAĞLA ÇAĞRI ÇAŞIT ÇEBİÇ ÇECİK ÇEDİK ÇEHRE ÇEKEK ÇEKEL ÇEKEM ÇEKER ÇEKME ÇEKÜL ÇEKİK ÇEKİL ÇEKİM ÇEKİN ÇEKİÇ ÇEKİŞ ÇELEK ÇELEN ÇELGİ ÇELME ÇELİK ÇELİM ÇELİŞ ÇEMEN ÇEMRE ÇEMÇE ÇEMİÇ ÇENEK ÇENET ÇENGİ ÇEPEL ÇEPER ÇEPEZ ÇEPİN ÇERAĞ ÇEREZ ÇERÇİ ÇETİN ÇEVRE ÇEVRİ ÇEVİK ÇEVİR ÇEŞME ÇIBAN ÇIKAK ÇIKAR ÇIKIK ÇIKIN ÇIKIT ÇIKIŞ ÇIKMA ÇIKRA ÇILAN ÇINAR ÇINLA ÇIPIR ÇIRAK ÇIRAĞ ÇIRPI ÇITAK ÇITLA ÇIVLA ÇIYAN ÇIĞIR ÇOBAN ÇOCUK ÇOKAL ÇOKRA ÇOKSA ÇOKÇA ÇOLAK ÇOLUK ÇOMAK ÇOMAR ÇOPRA ÇOPUR ÇORAK ÇORAP ÇORBA ÇOTRA ÇOTUK ÇOĞAL ÇOĞUL ÇOĞUN ÇUBUK ÇULHA ÇULLA ÇUPRA ÇÖKEK ÇÖKEL ÇÖKER ÇÖKÜK ÇÖKÜM ÇÖKÜŞ ÇÖMEL ÇÖMEZ ÇÖMÇE ÇÖREK ÇÖVEN ÇÖZÜK ÇÖZÜM ÇÖZÜN ÇÖZÜŞ ÇÖĞÜN ÇÖĞÜR ÇÜRÜK ÇİLEK ÇİLET ÇİMEK ÇİMEN ÇİMLE ÇİRİŞ ÇİSET ÇİTEN ÇİTLE ÇİTME ÇİVİT ÇİYLE ÇİYSE ÇİZGE ÇİZGİ ÇİZME ÇİZİK ÇİZİM ÇİÇEK ÇİĞİN ÇİĞİT ÇİŞİK ŞABAN ŞAFAK ŞAFUL ŞAHAP ŞAHNE ŞAHİN ŞAHİT ŞAKAK ŞAKLA ŞAKRA ŞAKUL ŞALAK ŞAMAN ŞAMAR ŞAMİL ŞAPEL ŞAPKA ŞAPLA ŞARAP ŞARKI ŞARKİ ŞARLA ŞARPİ ŞATIR ŞAVKI ŞAVUL ŞAYAK ŞAYAN ŞAYET ŞAYKA ŞAYİA ŞAŞIR ŞEBEK ŞEDİT ŞEFİK ŞEHİR ŞEHİT ŞEKEL ŞEKER ŞEKİL ŞELEK ŞENEL ŞEPİT ŞEREF ŞERİF ŞERİK ŞERİR ŞERİT ŞETİM ŞIMAR ŞIPKA ŞIRAK ŞIRLA ŞORLA ŞUBAT ŞUTLA ŞİFLE ŞİFON ŞİFRE ŞİLİN ŞİNİK ŞİRİN ŞİŞEK ŞİŞLE ŞİŞİK ŞİŞİN ŞİŞİR".split(" ");
+const YAYGIN5 = "ALDAT BACAK BADEM BAGAJ BAHAR BAHİS BAKAN BAKIM BAKIN BAKIR BAKIŞ BAKLA BALIK BALON BALTA BAMYA BANKA BANKO BANYO BARAJ BARIN BARIŞ BARUT BASIN BASKI BASİT BATIK BATIR BAVUL BAYAN BAYAT BAYIL BAYIR BAĞIR BAĞLA BAŞAR BAŞLA BEBEK BECER BEDEL BEDEN BEKÇİ BELDE BELGE BELİR BENEK BENİZ BERAT BESİN BETON BEYAZ BEYİN BEĞEN BIRAK BIYIK BIÇAK BOZUL BOŞAL BOŞAN BOŞAT BUCAK BUDAK BUHAR BULUN BULUT BULUŞ BUNAL BURUK BURUN BUTİK BUYUR BÖCEK BÖLGE BÖLME BÖLÜK BÖLÜM BÖLÜŞ BÖREK BÜYÜT BİBER BİLEK BİLET BİLGE BİLGİ BİLYE BİLİM BİNEK BİRİK BİTİR BİTİŞ BİÇİM CACIK CEVAP CEVİZ CÜMLE CİHAZ CİSİM CİVAR CİĞER DALAK DALGA DALGI DAMAK DAMAR DAMAT DAMGA DAMLA DANIŞ DARAL DARIL DAVUL DAYAK DAYAN DAĞIL DAĞIT DELİK DELİL DEMET DEMİR DENEY DENGE DENİZ DERGİ DERİN DEYİM DEĞER DEĞİŞ DEŞİK DOKUN DOKUZ DOLAN DOLAP DOLAR DOLAŞ DOLUM DONUK DOYUR DOĞAL DOĞRU DOĞUM DOĞUR DUDAK DURAK DURUM DUVAK DUVAR DUYUR DÖKÜN DÖNÜŞ DÖVÜŞ DÜDÜK DÜMEN DÜRÜM DÜZEL DÜZEN DÜZEY DÜĞÜM DÜĞÜN DÜŞÜK DÜŞÜN DÜŞÜR DİKEL DİKEN DİKEY DİKİŞ DİLEK DİLİM DİREK DİREN DİRİL DİZEL DİZGİ DİZİM FAKİR FASIL FIKRA FIRIN FIRLA FIRÇA FORMA FORUM FİDAN FİKİR FİLİZ FİRMA FİŞEK GARAJ GAZOZ GECİK GELİN GELİR GELİŞ GENEL GENİŞ GEREK GERGİ GETİR GEYİK GEZİN GEÇİM GEÇİN GEÇİR GEÇİT GÖBEK GÖLGE GÖTÜR GÖZET GÖÇÜK GÜLÜŞ GÜNEY GÜNEŞ GÜREŞ GÜVEN GÜVEÇ GÜZEL GİRİŞ GİYİM GİYİN GİZEM HAFIZ HAFTA HAKEM HALAT HALAY HALKA HAMAK HAMAL HAMAM HAMLE HAMSİ HAMUR HANIM HAPİS HARAP HARCA HASAR HASAT HASTA HATIR HAVUZ HAVUÇ HAYAL HAYAT HAYIR HAZIR HAŞLA HEDEF HEKİM HELVA HIRKA HIRLA HIZLI HOPLA HORLA HUZUR HİNDİ HİSSE JETON KABAK KABAN KABAR KABLO KABUK KABUL KABUS KADEH KADER KADIN KALAS KALAY KALEM KALIN KALIP KALÇA KAMIŞ KANAL KANAT KANCA KANUN KAPAK KAPAN KAPAT KAPIL KAPIŞ KAPLA KAPSA KARAR KARGA KARGO KARIN KARIŞ KARMA KARNE KARŞI KASET KASIK KATIK KATIL KATIR KATKI KATLA KAVAK KAVAL KAVGA KAVRA KAVUK KAVUN KAVUR KAVUŞ KAYAK KAYGI KAYIK KAYIN KAYIP KAYIT KAYIŞ KAZAK KAZAN KAZIK KAÇIN KAÇIR KAĞIT KAŞAR KAŞIK KAŞIN KEDER KEFAL KEFEN KEFİL KEKİK KEMAN KEMER KEMİK KEPEK KESER KESİK KESİM KESİN KESİR KILIF KILIK KILIÇ KIRAÇ KIRIK KIRMA KISAL KISIK KISIM KISIR KIVIR KIYMA KIZAK KIZAR KIZIL KIZIŞ KOKLA KOLAY KOLLA KOMİK KONAK KONUK KONUM KONUT KONUŞ KOPAR KOPUK KORNA KOVAN KOYUN KOZAK KOŞUL KOŞUM KUCAK KUDUR KULAK KULAÇ KUMAR KUMAŞ KURAK KURAL KURUM KURUŞ KUTLA KUŞAK KUŞAN KUŞAT KÖMÜR KÖPEK KÖPÜK KÖPÜR KÖRÜK KÜREK KİBAR KİLER KİLİM KİLİT KİRİŞ KİTAP LAMBA LEHİM LEĞEN LOKUM LİMAN LİMON MACUN MADEN MAKAM MAKAS MANAV MANTI MARKA MARTI MARUL MASAJ MASAL MASUM MATEM MAYIN MAYIS MEKİK MELEK MELEZ MEMUR MERAK MESAJ METAL METRE METRO METİN MEZAR MEZUN MISIR MODEL MUTLU MİRAS MİZAH NABIZ NAKIŞ NAKİT NAZAR NAZİK NEFES NEHİR NOKTA NİŞAN PAKET PALET PALTO PAMUK PANDA PANEL PANİK PARKE PARLA PARÇA PASTA PATEN PATLA PATİK PAYLA PAZAR PERDE PETEK POMPA POSTA PİŞİR RADAR RAHAT RAKAM RAKİP RAPOR RESİM ROKET ROZET SABAH SABIR SABUN SAHNE SAHTE SAHİL SAKAL SAKAR SAKAT SAKIN SAKIZ SAKLA SAKİN SALAM SALLA SALON SALÇA SAMAN SANAT SANCI SAPAK SAPAN SAPLA SAPTA SARAY SARGI SARIK SARMA SATAŞ SATIR SATIŞ SAVAŞ SAVUN SAVUR SAYFA SAYGI SAYIM SAZAN SAÇAK SAĞIR SAĞLA SEDEF SEDİR SEFER SEKİZ SEPET SERGİ SERUM SERİN SEVAP SEVGİ SEVİN SEZON SICAK SIFAT SIKIL SIKIŞ SINIF SINIR SIRIK SIRIT SIRMA SIYIR SIZLA SIĞIN SIĞIR SOFRA SOKAK SOKET SOKUL SOLAK SOLLA SOLUK SOMUN SORUN SOYUN SOYUT SOĞAN SOĞUK SOĞUT SUCUK SULAK SUSAM SÖKÜL SÖĞÜT SÜLÜK SÜPÜR SÜREK SÜREÇ SÜRÜN SÜZÜL SİHİR SİLGİ SİLİK SİMİT SİNEK TABAK TABAN TABLO TABUT TAHTA TAKAS TAKIL TAKIM TAKLA TAKSİ TANIK TANIM TANIŞ TARAF TARAK TARIM TARLA TARTI TARİF TARİH TATİL TAVAN TAVLA TAVUK TAYFA TAŞIN TAŞIR TAŞIT TAŞLA TEKEL TEKER TEKME TEKNE TEMEL TEMİZ TENİS TEPSİ TEPİN TERZİ TIKLA TIMAR TIRAŞ TOHUM TOKAT TOPAL TOPAÇ TOPLA TOPLU TOPUK TORBA TORUN TULUM TURNA TUTAR TUTUL TUTUN TUTUŞ TUZAK TUZLA TUŞLA TÜFEK TÜKEN TÜKET TÜNEL TÜTÜN TİLKİ VAPUR VATAN VERGİ VERİM VURUL VİRAJ YABAN YAKIN YAKIT YAKIŞ YALAK YALAN YALIN YAMAÇ YAMUK YANAK YANAŞ YANIK YANIL YANIT YANKI YAPIM YAPIT YAPIŞ YARAT YARIK YARIM YARIN YARIŞ YASAK YASLA YATAK YATAY YATIR YAVAŞ YAYIK YAYIL YAYIN YAZAR YAZIK YAZIM YAĞLA YAĞMA YAŞAR YEDEK YELEK YEMEK YEMİN YEMİŞ YENGE YENİK YENİŞ YETİM YETİN YETİŞ YEĞEN YEŞİL YIKAN YILAN YOKLA YOKUŞ YOLLA YONCA YORUM YOSUN YOĞUN YOĞUR YUDUM YULAF YUMAK YÖNEL YÖNET YÜREK YÜRÜT YÜZEY YÜZÜK YİTİR ZAFER ZAMAN ZARAR ZARİF ZEHİR ZEMİN ZIPLA ZORLA ÇABUK ÇADIR ÇAKAL ÇAKIL ÇAKIŞ ÇAKMA ÇALAR ÇALGI ÇALIK ÇALIM ÇALIŞ ÇAMUR ÇANAK ÇARPI ÇARŞI ÇATAL ÇATIK ÇATIŞ ÇATLA ÇAYIR ÇAĞIR ÇAĞRI ÇEKİL ÇEKİM ÇEKİN ÇEKİÇ ÇEKİŞ ÇELİK ÇELİŞ ÇEREZ ÇEVRE ÇEVİK ÇEVİR ÇEŞME ÇIBAN ÇIKAR ÇIKIK ÇIKIŞ ÇINLA ÇIRAK ÇOBAN ÇOCUK ÇORAK ÇORAP ÇORBA ÇOĞAL ÇUBUK ÇÖMEL ÇÖREK ÇÖZÜM ÇÖZÜN ÇÜRÜK ÇİLEK ÇİMEN ÇİZGİ ÇİZME ÇİZİK ÇİZİM ÇİÇEK ŞAFAK ŞAKAK ŞAMAR ŞARAP ŞARKI ŞAŞIR ŞEHİR ŞEKER ŞEKİL ŞEREF ŞERİT ŞIMAR".split(" ");
+for (const k of [...YAYGIN3, ...YAYGIN5]) YAYGIN.add(k);
+const SOZLUK = new Set([...KELIMELER3, ...KELIMELER, ...KELIMELER5]);
+const yayginKomsular = k => komsular(k).filter(x => YAYGIN.has(x));
+const ALFABE = [..."ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ"];
+const KLAVYE = ["ERTYUIOPĞÜ", "ASDFGHJKLŞİ", "ZCVBNMÖÇ"];
+// Harf puanları: listelerimizdeki sıklığa göre; az geçen harf daha değerli
+const PUAN = {};
+for (const [p, hs] of Object.entries({ 1:"AEKRİ", 2:"LMNST", 3:"BDIOUZ", 4:"FHPYÇÜŞ", 6:"CGV", 8:"JÖĞ", })) for (const h of hs) PUAN[h] = +p;
+const BUYUT = s => s.toLocaleUpperCase("tr-TR");
+
+// ---- Günlük bulmacalar (en kısa yol bilgisayarla hesaplanır) ----
+// araclar/gunluk-uret.py yazar, elle değiştirme. Her gün: başlangıç ve hedef bitişik (KALEPARA).
+// İlk gün 1 Aralık 2026. Takvim biterse baştan başlar.
+const GUNLUK = {
+  3: "YERKAZ SÜTYAN ŞEFBAĞ DİZBOL CANPUL YÜZKIR KUŞYAS TUZKAT TURKÖY KÜPLAF TAÇSEL ŞIKÇİM TİPGÖL ZORDAM BOŞFAL GÜNDİŞ MAÇGÖZ TÜRYAY YÜKBOT SÖZYIL NARKOY BUZKEK TUŞÇAN ODAAŞI SIRKUM GÖKFİL RAFKÜL YOLZİL HOŞKAP ÇÖLBEŞ KOÇGÜÇ SÜSSAÇ DONHAP TIPDÜŞ CAMTÜY ÇÖPYAN YERSAĞ BOYSÜT KUŞTAN TUZHAK DİKÇAY TOPKÖY PULKIŞ BEZFAN GÖLDUT JELKİR GÜNPİL RAYLİG BALKUR MAÇSES DAĞZOR GÜLPAY YASBOT TUŞGAZ HIZPOP SÖZNAL TAÇTOZ DALÇİM TOYZİL ŞALKUM YAYŞEF TAMBUZ KIRSEL KAPMOR KILDİŞ LİFÇAN GÖZTEL FESYAZ SİSTÜY ÇAPKEK NOTBAŞ ÇÖLDİZ KUŞYÜK SAĞDÜZ GÖÇBOŞ KÖYBEŞ KIZFAL KOLTÜP BAĞYER ÇÖPDÜN ÇİTDAM PİLNET TOPDUT ŞIKKÖK KOÇSIR MUZGAZ GÜÇBİN YANRAF NEMYÜZ HAKSÜS HOŞKAT SESKUR CANMAL ŞEFBAL KİLTAÇ CAMGOL SOLHIZ JELSAZ FİLDÜŞ ÇİMŞAL MATTOZ FESBEZ TOYLAF DARŞOK TAMYEN YAYTÜL KEKÇAN SİSYAĞ TIRKÜP GÖKBOY DÜNÇÖL KIŞPOP ZİLSON KUMBEL MAÇTUZ DAĞDİP GÖZRAY ÇİĞNOT ÇAMSEL YAZSIR YÜNKAZ FANNET YEMKAR YILTÜY TÜPSÖZ KAŞYÜK TELDON KIZSES ÇAPGOL PULMUZ GÜÇSAĞ DİŞCAM BOŞGAZ BİNNAR KIRSAF MORGÖÇ TOYŞAN ÇAYFES HAKJEL SOLYAY TAÇKİR BAĞYÖN TÜLMUM SONTIP ŞOKSÜT BOYLAF TAMKÜP KOLHIZ ÇÖPMAL DÜZMAÇ BUZKOÇ HAPNOT PİLGÖK KODTUR DALYEM FANSIR DÜŞYOL ANAAŞK NETFİL KIŞDAĞ GÜNBEL TELKÖK DUTBAR DAMYÜK YANKIZ NALPOP GÜÇBOŞ YASSİS YERDÜN YILKOY GÖLYAY SOLŞAN YAĞLİF YÜZTİP BAĞDON ÇANSÜT ÇAYTOP ŞIKZOR TOZBAŞ DİKÇAM GÖZFES SESGOL KİRYAŞ JELBOT DİŞTÜL SONGÖK TUŞSÜS KIRLAF ÇAPGAZ BİNMAL KIŞYOL MUMDAR SAZYÖN HOŞTÜY ÇÖPDÜZ DAĞFİL TIPDİN SAĞÇÖL NETMOR KÜLYÜN YEMPUL YASTUZ BARKUŞ KÖKSOL NARKÜP KOÇGÖÇ NALKEK KİLYÜK CAMŞIK BOYYAĞ DİKYÜZ TOPDÜN HAPSES BOLDAM GÜNŞAL SAÇLİG SÜTGÖZ SÜSTÜP BUZPİL MUZYER HIZKOY MAÇGOL NOTYAŞ KİRFAN YAZÇAM GÜÇTÜY FESMUM TIRPOP ÇÖPBEŞ ÇAYDUT SAZYOL YANJEL ŞANLAF NETDİL BEZTAN DONÇAP KIRSİS PAYBOŞ ODAANI KÖYBAR DÜŞCAN YÜNŞOK DİPGÖL KIŞYÜZ TOYSAĞ KUMHOŞ SONKÖK RAFDÜZ YAYDAM KIZGÜN KİLŞIK BOLKUR KAPSEL ZORKÜP MAÇYER MUZBAŞ DÜNÇİM NOTDAL KÜLYEM TURSÜT TOZFAN YAĞGÖÇ ŞALKOY FESBOY KATLİF TELÇAN GOLPUL HAPÇÖL YILDUT KİRFAL TIRSİS DİZTÜY YENGÜL HAKYÜN DARTUZ BALDÜŞ SÖZBUZ KIŞGÖK KUŞYÜZ TAÇBOŞ BEZTOP RAFBAR ÇÖPSON TOYYAS FİLHIZ PİLCAN KAPZOR ÇAYŞOK MAÇCAM MUMNAL BOTDAĞ SAÇDİP NETTÜL GÖZÇİT GÜNSOL TAŞBEL SÜSKOD ÇAPSIR NARMUZ TUŞKÖK YAĞDÜN SAZLİF YAZKEK KÖYDİN GÖLPUL FESGÖÇ DUTHAK SESKAT NOTMAT FANKIŞ TAMDİŞ YENSAĞ ZİLHAP YÜKBOŞ BAĞRAF TOPYAN GOLGAZ MORPAY FİLÇAN KÜLYÖN ÇÖLTOY KARTIP DARYÜZ KURSEL POPYIL TUZBEŞ ŞIKSÜT DÜŞSİS ÇAYKÜP BARTOZ SAFKIZ ÇİĞDÜN DAĞSON HOŞYAY GÜÇPİL KUŞNAL NARKÖK SOLRAY DONMAÇ KUMTÜR NOTSAÇ ŞOKCAM TÜYTUŞ GÖÇBOL PULBEZ GÖKSÜS HAKKOÇ GOLHIZ NETTIR TOPFAN TELDİP KİLFES GÜLSAĞ YAZKIŞ GÖZBOŞ YÜNKUR TİPKÜL KATRAF TOYBAĞ ÇÖLMUZ YERÇAY ŞALZOR ÇİTYÜZ DARFİL SONTUZ BİNSES DUTÇAM AYIALT DİŞÇAN ZİLPOP TANSOL KIZSAÇ TAÇKOY MUMNAR SÜTPAY ŞOKGÖÇ ÇÖPYÜK JELPİL BUZMAT TIPDİK YASHOŞ RAYNAL KAŞGÜÇ GÜNKEK NOTBEZ DİNKOL YÖNBEŞ NETGÖL SÖZFAN RAFTIR GÖKKUM DÜŞSÜS YÜNÇAY ŞIKYAY HIZTOY YERDAM",
+  4: "NANEHATA SAHAKAMP KÜFEKADI FARKSÜRÜ YURTÇABA KUZUSOYA TAVAKAFA VADİSERİ KAZAMODA SENEDÖRT YAZIŞARJ ONAYADIM UZUNAĞIR HALITAKI KISABALE PARKŞAKA MAYAHANE ASILPLAN PİREBÜRO SIRAFİLE BORAKURU ÇATIKAFE DAYIBABA KOZATAPU KÜMEDELİ DADISAAT SOBADERS KURABİNA DOĞASOFA PAŞAYAPI UÇAKORAN BALOKÜPE PARAAİLE SIRTMİDE KASAŞART ANITADAM KUZUBORÇ KAMPTAVA HOCAKADI DEREVADİ KIRAFİLM KASEKAPI SAYIHARÇ ARKAABLA KİRASOYA RENKSİTE ADAYAHIR SALIDİZİ ÇAREDARI PERİSÜRÜ MODASIRA KUPABACA OTUZOLAY MARTTEKE MASADUYU FAREPİKE MAÇAKOCA HAVADADI ALANASIL DEVEVALİ YAZIKULE BOZAKÜME ORANUZAK DOĞAKOYU KONUBOĞA SIRTGEMİ ÇATINANE AİLEYARA OKULALAY HALISAAT FİREKÜPE PAŞAKADI TEREŞART TAVAKUTU VADİDERT SOBAŞANS SOFAMOLA AKIMPLAN KÖŞEBALO DAYIHARF KAZADOĞU SÜRÜVEDA MAYAFİLM YAKAÇALI RENKBERE MİDESÜRE KISADAVA TEKEFARK LİRAYAPI TAKISİTE KOŞUDOLU KUPASORU ADIMAYAR KAPISOYA DADIHALK KÜMEÇABA GEZİKIRK FENASODA KAMPHİLE BOZAKATI BOĞADURU DÖRTVALİ İLANANIT KÜPEBİNA KASEKADI PAŞASAYI HATAMODA FİLEPARK ÇAREDENK ÇAKIZARF AHIRUZUN SURESIRT KUTUMART KAFAHANE KAYAÇATI KOCADAYI SOBAPERİ ASILOLAY ŞİŞEPİDE KÖŞEMASA KİRAŞAKA KOVAMAÇA TAZESİTE KÜFEGERİ ŞARJMİDE BORASOFA KOŞUDOĞA AYAROZAN HARFYAZI KISASÜRÜ KAMPŞANS KUZUTAPU SALITAKI MAYAYAPI SÜREBALE BİNAKAZA FENAMOLA ADAYANIT OTUZALAY DELİBERE ŞARTÇABA LALEFİLM ÇAREDADI VADİSERT KÜMEKUPA SOYADUYU DOĞUKONU DAVAKASE ÇAKIDAYI FİRESURE HOCAKAPI NİNEHAVA İLAÇASIL DENKÇETE TEPEGERİ AYAKAKIM KULEYARA DÖRTKÜPE PERİKIRK AHIROZAN KİRABOZA KOLİSODA YURTKOKU MAÇASOBA SAATTAKI YAPIŞARJ HALKSİTE KABAKOCA KISAŞAKA FİLESÜRE KATIKAMP YAZIKÜFE DERTKALP SÜRÜVALİ AYAZADAM FARKKURA İLANONAY SAYIDANS DOLULİRA BOĞAVEDA DİZEÇAKI PAŞATAVA HARÇSALI TEREGEZİ MAYAKOVA KASEMODA MİDESURE KURTFİLM ANITADIM BALEKÜPE KURUPARK KUPADAVA KÖŞEDAYI BOZADUYU SODAŞANS AĞIZAYAR HATAYAPI SARILALE PERİÇENE GEMİKIRA VADİDERS ÇABATEKE FİRESÜRE MAÇAKOLİ KAYAHOCA ADAYAKIL KÜMEBALO YURTBİNA ÇATINİNE BORADOĞU DADIDANS NARAÇALI KUTUDOLU PİDEHALA KOYUSOYA DELİSOBA KISAMAYA KARTDEME SIRTKAFA KAMPPAŞA KOCASAYI SERTPİKE ONAYAKIM SENERENK KATIBALE KONUDOĞA DAYIÇARE DUYULİRA ÇAKIHARF YAKAFİLM KÜPEKASE BOĞAMODA FAREDEVE HANESİTE ORANUFUK MARTBOZA GEMİKIRK PİREŞİŞE ÇABAYAPI ADAYAKIN VADİPERİ MOLAFARK KULETAKI KUTUTAPU LALESALI SÜRÜDERİ SOFAMASA DEREKASA FİLEYARA MİDEKAFE VEDAKOLİ DARIKAYA DADIÇALI ŞARTSAYI OTUZONAY ALAYASIL BİNADOĞU YURTŞAKA BERELEKE KAPIBACA SERTKİRA BALOKAMP KÜFEDÖRT DİZEHATA FİDEKISA MAÇADAVA FENASOYA BORÇKIRK KADIKOLA KUZUPARK OKULOLAY PİDEBÜRO DOLUKONU UFAKORAN MODAPAŞA HALKTAKI VADİGEMİ RENKTEPE KÜMETAPU BALEÇARE HALAFİRE BOĞAMAYA VEDAKIRA DOĞAKURT ŞARJLİRA ONURPLAN AYAZAHIR KATIKOCA DELİSIRT TAVADADI SAYIAİLE SÜREŞİŞE LEKEGEZİ BABAMASA KÜPELALE DAMAYAPI DENKSİTE SOYAVERİ BOZAKUTU MARTFİLM SIRAKAFA AYAKAĞIZ KOLAYAZI ADAMONAY ZARFSAAT HAVATAZE İLAÇANIT KOYUDOĞU KASEDAYI KÖŞEKAMP DEDEKÜFE MODADANS DERİSOBA ÇABADUYU MAYAŞAKA ŞARJYURT BORÇSOFA PARKFİDE BOĞAKAPI KAFESIRT NİNEPAŞA DERTSÜRÜ AKIMAYAR GERİVADİ İLANADIM KÜRERENK SARIAİLE TAPUŞANS KALEKADI KISASAYI KUPABİNA KUZUBORA VEDADELİ YAPIKOCA MİDEKABA YAKAHATA SODADOĞA ÇAKIHANE PÜRESIRA KÜPEMASA PERİLEKE ÇATIDİZE ORANUZAY DEMESİTE KASEDADI DAYIZARF YURTDOLU FARKSAAT KATIMODA FAREŞART KAPIPARK ŞAKAHALK SOYAKAMP SÜRÜGEZİ ANITALAY KÜMEMAÇA DERTKÜRE KOYUBOĞA DANATAPU ÇALINANE SUREFİLE KIRKDERİ KUZUBALE AKILAYAR KOCAMAYA SOBAFENA KOVAKADI DİZİLALE ŞARJYAKA SIRTDUYU PAŞAKUPA KAFEDEVE KİRADOĞA KISAKÖŞE DANSSOFA PİDESERT HALISİTE KURAKALE ÇAREAİLE VALİDERS MASASODA KOLADADI AYAKONAY LEKEGEMİ HALKPARA FARKKURT YAPIBABA BORÇKUTU LİRADOĞU KÜFEDAYI ŞİŞESÜRÜ HARFDARI DAMAKÜRE BALEYAZI KIRADERT ÇAKISOYA",
+  5: "BAYANHAMAK YAKITKAYIK DELİKGENİŞ SAKİNKATIR KAŞARYILAN SAZANKONUM KABUSKAVAK DİKENDÜZEN YARIMYASAK KANATÇAKAL SOĞUKKUŞAK KAŞIKÇAKIL BEYİNKADER BARIŞKADIN BUDAKKURAL SABIRSINIF YARIŞKAĞIT KAZIKDAMAT HAZIRNAKIŞ TABANBUHAR SAKIZYAYIN KAZAKTARAF BAKIMBAYAT TAŞITKALIP ÇANAKTAKIM KALÇATARLA KANALSABUN BİLETÇİÇEK SATIRKARIN BALIKSATIŞ SINIRÇADIR HAMAKHALAY SOKAKDURAK KAPAKMISIR YALANKAZAN YEMİŞGELİR BAHARKİBAR BAKANÇAYIR KABAKKONUM DİKENDÜMEN HANIMÇATAL SAKİNYARIN YANAKKARIŞ YAPITKAYIP BELDESİLGİ SAVAŞBAKIŞ ZAMANKANAT TAVUKDAMAR KADINKATIR YATAKKABAN KAZIKKILIÇ SOĞUKKULAK SIĞIRKAŞIK YAZARKABUK SAZANKONUT BUDAKKUŞAK BESİNKEMER SAKALTAKIM BAKIMMAYIN GENİŞHEKİM KAYITYASAK SANATKABUS KAMIŞKALIN HAMAKKAVAK BENEKÇİÇEK HASATHAMAM TANIMYALAN SABIRNAKIŞ KOYUNSOLAK TABANKAŞAR BACAKDURAK KAZAKYARIŞ SALÇATARLA ÇADIRSINIF YAPITÇAKAL RESİMKADEH YAYINSAKİN GELİNÇEKİÇ KALIPMAYIS KEKİKBEYİN KAVUKKATIR KAPAKTARİF BAYIRYAVAŞ YANIKTARIM BAHARKABAN BAKANKARIŞ KAPANKONAK KUCAKSOĞUK YARINKIZAK KADINÇANAK ÇAKILYAKIT KAŞIKMISIR BAYANHASAR ZAMANSAÇAK TAŞITKAMIŞ DAMATKAYIP SANATÇABUK BEBEKSİNEK BAKIMSATIŞ SINIRÇAYIR MAYINTANIK ÇELİKYEMİŞ KAVALSABUN HANIMSAKAL DUDAKKULAK KAŞARYALAN BARIŞSAKIZ YATAKSAVAŞ KILIFKAZAK KARINYASAK HAMAKKALIP KATIRKALIN SAZANKANAT RESİMKEMER TARIMKAYIŞ KABUKTARİF HALAYBAKAN HAZIRSINIF BİLGİBELDE BAYIRYANIK GELİRÇEVİK KARARBUHAR TABANTAVUK KAPAKKONUM KIZAKBAKIR TEMELŞEKER YAPITÇAKIL KADINBAKIŞ DURAKSOLAK KAYAKTAŞIT KARIŞYILAN BAKIMDAMAK SIĞIRÇAYIR KEKİKKEDER KAZANKANAL KİBARYAZAR GELİNHEKİM KAVALÇUBUK YATAKSAKİN BENEKDİLEK YASAKKAZIK SAVAŞSABIR HAMAKHALAT KONAKSAPAN BALIKÇAKAL SOYUTKULAK KAYITYARIN KATIRBAKAN MISIRKAYIK TARIMKAMIŞ HAMAMBAYAN KABAKPAZAR KABUSTARİF KUCAKDUDAK KALINNAKIŞ DUVARKURAL TABANYANAK BEYİNKEMER TANIKMAYIS KAŞIKKONUM BARIŞTAKIM KAPANKAVUN KAYIPTAŞIT KAYAKSATIR SAKALSATIŞ SINIRBAKIM DAMAKBAKIR SİNEKÇİLEK SAZANKABUK SOĞUKKOYUN KALIPYARIŞ GELİRŞEKİL TABAKYAZAR SAVAŞTANIM SAÇAKSAMAN KILIFKAZIK YAYINYASAK KAVAKSABUN KIZAKKAĞIT YAKITÇATAL BAKIŞSINIF MAYINKAMIŞ HALATBAKAN DAMARHAYAL KAYIKTARIM SABIRKADIN TOPUKKAZAK KAŞARTARİF TAKLAPARÇA DUVARKUCAK KAZANSANAT TAKIMYANAK KADERKEKİK BARIŞTAŞIT YATAKSAKIZ SIĞIRÇADIR KAPAKZAMAN BAYANHALAY BAHARPAZAR TAVUKKAŞIK BAKIRMAYIS KONAKYARIM KABAKTAVAN SATIŞÇAYIR SİNEKÇİÇEK KARARSAZAN SAKALTANIM HANIMYASAK DAMATKARIŞ KARINKAĞIT YARIŞSAKİN KANATSAMAN KAYIPYALAN BAYATKOLAY KABUSKANAL BAKANSINIR GELİRÇELİK BALIKBAKIŞ TARIMMAYIN SABIRKAZIK KİBARBUHAR HAZIRSAVAŞ KAZANTOPUK TANIKYAKIT TAKIMÇATAL BARIŞKAYAK KABANSANAT YATAKKALIP BAKIMHAYAT SOĞUKKURAL KAVAKSAPAN KAVUNTABAK KILIFKAŞIK DAMARBAYAN YANAKBAYIR YARIMKIZAK KEKİKKADEH BENEKÇİLEK SATIRKADIN KAYIŞTAŞIT ZAMANKAZAK ÇAKALHANIM BAHARTABAN KAMIŞYILAN KANATSAKAL BAYATHAMAK TARAKKAVUK NAKIŞSAKİN SIĞIRBALIK YASAKKAYIP BAKANHAMAM SAÇAKKAPAN DUVARKULAK KATIRSAVAŞ MISIRKAZIK GELİRHEKİM KONAKÇABUK KAVALMAYIS KALINBARIŞ KARARTAVAN TANIMKARIŞ SABUNKABUK PAZARBUHAR KABANYAKIT HALATBAKIŞ TANIKYATAK BAKIRKAŞIK SANATÇATAL TARAFKAPAK ÇAYIRSINIF DAMARKAYIT SABIRKIZAK KEMERKADEH BAKIMKADIN ÇAKILHANIM SAKIZYARIM TAVUKKİBAR YARIŞKAVAK YALANÇUBUK BAYATHALAY NAKIŞYANIK MAYINBAKAN KANATTABAN TARIMYASAK KAYIPYILAN KAZIKTOPUK BENEKBİLET TAŞITKAYIK KAYAKSAMAN SATIRTAKIM KATIRYAVAŞ KAZAKMISIR KARARKANUN YARINKAMIŞ KABAKTARİF BARIŞSAKİN YAKITÇAKAL SAZANÇABUK ÇANAKKARIŞ BAKIŞHAYAL DUDAKKURAL KAĞITMAYIS BALIKKAYIŞ DAMARKAPAK YANAKKADIN ÇAKILSAVAŞ BAKIMSINIF YARIMTANIK KONAKKAVAL KILIÇKAŞIK TAVANKAŞAR TARAKKAVUN ZAMANKIZAK KABUSYANIK NAKIŞYAPIT YARIŞBAKAN SAÇAKKANAT BAKIRKAZIK KARINDAMAK TABANKALIP YASAKSAKIZ BACAKKULAK TANIMYAYIN TAKIMBAYAN SATIRKALIN KABANBUHAR YAVAŞSABIR KAPANKONUT KABAKTAVUK YATAKYAKIT BAKIŞSIĞIR SANATKAYAK SABUNÇABUK HAMAKKAYIT KİBARTARİF KARIŞMAYIN YALANSAKİN ÇAKILBALIK TARIMKADIN TAŞITKAZAK YANAKBAKIM SAVAŞÇAYIR KARARBAHAR SAMANKIZAK SAPANKAVAL KATIRYARIN BAKANYANIK KANATÇATAL HAMAMKAYIP KAVUKTABAK YARIŞBAYIR YASAKTABAN KAMIŞKAVAK BAYATSAKIZ KAYIŞYILAN NAKIŞSINIR KAZIKYAYIN SABIRKAŞIK SAZANKONAK YAZARKABAN ÇANAKKARIN YATAKHANIM KONUMKAPAN ÇAKALTAKIM KABAKKANUN DAMAKKABUK HAZIRBAKIŞ KAYAKMISIR BALIKYAKIT DAMARKALIN BELGESİLGİ BAKIRMAYIN SAKİNYAPIT SIĞIRBAKIM KİBARPAZAR SATIRKAZAN KIZAKTARIM KAĞITKADIN YARINTAŞIT SANATÇAKIL TAVUKTABAK SAVAŞTANIK KAVALKARIŞ TAVANÇUBUK BAYANHALAT DAMATKAPAK YALANMAYIS BARIŞTANIM BAKANSABIR SAKIZYILAN KONAKZAMAN NAKIŞSATIŞ KAYIPYARIM SAPANKARAR ÇANAKKAZIK SABUNKABUS",
+};
+const ILK_GUN = Date.UTC(2026, 11, 1), GUN_MS = 864e5;
+for (const n of [3, 4, 5]) GUNLUK[n] = GUNLUK[n].split(" ");
+// Gün, telefonun kendi takvimine göre gece yarısı değişir
+function bugunNo() { const d = new Date(); return Math.max(0, Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - ILK_GUN) / GUN_MS)); }
+function gunBulmacasi(g, n) { const c = GUNLUK[n][g % GUNLUK[n].length]; return { bas: c.slice(0, n), hedef: c.slice(n) }; }
+const gunTarihi = g => new Date(ILK_GUN + g * GUN_MS);
+const gunYaz = g => gunTarihi(g).toLocaleDateString("tr-TR", { day: "numeric", month: "long", timeZone: "UTC" });
+const PAY = 3; // en iyi çözümün üstüne verilen fazladan hamle
+
+// ---- Kelime ağı ----
+const komsuCache = new Map();
+function komsular(k) {
+  if (komsuCache.has(k)) return komsuCache.get(k);
+  const h = [...k], r = [];
+  for (let i = 0; i < h.length; i++) for (const c of ALFABE) {
+    if (c === h[i]) continue;
+    const y = h.slice(); y[i] = c; const s = y.join("");
+    if (SOZLUK.has(s)) r.push(s);
+  }
+  komsuCache.set(k, r);
+  return r;
+}
+function uzakliklar(kaynak, sadeceYaygin = false) {
+  const kom = sadeceYaygin ? yayginKomsular : komsular;
+  const d = new Map([[kaynak, 0]]), q = [kaynak];
+  while (q.length) { const x = q.shift(); for (const y of kom(x)) if (!d.has(y)) { d.set(y, d.get(x) + 1); q.push(y); } }
+  return d;
+}
+function enKisaYol(a, b, kom = yayginKomsular) {
+  const onceki = new Map([[a, null]]), q = [a];
+  while (q.length) { const x = q.shift(); if (x === b) break; for (const y of kom(x)) if (!onceki.has(y)) { onceki.set(y, x); q.push(y); } }
+  if (!onceki.has(b)) return kom === komsular ? null : enKisaYol(a, b, komsular);
+  const yol = []; for (let x = b; x; x = onceki.get(x)) yol.unshift(x); return yol;
+}
+const baslangicKelimeleri = n => [...YAYGIN].filter(k => k.length === n && komsular(k).length >= (n === 5 ? 4 : 5) && yayginKomsular(k).length >= 2);
+
+// ---- Kayıt (tarayıcı izin vermezse sessizce geç) ----
+const kayit = {
+  oku(k) { try { return JSON.parse(localStorage.getItem("harfkapan:" + k)); } catch { return null; } },
+  yaz(k, v) { try { localStorage.setItem("harfkapan:" + k, JSON.stringify(v)); } catch {} },
+  anahtarlar(on) { try { return Object.keys(localStorage).filter(k => k.startsWith("harfkapan:" + on)).map(k => k.slice(10)); } catch { return []; } },
+};
+
+// ---- Ekran öğeleri ----
+const $ = id => document.getElementById(id);
+const el = { tahta: $("tahta"), merdiven: $("merdiven"), mesaj: $("mesaj"), bilgi: $("bilgi"), klavye: $("klavye"),
+  gunler: $("gunler"), oyuncular: $("oyuncular"), sureKutu: $("sureKutu"), sure: $("sure"), alt: $("altDugmeler"),
+  perde: $("perde"), kart: $("kart"), kurulum: $("kurulum"), oyun: $("oyun"), lobi: $("lobi") };
+
+// ---- Kelime uzunluğu (3, 4 ya da 5 harf) ----
+let harfSayisi = [3, 4, 5].includes(kayit.oku("harf")) ? kayit.oku("harf") : 4;
+let aktifMod = "gunluk";
+function harfleriCiz() {
+  [...$("harfler").children].forEach(b => {
+    const on = +b.dataset.harf === harfSayisi;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+  });
+}
+$("harfler").addEventListener("click", e => {
+  const n = +e.target.dataset.harf; if (!n || n === harfSayisi) return;
+  harfSayisi = n; kayit.yaz("harf", n); harfleriCiz();
+  if (aktifMod === "gunluk") gunlukBaslat(gun);
+  else if (aktifMod === "bot") modSec("bot");
+});
+
+let S = null;          // aktif oyun durumu
+let secili = null;     // seçili harf kutusu
+let zamanlayici = null, botBekleme = null, mesajZaman = null, sonraZaman = null;
+// Gecikmeli iş (sonuç kartı, sıra geçişi). Yeni oyun başlayınca iptal olur.
+function birazdan(fn, ms) { clearTimeout(sonraZaman); sonraZaman = setTimeout(fn, ms); }
+
+// ---- Dönen harfler (istasyon tabelası gibi) ----
+// Yalnızca görüntü: oyun beklemez, oyuncu dönüş sürerken de harfe dokunabilir.
+const AZ_HAREKET = window.matchMedia("(prefers-reduced-motion: reduce)");
+const DONUS = 110; // bir yaprağın dönüş süresi (ms)
+function dondur(t, eski, yeni, ara, bekle = 0, sure = DONUS) {
+  if (AZ_HAREKET.matches) return;
+  const harfler = Array.from({ length: ara }, () => ALFABE[Math.floor(Math.random() * ALFABE.length)]).concat(yeni);
+  const yazi = t.firstElementChild; yazi.textContent = eski; if (ara) t.classList.add("doner");
+  harfler.forEach((h, k) => {
+    const son = k === harfler.length - 1, sr = son ? sure * 2 : sure;
+    const an = bekle + k * sure;
+    t.animate([{ transform: "rotateX(0)" }, { transform: "rotateX(-90deg)", offset: .5 },
+      { transform: "rotateX(90deg)", offset: .5 }, { transform: "rotateX(0)" }], { duration: sr, delay: an });
+    setTimeout(() => { yazi.textContent = h; if (son) t.classList.remove("doner"); }, an + sr / 2);
+  });
+}
+function artiGoster(t, puan) {
+  if (AZ_HAREKET.matches) return;
+  const a = document.createElement("div"); a.className = "arti"; a.textContent = "+" + puan; t.appendChild(a);
+  a.animate([{ transform: "translateY(12px) scale(.5)", opacity: 0 }, { transform: "translateY(-8px) scale(1.2)", opacity: 1, offset: .3 },
+    { transform: "translateY(-30px)", opacity: 0 }], { duration: 1100, fill: "forwards" }).onfinish = () => a.remove();
+}
+// Kazanınca kelimenin harfleri yağar
+function konfeti(kelime) {
+  if (AZ_HAREKET.matches) return;
+  const k = document.createElement("div"); k.className = "konfeti"; k.setAttribute("aria-hidden", "true");
+  const h = [...kelime], renk = ["#b8532c", "#c9962e", "#4d7a4b", "#2a2730"];
+  for (let i = 0; i < 28; i++) {
+    const b = document.createElement("b"); b.textContent = h[i % h.length];
+    b.style.left = Math.random() * 94 + "%"; b.style.background = renk[i % renk.length];
+    const don = Math.random() * 720 - 360;
+    b.animate([{ transform: "none" }, { transform: `translate(${Math.random() * 80 - 40}px, ${innerHeight + 80}px) rotate(${don}deg)` }],
+      { duration: 1500 + Math.random() * 1100, delay: Math.random() * 500, easing: "cubic-bezier(.3,.1,.7,1)", fill: "both" });
+    k.appendChild(b);
+  }
+  document.body.appendChild(k); setTimeout(() => k.remove(), 3300);
+}
+function acilisDonusu() {
+  if (AZ_HAREKET.matches) return;
+  [...el.tahta.children].forEach((t, i) => dondur(t, "", t.firstElementChild.textContent, 4 + i * 2));
+  const hedef = el.bilgi.querySelector(".hedef");
+  if (hedef) {
+    const h = [...hedef.textContent]; hedef.innerHTML = h.map(x => `<span>${x}</span>`).join("");
+    [...hedef.children].forEach((x, i) => x.animate([{ transform: "rotateX(90deg)", opacity: 0 }, { transform: "none", opacity: 1 }],
+      { duration: 260, delay: 500 + i * 110, fill: "backwards" }));
+  }
+}
+
+// ---- Klavye ----
+function klavyeCiz() {
+  el.klavye.innerHTML = "";
+  for (const satir of KLAVYE) {
+    const d = document.createElement("div"); d.className = "satir";
+    for (const h of satir) {
+      const b = document.createElement("button"); b.className = "tus"; b.textContent = h;
+      b.addEventListener("click", () => harfGir(h));
+      d.appendChild(b);
+    }
+    el.klavye.appendChild(d);
+  }
+}
+document.addEventListener("keydown", e => {
+  if (el.perde.classList.contains("acik") || !el.kurulum.hidden || ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+  if (!S) return;
+  const sonKutu = S.kelime.length - 1;
+  if (/^[1-5]$/.test(e.key)) { if (+e.key - 1 <= sonKutu) seç(+e.key - 1); return; }
+  if (e.key === "ArrowLeft") { seç(secili === null ? 0 : Math.max(0, secili - 1)); return; }
+  if (e.key === "ArrowRight") { seç(secili === null ? 0 : Math.min(sonKutu, secili + 1)); return; }
+  if (e.key.length === 1) { const h = BUYUT(e.key); if (ALFABE.includes(h)) harfGir(h); }
+});
+
+function mesaj(m, tur = "") {
+  el.mesaj.textContent = m; el.mesaj.className = "mesaj " + tur;
+  clearTimeout(mesajZaman);
+  if (tur === "kotu") mesajZaman = setTimeout(() => { if (el.mesaj.textContent === m) { el.mesaj.textContent = ""; el.mesaj.className = "mesaj"; } }, 2200);
+}
+
+function tahtaCiz(kelime, yeniIndex = -1, cls = "") {
+  el.tahta.innerHTML = "";
+  el.tahta.classList.toggle("bes", kelime.length === 5);
+  [...kelime].forEach((h, i) => {
+    const t = document.createElement("div");
+    t.className = "tas" + (i === secili ? " sec" : "") + (cls ? " " + cls : "");
+    t.style.setProperty("--i", i);
+    // Günlükte hedefteki yerine oturan harf yeşil olur
+    if (S.mod === "gunluk" && S.durum === "oyun" && !cls && [...S.hedef][i] === h) t.classList.add("tamam");
+    t.innerHTML = `<span>${h}</span>` + (S.mod === "gunluk" ? "" : `<small>${PUAN[h]}</small>`);
+    t.addEventListener("click", () => seç(i));
+    el.tahta.appendChild(t);
+    if (i === yeniIndex) {
+      const eski = [...S.yol[S.yol.length - 2]][i];
+      // Bilgisayarın hamlesi gözden kaçmasın diye harf birkaç kez döner
+      const bilgisayar = S.mod === "bot" && S.kim[S.kim.length - 1] === 1;
+      if (!cls) dondur(t, eski, h, bilgisayar ? 3 : 0, 0, bilgisayar ? DONUS : 150);
+      if (S.mod !== "gunluk") artiGoster(t, PUAN[h]);
+    }
+  });
+}
+function seç(i) {
+  if (!S || !girisAcik()) return;
+  secili = secili === i ? null : i;
+  tahtaCiz(S.kelime);
+  if (secili !== null) mesaj("Şimdi yeni harfi seç", "");
+}
+function girisAcik() { return S && S.durum === "oyun" && !(S.mod === "bot" && S.sira === 1) && !(S.mod === "link" && !S.basladi); }
+
+function harfGir(h) {
+  if (!girisAcik()) return;
+  if (secili === null) { mesaj("Önce değiştireceğin harfe dokun", "kotu"); return; }
+  const h0 = [...S.kelime];
+  if (h0[secili] === h) return;
+  h0[secili] = h;
+  const aday = h0.join("");
+  const sorun = hamleSorunu(aday);
+  if (sorun) {
+    const i = secili;
+    tahtaCiz(aday, -1, "hata");
+    mesaj(sorun, "kotu");
+    const buOyun = S; setTimeout(() => { if (S === buOyun && S.durum === "oyun" && S.kelime !== aday) tahtaCiz(S.kelime); }, 600);
+    secili = i;
+    return;
+  }
+  const idx = secili; secili = null;
+  hamleYap(aday, idx);
+}
+function hamleSorunu(aday) {
+  if (!SOZLUK.has(aday)) return aday + " listemizde yok";
+  // Günlük bulmacada geri dönmek serbest (çıkmaz kelimede takılıp kalmamak için)
+  if (S.mod !== "gunluk" && S.kullanilan.has(aday)) return aday + " zaten kullanıldı";
+  return null;
+}
+function hamleYap(aday, idx) {
+  if (S.mod === "gunluk") gunlukHamle(aday, idx); else if (S.mod === "link") linkHamle(aday, idx); else sirayliHamle(aday, idx);
+}
+function farkIndex(a, b) { const x = [...a], y = [...b]; for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return i; return -1; }
+
+// ================= GÜNLÜK =================
+let gun = 0, sonBugun = 0;
+const gunAnahtari = (g, n = harfSayisi) => `gunluk${n}:` + gunTarihi(g).toISOString().slice(0, 10);
+function gunuKaydet() { kayit.yaz(gunAnahtari(gun), { yol: S.yol, kare: S.kare, durum: S.durum, ipucu: S.ipucu, enIyi: S.enIyi }); }
+function gunlukBaslat(g) {
+  temizle(); gun = g; sonBugun = bugunNo();
+  const G = gunBulmacasi(g, harfSayisi);
+  const d = uzakliklar(G.hedef);
+  const enIyi = d.get(G.bas); // gerçek en kısa yol (bütün kelimelerle)
+  S = { mod: "gunluk", durum: "oyun", kelime: G.bas, yol: [G.bas], kare: [], kullanilan: new Set([G.bas]),
+        hedef: G.hedef, uzak: d, enIyi, hak: enIyi + PAY, ipucu: 0, ipucuKelime: null };
+  const eski = kayit.oku(gunAnahtari(g));
+  gunleriCiz();
+  el.oyuncular.innerHTML = ""; el.sureKutu.hidden = true; el.alt.innerHTML = "";
+  if (eski && eski.yol) {
+    S.yol = eski.yol; S.kare = eski.kare; S.ipucu = eski.ipucu || 0; S.durum = eski.durum; S.kelime = eski.yol[eski.yol.length - 1];
+    S.yol.forEach(k => S.kullanilan.add(k));
+  }
+  gunlukCiz();
+  if (S.durum !== "oyun") { mesaj(S.durum === "kazandi" ? "Bu günü çözdün." : "Bu gün bitti.", ""); altDugmeSonuc(); }
+  else { if (S.yol.length === 1) mesaj("Değiştirmek istediğin harfe dokun"); ipucuDugmesi(); acilisDonusu(); }
+}
+function ipucuDugmesi() {
+  el.alt.innerHTML = "";
+  const b = document.createElement("button"); b.className = "btn ince"; b.textContent = "İpucu";
+  b.onclick = ipucuVer; el.alt.appendChild(b);
+}
+// Hangi harfin değişeceğini gösterir, yeni harfi söylemez
+function ipucuVer() {
+  if (!girisAcik()) return;
+  const kalan = S.hak - (S.yol.length - 1);
+  let yol = enKisaYol(S.kelime, S.hedef);
+  if (yol.length - 1 > kalan) yol = enKisaYol(S.kelime, S.hedef, komsular);
+  if (S.ipucuKelime !== S.kelime) { S.ipucu++; S.ipucuKelime = S.kelime; gunuKaydet(); }
+  secili = farkIndex(S.kelime, yol[1]);
+  tahtaCiz(S.kelime);
+  mesaj(`${secili + 1}. harfi değiştirmeyi dene`);
+}
+function gunleriCiz() {
+  const k = kayit.oku(gunAnahtari(gun)), b = bugunNo();
+  el.gunler.innerHTML = `<button id="gunGeri" aria-label="Önceki gün">‹</button>
+    <span>${gun === b ? "Bugün · " : ""}${gunYaz(gun)}${k && k.durum === "kazandi" ? ' <b class="ok">✓</b>' : ""}</span>
+    <button id="gunIleri" aria-label="Sonraki gün">›</button>`;
+  $("gunGeri").disabled = gun === 0; $("gunIleri").disabled = gun >= b;
+  $("gunGeri").onclick = () => gunlukBaslat(gun - 1);
+  $("gunIleri").onclick = () => gunlukBaslat(gun + 1);
+}
+// Uygulama açık kalıp gece yarısı geçtiyse yeni güne geç; yarım kalan hamle varsa oyuncuyu bölme
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || aktifMod !== "gunluk" || !S || bugunNo() === sonBugun) return;
+  if (gun === sonBugun && (S.durum !== "oyun" || S.yol.length === 1)) gunlukBaslat(bugunNo());
+  else { sonBugun = bugunNo(); gunleriCiz(); }
+});
+function gunlukCiz(yeni = -1) {
+  const kalan = S.hak - (S.yol.length - 1);
+  const u = S.uzak.get(S.kelime);
+  el.bilgi.innerHTML = `<span>Hedef: <b class="hedef">${S.hedef}</b></span><span>Hamle <b>${S.yol.length - 1}</b> / ${S.hak}</span>`;
+  el.merdiven.innerHTML = "";
+  S.yol.slice(0, -1).forEach((k, i) => {
+    const d = document.createElement("div");
+    const sonraki = S.yol[i + 1], fi = farkIndex(k, sonraki);
+    d.innerHTML = [...k].map((h, j) => j === fi ? `<span class="d ${{ "🟩": "iyi", "🟨": "ayni" }[S.kare[i]] || ""}">${h}</span>` : h).join("");
+    if (yeni >= 0 && i === S.yol.length - 2) d.className = "indi";
+    el.merdiven.appendChild(d);
+  });
+  el.merdiven.scrollTop = el.merdiven.scrollHeight;
+  tahtaCiz(S.kelime, yeni, S.durum === "kazandi" ? (yeni >= 0 ? "hedefte dalga" : "hedefte") : "");
+  el.klavye.classList.toggle("kapali", S.durum !== "oyun");
+  if (S.durum === "oyun" && S.yol.length > 1) mesaj(`Hedefe en az ${u} adım · ${kalan} hamlen kaldı`);
+}
+function gunlukHamle(aday, idx) {
+  const once = S.uzak.get(S.kelime), sonra = S.uzak.get(aday);
+  S.kare.push(sonra < once ? "🟩" : sonra === once ? "🟨" : "🟥");
+  S.yol.push(aday); S.kullanilan.add(aday); S.kelime = aday;
+  if (aday === S.hedef) S.durum = "kazandi";
+  else if (S.yol.length - 1 >= S.hak) S.durum = "kaybetti";
+  gunuKaydet();
+  gunlukCiz(idx);
+  if (S.durum !== "oyun") {
+    gunleriCiz();
+    mesaj(S.durum === "kazandi" ? "Buldun!" : "Hamlen bitti.", S.durum === "kazandi" ? "iyi" : "kotu");
+    const buOyun = S;
+    if (S.durum === "kazandi") setTimeout(() => { if (S === buOyun) konfeti(S.hedef); }, 800);
+    birazdan(gunlukSonuc, S.durum === "kazandi" ? 1500 : 700);
+    altDugmeSonuc();
+  }
+}
+function gunlukPaylasimMetni() {
+  const n = S.yol.length - 1;
+  return `harf kapan · ${gunYaz(gun)} · ${harfSayisi} harf\n${S.yol[0]} → ${S.hedef}\n` +
+    (S.durum === "kazandi" ? `${n} hamlede buldum (en iyisi ${S.enIyi})` : `Bu sefer olmadı (${n} hamle)`) +
+    (S.durum === "kazandi" && n <= S.enIyi ? " ⭐" : "") + `\n${S.kare.join("")}` + "💡".repeat(S.ipucu);
+}
+// Bütün uzunluklarda çözülen ve en kısa yoldan çözülen bulmacalar
+function skorTablosu() {
+  let cozulen = 0, kusursuz = 0;
+  for (const n of [3, 4, 5]) for (let g = bugunNo(); g >= 0; g--) {
+    const k = kayit.oku(gunAnahtari(g, n));
+    if (!k || k.durum !== "kazandi") continue;
+    cozulen++; if (k.yol.length - 1 <= k.enIyi) kusursuz++;
+  }
+  return `<div class="skor"><div><b>${cozulen}</b>çözülen</div><div><b>${kusursuz} ⭐</b>en kısa yoldan</div></div>`;
+}
+function gunlukSonuc() {
+  const kazandi = S.durum === "kazandi";
+  const n = S.yol.length - 1;
+  let ust = kazandi
+    ? (n <= S.enIyi ? "Kusursuz!" : n <= S.enIyi + 1 ? "Çok iyi!" : "Buldun!")
+    : "Bu sefer olmadı";
+  let aciklama = kazandi
+    ? `${n} hamlede ${S.hedef} kelimesine ulaştın. En kısa yol ${S.enIyi} hamle.`
+    : `Bir çözüm: ${enKisaYol(S.yol[0], S.hedef).join(" → ")}`;
+  kartAc(`<h2>${ust}</h2><p>${aciklama}</p>${skorTablosu()}${gun === bugunNo() ? "<p>Yarın yeni bulmaca var.</p>" : ""}
+    <div class="paylas" id="paylasMetni">${gunlukPaylasimMetni()}</div>
+    <div class="alt-dugmeler"><button class="btn dolu" id="kopyala">${PAYLAS_YAZI}</button></div>
+    <div class="alt-dugmeler"><button class="btn" id="arkadasaGec">Arkadaşlarınla oyna</button><button class="btn ince" id="kapat">Kapat</button></div>`);
+  $("kopyala").onclick = () => kopyala(gunlukPaylasimMetni());
+  $("arkadasaGec").onclick = () => { kartKapat(); modSec("arkadas"); };
+  $("kapat").onclick = kartKapat;
+}
+function altDugmeSonuc() {
+  el.alt.innerHTML = "";
+  const b = document.createElement("button"); b.className = "btn ince"; b.textContent = "Sonucu göster";
+  b.onclick = gunlukSonuc; el.alt.appendChild(b);
+}
+
+// ================= ARKADAŞLA: ANA EKRAN =================
+function ekranGoster(ad) { el.lobi.hidden = ad !== "lobi"; el.kurulum.hidden = ad !== "kurulum"; el.oyun.hidden = ad !== "oyun"; }
+function lobiGoster() {
+  temizle(); S = null; ekranGoster("lobi"); $("harfler").hidden = false;
+  const oyunlar = kayit.anahtarlar("d:").map(k => kayit.oku(k)).filter(o => o && o.D && !zinciriDogrula(o.D))
+    .sort((a, b) => (b.zaman || 0) - (a.zaman || 0)).slice(0, 6);
+  el.lobi.innerHTML = `
+    <div class="kutu">
+      <h3>Uzaktaki arkadaşınla</h3>
+      <p>İlk hamleyi yap, WhatsApp'tan gönder. Arkadaşın kendi hamlesini yapıp sana geri yollar. Bulamayan kaybeder.</p>
+      <input class="ad" id="benimAd" maxlength="12" placeholder="Adın" aria-label="Adın" value="${kacir(kayit.oku("ad") || "")}" autocomplete="nickname">
+      <div class="alt-dugmeler"><button class="btn dolu genis" id="yeniLink">Yeni oyun başlat</button></div>
+    </div>
+    <div class="kutu">
+      <h3>Sana hamle mi geldi?</h3>
+      <p>Mesajın tamamını kopyala, buraya yapıştır.</p>
+      <textarea class="ad" id="gelen" rows="2" placeholder="Mesajı yapıştır" aria-label="Gelen mesaj"></textarea>
+      <div class="alt-dugmeler"><button class="btn genis" id="gelenAc">Hamleyi aç</button></div>
+    </div>
+    ${oyunlar.length ? `<div class="kutu"><h3>Son oyunların</h3><div class="liste" id="oyunListesi"></div></div>` : ""}
+    <button class="btn" id="ayniTelefon">Aynı telefonda oyna (2–4 kişi)</button>`;
+  $("yeniLink").onclick = () => { const ad = adAl("benimAd"); if (ad) linkYeni(ad); };
+  $("gelenAc").onclick = () => {
+    const kod = mesajdanKod($("gelen").value);
+    if (kod) linkAc(kod); else linkHata("bozuk");
+  };
+  // Yapıştırınca düğmeye basmayı bekleme
+  $("gelen").oninput = () => { const kod = mesajdanKod($("gelen").value); if (kod && !linkCoz(kod).hata) linkAc(kod); };
+  $("ayniTelefon").onclick = kurulumGoster;
+  for (const { D, ben } of oyunlar) {
+    const b = document.createElement("button"), sende = !D.e && D.h.length % 2 === ben;
+    const durum = D.e ? (D.e.k === null ? "Berabere" : D.e.k === ben ? "Kazandın" : "Kaybettin") : sende ? "Sıra sende" : "Cevap bekleniyor";
+    if (sende) b.className = "sende";
+    b.innerHTML = `<span>${kacir(D.o[1 - ben] || "Arkadaşın")} <small>· ${[...D.b].length} harf · ${D.h.length} hamle</small></span><small>${durum}</small>`;
+    b.onclick = () => linkOyunuAc(D, false);
+    $("oyunListesi").appendChild(b);
+  }
+}
+function adAl(id) {
+  const ad = adTemizle($(id).value);
+  if (!ad) { $(id).focus(); $(id).placeholder = "Önce adını yaz"; return null; }
+  kayit.yaz("ad", ad); return ad;
+}
+
+// ================= ARKADAŞLA: UZAKTAN DÜELLO =================
+// Oyunun bütün hâli gönderilen mesajın içindeki kodda taşınır, sunucu yok.
+// D = { v:2, id, o:[ad0, ad1], b: başlangıç, h:[hamleler], s:[saniyeler], e:{k: kazanan, n: neden} }
+// Sıra: h.length çiftse 0. oyuncu (çağıran), tekse 1. oyuncu.
+const LINK_SURE = 60000; // "Başla"ya basınca işleyen hamle süresi
+// Oyun bir web adresine konursa buraya yazılır (sonunda / ile). O zaman uygulamadan giden mesajda
+// kod yerine tıklanan bağlantı olur ve arkadaşın uygulamayı kurması gerekmez.
+const WEB_ADRES = "https://mithdreamer.github.io/games/harfkapan/";
+const kacir = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const adTemizle = s => String(s || "").replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, 12);
+function b64e(str) { let s = ""; new TextEncoder().encode(str).forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function b64d(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0))); }
+function ozet(str) { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(str + "|harfkapan")) { h ^= c; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); }
+function linkKodla(D) { const g = JSON.stringify(D); return b64e(g) + "." + ozet(g); }
+// Mesajın tamamı yapıştırılabilir; birden çok hamle varsa sonuncusu alınır
+function mesajdanKod(metin) { const m = [...metin.matchAll(/(?:#d=|harfkapan:)([\w-]+\.[a-z0-9]+)/gi)]; return m.length ? m[m.length - 1][1] : null; }
+function linkCoz(kod) {
+  const i = kod.lastIndexOf("."); let D;
+  try { const g = b64d(kod.slice(0, i)); if (ozet(g) !== kod.slice(i + 1)) return { hata: "bozuk" }; D = JSON.parse(g); } catch { return { hata: "bozuk" }; }
+  const hata = zinciriDogrula(D);
+  return hata ? { hata } : { D };
+}
+function linkPuan(D) {
+  const p = [0, 0]; let once = D.b;
+  D.h.forEach((k, i) => { p[i % 2] += PUAN[[...k][farkIndex(once, k)]]; once = k; });
+  return p;
+}
+// Hamleden sonra oyun kendiliğinden bittiyse sonucu verir (kilit ya da hamle sınırı)
+function linkBitti(D) {
+  const n = D.h.length, gorulen = new Set([D.b, ...D.h]);
+  if (!n) return null;
+  if (!komsular(D.h[n - 1]).some(k => !gorulen.has(k))) return { k: (n - 1) % 2, n: "kilit" };
+  if (n < HAMLE_SINIRI) return null;
+  const [a, b] = linkPuan(D);
+  return { k: a === b ? null : a > b ? 0 : 1, n: "puan" };
+}
+// Kod elle değiştirilse bile kurala aykırı bir zincir kabul edilmez.
+function zinciriDogrula(D) {
+  if (!D || D.v !== 2 || typeof D.id !== "string" || !/^[a-z0-9]{1,12}$/.test(D.id) || !Array.isArray(D.o) || D.o.length !== 2 ||
+      typeof D.b !== "string" || !Array.isArray(D.h) || !Array.isArray(D.s)) return "bozuk";
+  D.o = D.o.map(adTemizle); D.s = D.h.map((_, i) => Number.isFinite(D.s[i]) ? D.s[i] : null);
+  if (!D.o[0] || !SOZLUK.has(D.b) || D.h.length < 1 || D.h.length > HAMLE_SINIRI) return "kural";
+  const gorulen = new Set([D.b]); let once = D.b;
+  for (const k of D.h) {
+    if (typeof k !== "string" || gorulen.has(k) || !komsular(once).includes(k)) return "kural";
+    gorulen.add(k); once = k;
+  }
+  const biten = linkBitti(D);
+  if (biten) return D.e && D.e.k === biten.k && D.e.n === biten.n ? null : "kural";
+  // Pes eden ya da süresi dolan, sırası gelen oyuncudur; kazanan son hamleyi yapandır
+  if (D.e && (!["pes", "sure"].includes(D.e.n) || D.e.k !== (D.h.length - 1) % 2)) return "kural";
+  return null;
+}
+function linkAdres() { return YEREL ? WEB_ADRES : location.protocol.startsWith("http") ? location.origin + location.pathname : WEB_ADRES; }
+
+// Başlangıç kelimesi: ilk hamlede rakibi kilitleyen nadir bir kelime bulunmasın
+const duelloKelimeleri = n => baslangicKelimeleri(n).filter(k => komsular(k).every(x => komsular(x).length > 1));
+function linkYeni(ad) {
+  const adaylar = duelloKelimeleri(harfSayisi);
+  const D = { v: 2, id: Math.random().toString(36).slice(2, 10), o: [ad, ""], b: adaylar[Math.floor(Math.random() * adaylar.length)], h: [], s: [] };
+  temizle(); linkDurumu(D, 0); linkBaslat();
+  acilisDonusu();
+}
+function linkDurumu(D, ben, izleyici = false) {
+  const yol = [D.b, ...D.h];
+  S = { mod: "link", D, ben, izleyici, yol, kelime: yol[yol.length - 1], kullanilan: new Set(yol),
+        sira: D.h.length % 2, durum: D.e ? "bitti" : "oyun", basladi: false };
+  ekranGoster("oyun"); $("harfler").hidden = true; el.gunler.innerHTML = ""; el.alt.innerHTML = "";
+}
+function linkKaydet(ek = {}) {
+  if (S.izleyici || !S.D.h.length) return;
+  // Tarayıcıda adres çubuğu da son hâli göstersin: sayfa yenilenince eski hamleye dönülmez
+  if (!YEREL) try { history.replaceState(null, "", "#d=" + linkKodla(S.D)); } catch {}
+  const eski = kayit.oku("d:" + S.D.id) || {};
+  kayit.yaz("d:" + S.D.id, { D: S.D, ben: S.ben, zaman: Date.now(), basla: eski.basla, ...ek });
+}
+function linkHata(tur) {
+  const m = { bozuk: "Mesaj eksik kopyalanmış olabilir. Mesajın tamamını kopyalayıp yeniden dene.",
+              kural: "Bu hamle açılamadı. İkinizde de Harf Kapan'ın aynı sürümü olduğundan emin olun ya da yeni oyun başlatın.",
+              farkli: "Bu hamle sendeki oyunla uyuşmuyor. Arkadaşından son mesajı yeniden göndermesini iste." }[tur];
+  kartAc(`<h2>Hamle açılmadı</h2><p>${m}</p><div class="alt-dugmeler"><button class="btn dolu" id="kapat">Tamam</button></div>`);
+  $("kapat").onclick = kartKapat;
+}
+
+// Gelen hamle açıldığında
+function linkAc(kod) {
+  aktifMod = "arkadas"; navIsaretle(); lobiGoster();
+  const { hata, D } = linkCoz(kod);
+  if (hata) { linkHata(hata); return; }
+  const yerel = kayit.oku("d:" + D.id);
+  if (yerel && yerel.D) {
+    const Y = yerel.D, ortak = Math.min(Y.h.length, D.h.length);
+    if (Y.b !== D.b || Y.h.slice(0, ortak).some((k, i) => k !== D.h[i])) { linkHata("farkli"); return; }
+    // Elimizde daha yeni bir hâl varsa eski mesajla geri gidilmez
+    if (Y.h.length > D.h.length || (Y.e && !D.e)) { linkOyunuAc(Y, false); if (!Y.e) mesaj("Bu mesaj eski, oyunun son hâlini açtım."); return; }
+    linkOyunuAc(D, true); return;
+  }
+  if (!D.o[1]) { linkOyunuAc(D, true); return; }
+  // Oyun başlamış ama bu telefonda kaydı yok: mesaj bir gruba atılmış ya da telefon değişmiş olabilir
+  const sirada = D.h.length % 2;
+  kartAc(`<h2>${kacir(D.o[0])} ve ${kacir(D.o[1])} oynuyor</h2><p>Bu oyun iki kişilik. ${kacir(D.o[sirada])} sen misin?</p>
+    <div class="alt-dugmeler"><button class="btn dolu" id="benim">Evet, benim</button><button class="btn ince" id="izle">Sadece bak</button></div>`);
+  $("benim").onclick = () => linkOyunuAc(D, true, sirada);
+  $("izle").onclick = () => linkOyunuAc(D, false, -1);
+}
+function linkOyunuAc(D, kaydet, kim = 1) {
+  temizle();
+  const yerel = kayit.oku("d:" + D.id), izleyici = kim === -1;
+  linkDurumu(D, izleyici ? -1 : yerel ? yerel.ben : kim, izleyici);
+  if (kaydet) linkKaydet();
+  if (S.durum === "bitti") { el.sureKutu.hidden = true; linkCiz(); linkBittiDugmesi(); birazdan(linkSonuc, 400); }
+  else if (S.sira !== S.ben) linkBekle();
+  // Daha önce Başla'ya basıldıysa saat kaldığı yerden sürer; kapatıp açmak süreyi sıfırlamaz
+  else if (yerel && yerel.basla && yerel.basla.n === D.h.length) linkBaslat(yerel.basla.t);
+  else linkHazir();
+}
+const linkAdlar = () => [S.D.o[0], S.D.o[1] || "Arkadaşın"];
+function linkCiz(yeni = -1, gizle = false) {
+  const ad = linkAdlar(), D = S.D, puan = linkPuan(D), bitti = S.durum === "bitti";
+  el.oyuncular.innerHTML = ad.map((a, i) => {
+    const sinif = bitti ? (D.e.k === i ? "sira" : "") : i === S.sira ? "sira" : "";
+    return `<span class="${sinif}">${kacir(i === S.ben ? (D.o[i] ? a + " (sen)" : "Sen") : a)} · ${puan[i]}</span>`;
+  }).join("");
+  const yazi = bitti ? (D.e.k === null ? "<b>Berabere</b>" : `Kazanan: <b>${kacir(ad[D.e.k])}</b>`)
+    : S.sira === S.ben ? "<b>Sıra sende</b>" : `Sıra: <b>${kacir(ad[S.sira])}</b>`;
+  el.bilgi.innerHTML = `<span>${yazi}</span><span>Hamle <b>${D.h.length}</b> / ${HAMLE_SINIRI}</span>`;
+  el.merdiven.innerHTML = "";
+  S.yol.slice(0, -1).forEach((k, i) => {
+    const d = document.createElement("div"), fi = i ? farkIndex(S.yol[i - 1], k) : -1;
+    const sn = i && D.s[i - 1] != null ? ` · ${D.s[i - 1]} sn` : "";
+    d.innerHTML = [...k].map((h, j) => j === fi ? `<span class="d">${h}</span>` : h).join("") + `<small>${i ? kacir(ad[(i - 1) % 2]) + sn : "başlangıç"}</small>`;
+    if (yeni >= 0 && i === S.yol.length - 2) d.className = "indi";
+    el.merdiven.appendChild(d);
+  });
+  el.merdiven.scrollTop = el.merdiven.scrollHeight;
+  if (gizle) {
+    el.tahta.classList.toggle("bes", S.kelime.length === 5);
+    el.tahta.innerHTML = '<div class="tas gizli">?</div>'.repeat(S.kelime.length);
+  } else tahtaCiz(S.kelime, yeni, bitti && D.e.n === "kilit" ? "dalga" : "");
+  el.klavye.classList.toggle("kapali", !girisAcik());
+}
+// Sıra sende ama saat henüz işlemiyor: kelime gizli
+function linkHazir() {
+  linkCiz(-1, true);
+  el.sureKutu.hidden = false; el.sure.style.width = "100%"; el.sure.classList.remove("az");
+  const yeniOyuncu = !S.D.o[S.ben], rakip = linkAdlar()[1 - S.ben];
+  mesaj(S.D.h.length === 1 ? `${rakip} seni oyuna çağırdı.` : `${rakip} hamlesini yaptı.`);
+  el.alt.innerHTML = `<div class="baslat-panel"><p>Bir harfi değiştirip yeni kelime bul. Başla'ya basınca kelime açılır, ${LINK_SURE / 1000} saniyen var.</p>
+    ${yeniOyuncu ? `<input class="ad" id="katilAd" maxlength="12" placeholder="Adın" aria-label="Adın" value="${kacir(kayit.oku("ad") || "")}" autocomplete="nickname">` : ""}
+    <button class="btn dolu genis" id="linkBasla">Başla</button></div>`;
+  $("linkBasla").onclick = () => {
+    if (yeniOyuncu) { const ad = adAl("katilAd"); if (!ad) return; S.D.o[S.ben] = ad; }
+    linkBaslat();
+  };
+}
+function linkBaslat(onceki) {
+  const ilkHamle = !S.D.h.length, t0 = onceki || Date.now();
+  S.basladi = true; el.alt.innerHTML = "";
+  linkCiz();
+  // Oyunu kuranın ilk hamlesinde süre yok
+  el.sureKutu.hidden = ilkHamle;
+  if (ilkHamle) { mesaj("İlk hamle senden. Bir harfe dokun."); return; }
+  if (!onceki) linkKaydet({ basla: { n: S.D.h.length, t: t0 } });
+  const pes = document.createElement("button"); pes.className = "btn ince"; pes.textContent = "Bulamıyorum, pes";
+  pes.onclick = () => { if (girisAcik()) linkBirak("pes"); };
+  el.alt.appendChild(pes);
+  mesaj("Bir harfe dokun, değiştir.");
+  const tik = () => {
+    const kalan = Math.min(LINK_SURE, Math.max(0, LINK_SURE - (Date.now() - t0)));
+    el.sure.style.width = (kalan / LINK_SURE * 100) + "%"; el.sure.classList.toggle("az", kalan < 15000);
+    if (kalan === 0) linkBirak("sure");
+  };
+  clearInterval(zamanlayici); zamanlayici = setInterval(tik, 100); tik();
+}
+function linkHamle(aday, idx) {
+  clearInterval(zamanlayici);
+  const yerel = kayit.oku("d:" + S.D.id), t0 = yerel && yerel.basla && yerel.basla.n === S.D.h.length ? yerel.basla.t : null;
+  S.D.h.push(aday); S.D.s.push(t0 ? Math.min(LINK_SURE / 1000, Math.max(1, Math.round((Date.now() - t0) / 1000))) : null);
+  const bitti = linkBitti(S.D); if (bitti) S.D.e = bitti;
+  S.yol.push(aday); S.kullanilan.add(aday); S.kelime = aday; S.basladi = false;
+  S.sira = S.D.h.length % 2; S.durum = bitti ? "bitti" : "oyun";
+  linkKaydet(); linkCiz(idx); el.sureKutu.hidden = true;
+  if (bitti) {
+    linkBittiDugmesi();
+    mesaj(bitti.n === "kilit" ? `${aday} kelimesinden çıkış yok!` : `${HAMLE_SINIRI} hamle doldu.`, "iyi"); birazdan(linkSonuc, 1500); return;
+  }
+  linkBekle(true); mesaj("Hamleni yaptın. Şimdi arkadaşına gönder.", "iyi");
+  birazdan(linkGonderKarti, 900);
+}
+function linkBirak(neden) {
+  clearInterval(zamanlayici);
+  S.D.e = { k: 1 - S.ben, n: neden }; S.durum = "bitti"; S.basladi = false; secili = null;
+  linkKaydet(); el.sureKutu.hidden = true; linkCiz(); linkBittiDugmesi();
+  const bos = komsular(S.kelime).filter(k => !S.kullanilan.has(k)), ip = bos.find(k => YAYGIN.has(k)) || bos[0];
+  mesaj(`${neden === "sure" ? "Süren doldu." : "Pes ettin."} Olabilirdi: ${ip}`, "kotu");
+  birazdan(linkSonuc, 1800);
+}
+function linkBittiDugmesi() { altDugmeler(["Sonucu göster", linkSonuc, "ince"], ["Geri dön", lobiGoster, "ince"]); }
+function altDugmeler(...liste) {
+  el.alt.innerHTML = "";
+  for (const [yazi, fn, sinif] of liste) { const b = document.createElement("button"); b.className = "btn " + sinif; b.textContent = yazi; b.onclick = fn; el.alt.appendChild(b); }
+}
+// Sıra arkadaşta: hamleni gönder, cevabını bekle
+function linkBekle(cizildi = false) {
+  if (!cizildi) linkCiz();
+  el.sureKutu.hidden = true;
+  if (S.izleyici) { altDugmeler(["Geri dön", lobiGoster, "ince"]); mesaj(`Sıra: ${linkAdlar()[S.sira]}`); return; }
+  altDugmeler(["Hamleni gönder", linkGonderKarti, "dolu"], ["Geri dön", lobiGoster, "ince"]);
+  if (!cizildi) mesaj("Arkadaşının cevabı bekleniyor.");
+}
+function linkMesaji() {
+  const D = S.D, ad = linkAdlar(), adres = linkAdres();
+  const bas = D.e ? `harf kapan bitti: ${D.e.k === null ? "berabere" : ad[D.e.k] + " kazandı"}. ${D.h.length} hamle oynadık.`
+    : D.h.length === 1 ? `${ad[0]} seni harf kapan oynamaya çağırıyor! Bir harfi değiştir, yeni kelime bul. Bulamayan kaybeder.`
+    : `harf kapan: hamlemi yaptım (${D.h.length}. hamle). Sıra sende!`;
+  return bas + (adres ? `\n${adres}#d=${linkKodla(D)}`
+    : `\n\n${D.e ? "Sonucu görmek" : "Oynamak"} için bu mesajı kopyala, Harf Kapan'da "Arkadaşla" bölümüne yapıştır.\n\nharfkapan:${linkKodla(D)}`);
+}
+function linkGonderKarti() {
+  if (!S || S.mod !== "link") return;
+  const metin = linkMesaji();
+  kartAc(`<h2>${S.D.e ? "Sonucu gönder" : "Hamleni gönder"}</h2>
+    <p>${linkAdres() ? "Arkadaşın bağlantıya dokununca oyun açılır." : "Arkadaşın mesajı kopyalayıp kendi Harf Kapan'ına yapıştıracak."}</p>
+    <div class="paylas kisa">${kacir(metin)}</div>
+    <div class="alt-dugmeler">${YEREL_PAYLAS ? `<button class="btn dolu" id="gonder">Gönder</button>` : `<a class="btn dolu" id="wa" href="https://wa.me/?text=${encodeURIComponent(metin)}" target="_blank" rel="noopener">WhatsApp'ta gönder</a>`}</div>
+    <div class="alt-dugmeler"><button class="btn" id="panoya">Kopyala</button><button class="btn ince" id="kapat">Kapat</button></div>`);
+  if (YEREL_PAYLAS) $("gonder").onclick = () => YEREL_PAYLAS.share({ text: metin, dialogTitle: "Hamleni gönder" }).catch(() => {});
+  $("panoya").onclick = () => panoya(metin, $("panoya"), "Kopyala");
+  $("kapat").onclick = kartKapat;
+}
+function linkSonuc() {
+  if (!S || S.mod !== "link" || !S.D.e) return;
+  const D = S.D, ad = linkAdlar(), { k, n } = D.e, kazandim = k === S.ben;
+  const ust = k === null ? "Berabere" : S.izleyici ? `${ad[k]} kazandı` : kazandim ? "Kazandın!" : `${ad[k]} kazandı`;
+  const birakan = k === null ? "" : 1 - k === S.ben ? "Sen" : ad[1 - k], puan = linkPuan(D);
+  const neden = n === "kilit" ? `${S.kelime} kelimesinden sonra yazılabilecek kelime kalmadı.`
+    : n === "puan" ? `${HAMLE_SINIRI} hamle doldu. Puanlar: ${ad[0]} ${puan[0]}, ${ad[1]} ${puan[1]}.`
+    : n === "sure" ? `Süresi dolan: ${birakan}.` : `Pes eden: ${birakan}.`;
+  // Oyunu bitiren taraf karşıya haber verir; öbürü bilmiyor
+  const bitiren = n === "kilit" || n === "puan" ? (D.h.length - 1) % 2 : D.h.length % 2, haberVer = bitiren === S.ben;
+  if (kazandim) konfeti(S.kelime);
+  kartAc(`<h2>${kacir(ust)}</h2><p>${kacir(neden)}</p>
+    <div class="paylas">${kacir(S.yol.join(" → "))}</div>
+    ${haberVer ? `<p>Arkadaşın sonucu henüz bilmiyor.</p>` : ""}
+    <div class="alt-dugmeler">${haberVer ? `<button class="btn dolu" id="haber">Sonucu gönder</button>` : ""}${S.izleyici ? "" : `<button class="btn ${haberVer ? "" : "dolu"}" id="rovans">Rövanş</button>`}</div>
+    <div class="alt-dugmeler"><button class="btn ince" id="kapat">Kapat</button></div>`);
+  if (haberVer) $("haber").onclick = linkGonderKarti;
+  if (!S.izleyici) $("rovans").onclick = () => { harfSayisi = [...D.b].length; harfleriCiz(); linkYeni(D.o[S.ben] || kayit.oku("ad")); };
+  $("kapat").onclick = kartKapat;
+}
+
+// ================= AYNI TELEFONDA / BİLGİSAYARA KARŞI =================
+let kisi = 2;
+function kurulumGoster() {
+  temizle(); S = null; $("harfler").hidden = false;
+  ekranGoster("kurulum");
+  isimleriCiz();
+}
+function isimleriCiz() {
+  const eski = [...document.querySelectorAll("#isimler input")].map(i => i.value);
+  $("isimler").innerHTML = "<label>İsimler (isteğe bağlı)</label>";
+  for (let i = 0; i < kisi; i++) {
+    const inp = document.createElement("input");
+    inp.maxLength = 12; inp.placeholder = `Oyuncu ${i + 1}`; inp.value = eski[i] || "";
+    $("isimler").appendChild(inp);
+  }
+}
+$("kisiSayisi").addEventListener("click", e => {
+  const n = e.target.dataset.n; if (!n) return;
+  kisi = +n;
+  [...$("kisiSayisi").children].forEach(b => b.classList.toggle("on", b === e.target));
+  isimleriCiz();
+});
+$("lobiyeDon").addEventListener("click", lobiGoster);
+$("basla").addEventListener("click", () => {
+  const isimler = [...document.querySelectorAll("#isimler input")].map((i, n) => adTemizle(i.value) || `Oyuncu ${n + 1}`);
+  sirayliBaslat("arkadas", isimler);
+});
+
+function sirayliBaslat(mod, isimler) {
+  temizle();
+  ekranGoster("oyun");
+  const adaylar = baslangicKelimeleri(harfSayisi);
+  const bas = adaylar[Math.floor(Math.random() * adaylar.length)];
+  S = { mod, durum: "oyun", kelime: bas, yol: [bas], kim: [null], kullanilan: new Set([bas]),
+        oyuncular: isimler.map(ad => ({ ad, elendi: false, puan: 0 })), sira: 0, son: null };
+  el.gunler.innerHTML = "";
+  el.alt.innerHTML = "";
+  const pes = document.createElement("button"); pes.className = "btn ince"; pes.textContent = "Bulamıyorum, pes";
+  pes.onclick = () => { if (girisAcik()) ele("pes etti"); };
+  el.alt.appendChild(pes);
+  el.sureKutu.hidden = false;
+  sirayliCiz();
+  siraBaslat();
+  acilisDonusu();
+}
+function sirayliCiz(yeni = -1) {
+  // Oyun sürerken uzunluk değişmez; yanlışlıkla dokununca oyun silinmesin
+  $("harfler").hidden = S.durum === "oyun" && (S.mod === "arkadas" || S.yol.length > 1);
+  el.oyuncular.innerHTML = "";
+  S.oyuncular.forEach((o, i) => {
+    const s = document.createElement("span"); s.textContent = `${o.ad} · ${o.puan}`;
+    if (o.elendi) s.className = "elendi"; else if (i === S.sira && S.durum === "oyun") s.className = "sira";
+    el.oyuncular.appendChild(s);
+  });
+  el.bilgi.innerHTML = `<span>Sıra: <b>${S.oyuncular[S.sira].ad}</b></span><span>Hamle <b>${S.yol.length - 1}</b> / ${HAMLE_SINIRI}</span>`;
+  el.merdiven.innerHTML = "";
+  S.yol.slice(0, -1).forEach((k, i) => {
+    const d = document.createElement("div"), fi = farkIndex(k, S.yol[i + 1]);
+    d.innerHTML = [...k].map((h, j) => j === fi ? `<span class="d">${h}</span>` : h).join("") +
+      (S.kim[i + 1] !== null ? `<small>${S.oyuncular[S.kim[i + 1]].ad}</small>` : "");
+    if (yeni >= 0 && i === S.yol.length - 2) d.className = "indi";
+    el.merdiven.appendChild(d);
+  });
+  el.merdiven.scrollTop = el.merdiven.scrollHeight;
+  tahtaCiz(S.kelime, yeni, S.neden === "kilitledi" ? "dalga" : "");
+  el.klavye.classList.toggle("kapali", !girisAcik());
+}
+const SURE = 30000;
+const HAMLE_SINIRI = 20; // sıralı oyun en fazla bu kadar hamle sürer, sonra berabere
+function siraBaslat(yeni = -1) {
+  clearInterval(zamanlayici); clearTimeout(botBekleme);
+  if (S.durum !== "oyun") return;
+  secili = null;
+  sirayliCiz(yeni);
+  if (S.mod === "bot" && S.sira === 1) {
+    el.sure.style.width = "100%"; el.sure.classList.remove("az");
+    mesaj("Bilgisayar düşünüyor…");
+    botBekleme = setTimeout(botOyna, 900 + Math.random() * 900);
+    return;
+  }
+  mesaj(S.mod === "bot" ? "Sıra sende. Bir harfe dokun." : `${S.oyuncular[S.sira].ad}, sıra sende.`);
+  const basla = Date.now();
+  zamanlayici = setInterval(() => {
+    const kalan = Math.max(0, SURE - (Date.now() - basla));
+    el.sure.style.width = (kalan / SURE * 100) + "%";
+    el.sure.classList.toggle("az", kalan < 8000);
+    if (kalan === 0) { clearInterval(zamanlayici); ele("süresi doldu"); }
+  }, 100);
+}
+function sirayliHamle(aday, idx) {
+  clearInterval(zamanlayici);
+  S.yol.push(aday); S.kim.push(S.sira); S.oyuncular[S.sira].puan += PUAN[[...aday][idx]]; S.kullanilan.add(aday); S.kelime = aday;
+  const cikis = komsular(aday).filter(k => !S.kullanilan.has(k));
+  if (cikis.length === 0) {
+    S.durum = "bitti"; S.kazanan = S.sira; S.neden = "kilitledi";
+    sirayliCiz(idx);
+    mesaj(`${aday} kelimesinden çıkış yok!`, "iyi");
+    birazdan(sirayliSonuc, 1500);
+    return;
+  }
+  if (S.yol.length - 1 >= HAMLE_SINIRI) {
+    S.durum = "bitti"; 
+    const kalan = S.oyuncular.filter(o => !o.elendi), enCok = Math.max(...kalan.map(o => o.puan));
+    const onde = kalan.filter(o => o.puan === enCok);
+    S.kazanan = onde.length === 1 ? S.oyuncular.indexOf(onde[0]) : null;
+    S.neden = S.kazanan === null ? "berabere" : "puan";
+    sirayliCiz(idx);
+    mesaj(`${HAMLE_SINIRI} hamle doldu, puanlara bakılıyor…`);
+    birazdan(sirayliSonuc, 900);
+    return;
+  }
+  sonrakiSira();
+  siraBaslat(idx);
+}
+function sonrakiSira() {
+  const n = S.oyuncular.length;
+  for (let i = 1; i <= n; i++) { const j = (S.sira + i) % n; if (!S.oyuncular[j].elendi) { S.sira = j; return; } }
+}
+function ele(neden) {
+  clearInterval(zamanlayici);
+  const o = S.oyuncular[S.sira]; o.elendi = true;
+  const kalan = S.oyuncular.filter(x => !x.elendi);
+  const bos = komsular(S.kelime).filter(k => !S.kullanilan.has(k));
+  const ipucu = bos.filter(k => YAYGIN.has(k)).concat(bos.filter(k => !YAYGIN.has(k)));
+  mesaj(`${o.ad} ${neden}. ${ipucu.length ? "Olabilirdi: " + ipucu[0] : ""}`, "kotu");
+  if (kalan.length === 1) {
+    S.durum = "bitti"; S.kazanan = S.oyuncular.indexOf(kalan[0]); S.neden = "son kalan";
+    sirayliCiz();
+    birazdan(sirayliSonuc, 1200);
+    return;
+  }
+  sonrakiSira();
+  birazdan(() => siraBaslat(), 1200);
+  sirayliCiz();
+}
+function botOyna() {
+  if (!S || S.durum !== "oyun") return;
+  const hepsi = komsular(S.kelime).filter(k => !S.kullanilan.has(k));
+  if (!hepsi.length) { ele("devam edemedi"); return; }
+  // 3 harfte kelimeler çok bağlantılı; bilgisayar geniş listeyi de bilse oyunlar hep berabere biter.
+  // Bu yüzden 3 harfte yalnızca herkesin bildiği kelimeleri bilir, bulamazsa elenir.
+  if (S.kelime.length === 3 && !hepsi.some(k => YAYGIN.has(k))) { ele("devam edemedi"); return; }
+  // Bilgisayar herkesin bildiği kelimeleri oynar; hiç yoksa geniş listeden seçer
+  const secenek = hepsi.some(k => YAYGIN.has(k)) ? hepsi.filter(k => YAYGIN.has(k)) : hepsi;
+  // Bazen rakibi kilitleyen hamleyi arar
+  const kilit = secenek.filter(k => komsular(k).every(x => x === S.kelime || S.kullanilan.has(x) || x === k));
+  const sec = (kilit.length && Math.random() < 0.5) ? kilit[0] : secenek[Math.floor(Math.random() * secenek.length)];
+  sirayliHamle(sec, farkIndex(S.kelime, sec));
+}
+function sirayliPaylasim() {
+  const baslik = S.mod === "bot" ? "harf kapan · bilgisayara karşı" : "harf kapan · arkadaş oyunu";
+  const sonuc = S.kazanan == null ? "berabere" : "kazanan: " + S.oyuncular[S.kazanan].ad;
+  return `${baslik} · ${S.kelime.length} harf\n${S.yol.join(" → ")}\n${S.yol.length - 1} hamle · ${sonuc}\n${S.oyuncular.map(o => `${o.ad}: ${o.puan}`).join(" · ")}`;
+}
+function sirayliSonuc() {
+  if (S.kazanan != null && (S.mod !== "bot" || S.kazanan === 0)) konfeti(S.kelime);
+  const sen = S.mod === "bot";
+  const berabere = S.kazanan == null;
+  const k = berabere ? "" : S.oyuncular[S.kazanan].ad;
+  const ust = berabere ? "Berabere" : sen ? (S.kazanan === 0 ? "Kazandın!" : "Bilgisayar kazandı") : `${k} kazandı!`;
+  const neden = berabere
+    ? `${HAMLE_SINIRI} hamle doldu, puanlar eşit.`
+    : S.neden === "puan"
+    ? `${HAMLE_SINIRI} hamle doldu, puanı yüksek olan kazandı.`
+    : S.neden === "kilitledi"
+    ? `${S.kelime} kelimesinden sonra yazılabilecek kelime kalmadı.`
+    : "Diğer herkes elendi.";
+  kartAc(`<h2>${ust}</h2><p>${neden} Zincir ${S.yol.length} kelime oldu.</p>
+    <div class="paylas">${sirayliPaylasim()}</div>
+    <div class="alt-dugmeler"><button class="btn dolu" id="kopyala">${PAYLAS_YAZI}</button></div>
+    <div class="alt-dugmeler"><button class="btn" id="tekrar">Yeniden oyna</button><button class="btn ince" id="kapat">Kapat</button></div>`);
+  $("kopyala").onclick = () => kopyala(sirayliPaylasim());
+  $("tekrar").onclick = () => { kartKapat(); sen ? sirayliBaslat("bot", ["Sen", "Bilgisayar"]) : kurulumGoster(); };
+  $("kapat").onclick = kartKapat;
+}
+
+// ================= ORTAK =================
+const YEREL = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const YEREL_PAYLAS = YEREL && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+const PAYLAS_YAZI = YEREL_PAYLAS ? "Sonucu paylaş" : "Sonucu kopyala";
+function kartAc(html) { el.kart.innerHTML = html; el.perde.classList.add("acik"); }
+function kartKapat() { el.perde.classList.remove("acik"); }
+el.perde.addEventListener("click", e => { if (e.target === el.perde) kartKapat(); });
+function kopyala(metin) {
+  // Telefon uygulamasında telefonun kendi paylaşım penceresi açılır (WhatsApp vb.)
+  if (YEREL_PAYLAS) { YEREL_PAYLAS.share({ text: metin, dialogTitle: "Sonucu paylaş" }).catch(() => {}); return; }
+  panoya(metin, $("kopyala"), PAYLAS_YAZI);
+}
+function panoya(metin, dugme, yazi) {
+  const bitti = () => { dugme.textContent = "Kopyalandı ✓"; setTimeout(() => dugme.textContent = yazi, 1800); };
+  const yedek = () => { const t = document.createElement("textarea"); t.value = metin; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); } catch {} t.remove(); bitti(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(metin).then(bitti, yedek); else yedek();
+}
+function temizle() { clearInterval(zamanlayici); clearTimeout(botBekleme); clearTimeout(sonraZaman); secili = null; kartKapat(); el.mesaj.textContent = ""; }
+function navIsaretle() { document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.mod === aktifMod)); }
+function modSec(mod) {
+  aktifMod = mod; $("harfler").hidden = false; navIsaretle();
+  if (location.hash) try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+  if (mod === "gunluk") { ekranGoster("oyun"); gunlukBaslat(gun); }
+  else if (mod === "arkadas") lobiGoster();
+  else sirayliBaslat("bot", ["Sen", "Bilgisayar"]);
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => modSec(b.dataset.mod)));
+
+$("ad").innerHTML = [..."harf kapan"].map((h, i) => h === " " ? "<i></i>" : `<span class="${i > 4 ? "k" : ""}" style="--i:${i}">${h}</span>`).join("");
+klavyeCiz();
+harfleriCiz();
+// Adreste gelen bir düello hamlesi varsa onunla, yoksa bugünün bulmacasıyla aç
+function adresiAc() { const kod = mesajdanKod(location.hash); if (kod) linkAc(kod); return !!kod; }
+window.addEventListener("hashchange", adresiAc);
+gun = bugunNo();
+if (!adresiAc()) gunlukBaslat(gun);
+</script>
+</body>
+</html>
