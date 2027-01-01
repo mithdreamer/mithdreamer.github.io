@@ -47,8 +47,8 @@
   .gunler span{min-width:150px;text-align:center}
   .gunler .ok{color:var(--yosun)}
   #oyun{flex:1;min-height:0;display:flex;flex-direction:column}
-  .merdiven{flex:1 1 0;min-height:52px;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 0;font-family:var(--serif);font-size:17px;letter-spacing:4px;color:var(--soluk)}
-  .merdiven div{line-height:1.55}
+  .merdiven{flex:1 1 0;min-height:52px;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:4px 0;font-family:var(--serif);font-size:17px;letter-spacing:4px;color:var(--soluk)}
+  .merdiven div{line-height:1.55;flex:none} .merdiven div:first-child{margin-top:auto} /* flex-end olsaydı taşan üst kelimelere kaydırılamazdı */
   .merdiven div span.d{color:var(--kiremit);font-weight:600}
   .merdiven div span.d.iyi{color:var(--yosun)} .merdiven div span.d.ayni{color:var(--hardal)}
   .merdiven small{letter-spacing:0;font-family:var(--sans);font-size:11px;margin-left:8px}
@@ -120,6 +120,9 @@
   .liste{display:flex;flex-direction:column;gap:6px;margin-top:6px}
   .liste button{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--cizgi);background:var(--kagit);border-radius:8px;padding:10px 12px;font:14px var(--sans);color:var(--murekkep);cursor:pointer;text-align:left}
   .liste small{color:var(--soluk);font-size:12px} .liste .sende>small{color:var(--kiremit);font-weight:600}
+  .liste .satir{display:flex;gap:6px} .liste .satir button:first-child{flex:1} .liste .satir .sil{color:var(--soluk)}
+  .es-kod{font:700 32px var(--sans);letter-spacing:4px;text-align:center;margin:6px 0 12px;user-select:all}
+  .es-satir{display:flex;gap:8px;margin-top:8px} .es-satir .ad{flex:1;min-width:0}
   .baslat-panel{display:flex;flex-direction:column;gap:8px;width:100%} .baslat-panel p{margin:0;font-size:13px;color:var(--soluk);text-align:center;line-height:1.45}
   .tas.gizli{background:var(--kagit2);color:var(--soluk);cursor:default}
   .paylas{overflow-wrap:anywhere} .paylas.kisa{max-height:150px;overflow:auto;font-size:13px}
@@ -256,6 +259,7 @@ const kayit = {
   oku(k) { try { return JSON.parse(localStorage.getItem("harfkapan:" + k)); } catch { return null; } },
   yaz(k, v) { try { localStorage.setItem("harfkapan:" + k, JSON.stringify(v)); } catch {} },
   anahtarlar(on) { try { return Object.keys(localStorage).filter(k => k.startsWith("harfkapan:" + on)).map(k => k.slice(10)); } catch { return []; } },
+  sil(k) { try { localStorage.removeItem("harfkapan:" + k); } catch {} },
 };
 
 // ---- Ekran öğeleri ----
@@ -425,29 +429,34 @@ function farkIndex(a, b) { const x = [...a], y = [...b]; for (let i = 0; i < x.l
 // ================= GÜNLÜK =================
 let gun = 0, sonBugun = 0;
 const gunAnahtari = (g, n = harfSayisi) => `gunluk${n}:` + gunTarihi(g).toISOString().slice(0, 10);
-function gunuKaydet() { kayit.yaz(gunAnahtari(gun), { yol: S.yol, kare: S.kare, durum: S.durum, ipucu: S.ipucu, enIyi: S.enIyi }); }
+function gunuKaydet() { kayit.yaz(gunAnahtari(gun), { yol: S.yol, kare: S.kare, durum: S.durum, ipucu: S.ipucu, bastan: S.bastan, enIyi: S.enIyi }); }
 function gunlukBaslat(g) {
   temizle(); gun = g; sonBugun = bugunNo();
   const G = gunBulmacasi(g, harfSayisi);
   const d = uzakliklar(G.hedef);
   const enIyi = d.get(G.bas); // gerçek en kısa yol (bütün kelimelerle)
   S = { mod: "gunluk", durum: "oyun", kelime: G.bas, yol: [G.bas], kare: [], kullanilan: new Set([G.bas]),
-        hedef: G.hedef, uzak: d, enIyi, hak: enIyi + PAY, ipucu: 0, ipucuKelime: null };
+        hedef: G.hedef, uzak: d, enIyi, hak: enIyi + PAY, ipucu: 0, ipucuKelime: null, bastan: 0 };
   const eski = kayit.oku(gunAnahtari(g));
   gunleriCiz();
   el.oyuncular.innerHTML = ""; el.sureKutu.hidden = true; el.alt.innerHTML = "";
   if (eski && eski.yol) {
-    S.yol = eski.yol; S.kare = eski.kare; S.ipucu = eski.ipucu || 0; S.durum = eski.durum; S.kelime = eski.yol[eski.yol.length - 1];
+    S.yol = eski.yol; S.kare = eski.kare; S.ipucu = eski.ipucu || 0; S.bastan = eski.bastan || 0; S.durum = eski.durum; S.kelime = eski.yol[eski.yol.length - 1];
     S.yol.forEach(k => S.kullanilan.add(k));
   }
   gunlukCiz();
   if (S.durum !== "oyun") { mesaj(S.durum === "kazandi" ? "Bu günü çözdün." : "Bu gün bitti.", ""); altDugmeSonuc(); }
-  else { if (S.yol.length === 1) mesaj("Değiştirmek istediğin harfe dokun"); ipucuDugmesi(); acilisDonusu(); }
+  else { if (S.yol.length === 1) mesaj("Değiştirmek istediğin harfe dokun"); oyunDugmeleri(); acilisDonusu(); }
 }
-function ipucuDugmesi() {
-  el.alt.innerHTML = "";
-  const b = document.createElement("button"); b.className = "btn ince"; b.textContent = "İpucu";
-  b.onclick = ipucuVer; el.alt.appendChild(b);
+function oyunDugmeleri() {
+  altDugmeler(["İpucu", ipucuVer, "ince"], ...(S.yol.length > 1 ? [["Baştan başla", bastanBasla, "ince"]] : []));
+}
+// Yarım kalan bulmacayı ilk kelimeye döndürür; ipucu ve baştan başlama sayısı silinmez, paylaşımda görünür.
+// Biten gün yeniden açılmaz (çözüm artık biliniyor).
+function bastanBasla() {
+  if (!S || S.mod !== "gunluk" || S.durum !== "oyun" || S.yol.length < 2) return;
+  S.bastan++; S.yol = [S.yol[0]]; S.kare = [];
+  gunuKaydet(); gunlukBaslat(gun);
 }
 // Hangi harfin değişeceğini gösterir, yeni harfi söylemez
 function ipucuVer() {
@@ -507,13 +516,13 @@ function gunlukHamle(aday, idx) {
     if (S.durum === "kazandi") setTimeout(() => { if (S === buOyun) konfeti(S.hedef); }, 800);
     birazdan(gunlukSonuc, S.durum === "kazandi" ? 1500 : 700);
     altDugmeSonuc();
-  }
+  } else oyunDugmeleri();
 }
 function gunlukPaylasimMetni() {
   const n = S.yol.length - 1;
   return `harf kapan · ${gunYaz(gun)} · ${harfSayisi} harf\n${S.yol[0]} → ${S.hedef}\n` +
     (S.durum === "kazandi" ? `${n} hamlede buldum (en iyisi ${S.enIyi})` : `Bu sefer olmadı (${n} hamle)`) +
-    (S.durum === "kazandi" && n <= S.enIyi ? " ⭐" : "") + `\n${S.kare.join("")}` + "💡".repeat(S.ipucu);
+    (S.durum === "kazandi" && n <= S.enIyi ? " ⭐" : "") + `\n${S.kare.join("")}` + "💡".repeat(S.ipucu) + "🔄".repeat(S.bastan);
 }
 // Bütün uzunluklarda çözülen ve en kısa yoldan çözülen bulmacalar
 function skorTablosu() {
@@ -552,39 +561,62 @@ function altDugmeSonuc() {
 function ekranGoster(ad) { el.lobi.hidden = ad !== "lobi"; el.kurulum.hidden = ad !== "kurulum"; el.oyun.hidden = ad !== "oyun"; }
 function lobiGoster() {
   temizle(); S = null; ekranGoster("lobi"); $("harfler").hidden = false;
-  const oyunlar = kayit.anahtarlar("d:").map(k => kayit.oku(k)).filter(o => o && o.D && !zinciriDogrula(o.D))
-    .sort((a, b) => (b.zaman || 0) - (a.zaman || 0)).slice(0, 6);
+  if (location.hash) try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+  const sun = !!sunucu();
   el.lobi.innerHTML = `
     <div class="kutu">
       <h3>Uzaktaki arkadaşınla</h3>
-      <p>İlk hamleyi yap, WhatsApp'tan gönder. Arkadaşın kendi hamlesini yapıp sana geri yollar. Bulamayan kaybeder.</p>
+      <p>${sun ? "İlk hamleyi yap, daveti bir kez gönder. Arkadaşın katılınca hamleler kendiliğinden gelir. Bulamayan kaybeder."
+        : "İlk hamleyi yap, WhatsApp'tan gönder. Arkadaşın kendi hamlesini yapıp sana geri yollar. Bulamayan kaybeder."}</p>
       <input class="ad" id="benimAd" maxlength="12" placeholder="Adın" aria-label="Adın" value="${kacir(kayit.oku("ad") || "")}" autocomplete="nickname">
       <div class="alt-dugmeler"><button class="btn dolu genis" id="yeniLink">Yeni oyun başlat</button></div>
     </div>
+    ${sun ? `<div class="kutu">
+      <h3>Arkadaşların</h3>
+      <p>Kodunu bir kez ver ya da arkadaşının kodunu yaz. Eşleşince adına dokunup oyun açarsın, mesaj göndermen gerekmez.</p>
+      <div class="liste" id="dostListesi"></div>
+      <div class="es-satir"><input class="ad" id="esKod" maxlength="12" placeholder="Arkadaşının kodu" aria-label="Arkadaşının kodu" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="esGir">Eşleş</button></div>
+      <div class="alt-dugmeler"><button class="btn genis" id="esVer">Kodumu göster</button></div>
+    </div>` : ""}
+    <div class="kutu" id="listeKutu" hidden><h3>Son oyunların</h3><div class="liste" id="oyunListesi"></div></div>
     <div class="kutu">
-      <h3>Sana hamle mi geldi?</h3>
-      <p>Mesajın tamamını kopyala, buraya yapıştır.</p>
+      <h3>${sun ? "Sana davet mi geldi?" : "Sana hamle mi geldi?"}</h3>
+      <p>${sun ? "Bağlantıya dokunman yeter. İstersen mesajı kopyalayıp buraya da yapıştırabilirsin." : "Mesajın tamamını kopyala, buraya yapıştır."}</p>
       <textarea class="ad" id="gelen" rows="2" placeholder="Mesajı yapıştır" aria-label="Gelen mesaj"></textarea>
-      <div class="alt-dugmeler"><button class="btn genis" id="gelenAc">Hamleyi aç</button></div>
+      <div class="alt-dugmeler"><button class="btn genis" id="gelenAc">${sun ? "Oyunu aç" : "Hamleyi aç"}</button></div>
     </div>
-    ${oyunlar.length ? `<div class="kutu"><h3>Son oyunların</h3><div class="liste" id="oyunListesi"></div></div>` : ""}
     <button class="btn" id="ayniTelefon">Aynı telefonda oyna (2–4 kişi)</button>`;
-  $("yeniLink").onclick = () => { const ad = adAl("benimAd"); if (ad) linkYeni(ad); };
-  $("gelenAc").onclick = () => {
-    const kod = mesajdanKod($("gelen").value);
-    if (kod) linkAc(kod); else linkHata("bozuk");
-  };
+  $("yeniLink").onclick = () => { const ad = adAl("benimAd"); if (ad) sun ? sunKur(ad) : linkYeni(ad); };
+  $("gelenAc").onclick = () => { if (!metniAc($("gelen").value)) linkHata("bozuk"); };
   // Yapıştırınca düğmeye basmayı bekleme
-  $("gelen").oninput = () => { const kod = mesajdanKod($("gelen").value); if (kod && !linkCoz(kod).hata) linkAc(kod); };
+  $("gelen").oninput = () => { const m = $("gelen").value, kod = mesajdanKod(m); if (oyunKodu(m) || (kod && !linkCoz(kod).hata)) metniAc(m); };
   $("ayniTelefon").onclick = kurulumGoster;
-  for (const { D, ben } of oyunlar) {
-    const b = document.createElement("button"), sende = !D.e && D.h.length % 2 === ben;
-    const durum = D.e ? (D.e.k === null ? "Berabere" : D.e.k === ben ? "Kazandın" : "Kaybettin") : sende ? "Sıra sende" : "Cevap bekleniyor";
-    if (sende) b.className = "sende";
-    b.innerHTML = `<span>${kacir(D.o[1 - ben] || "Arkadaşın")} <small>· ${[...D.b].length} harf · ${D.h.length} hamle</small></span><small>${durum}</small>`;
-    b.onclick = () => linkOyunuAc(D, false);
-    $("oyunListesi").appendChild(b);
+  if (sun) { $("esVer").onclick = dostKodum; $("esGir").onclick = dostIste; $("esKod").onkeydown = e => { if (e.key === "Enter") dostIste(); }; }
+  lobiListesi(); sunListeYenile(); dostYenile();
+}
+function lobiListesi() {
+  if (sunucu()) dostListesi();
+  const oyunlar = kayit.anahtarlar("d:").map(k => kayit.oku(k)).filter(o => o && o.D && !zinciriDogrula(o.D)).map(({ D, ben, zaman }) =>
+    ({ ad: D.o[1 - ben], harf: [...D.b].length, hamle: D.h.length, e: D.e, ben, zaman, sende: !D.e && D.h.length % 2 === ben, ac: () => linkOyunuAc(D, false) }));
+  if (sunucu()) for (const k of kayit.anahtarlar("s:")) {
+    const o = kayit.oku(k); if (o && o.anahtar) oyunlar.push({ ...o, sende: !o.e && o.sira === o.ben, ac: () => sunDavetAc(k.slice(2)) });
   }
+  oyunlar.sort((a, b) => (b.sende - a.sende) || (b.zaman || 0) - (a.zaman || 0));
+  $("listeKutu").hidden = !oyunlar.length; $("oyunListesi").innerHTML = "";
+  for (const o of oyunlar.slice(0, 6)) {
+    const b = document.createElement("button");
+    const durum = o.e ? (o.e.k === null ? "Berabere" : o.e.k === o.ben ? "Kazandın" : "Kaybettin") : o.sende ? "Sıra sende" : o.ad ? "Sıra arkadaşında" : "Davet bekliyor";
+    if (o.sende) b.className = "sende";
+    b.innerHTML = `<span>${kacir(o.ad || "Arkadaşın")} <small>· ${o.harf} harf · ${o.hamle} hamle</small></span><small>${durum}</small>`;
+    b.onclick = o.ac; $("oyunListesi").appendChild(b);
+  }
+}
+// Yapıştırılan ya da adresten gelen metindeki oyunu açar
+function metniAc(m) {
+  const oyun = sunucu() && oyunKodu(m); if (oyun) { sunDavetAc(oyun); return true; }
+  const es = sunucu() && m.match(/#es=([a-z0-9]{6})(?![a-z0-9])/i);
+  if (es) { aktifMod = "arkadas"; navIsaretle(); temizle(); lobiGoster(); $("esKod").value = esYaz(es[1]); $(kayit.oku("ad") ? "esGir" : "benimAd").focus(); return true; }
+  const kod = mesajdanKod(m); if (kod) linkAc(kod); return !!kod;
 }
 function adAl(id) {
   const ad = adTemizle($(id).value);
@@ -616,7 +648,7 @@ function linkCoz(kod) {
 }
 function linkPuan(D) {
   const p = [0, 0]; let once = D.b;
-  D.h.forEach((k, i) => { p[i % 2] += PUAN[[...k][farkIndex(once, k)]]; once = k; });
+  D.h.forEach((k, i) => { if (k[0] === "?") return; p[i % 2] += PUAN[[...k][farkIndex(once, k)]]; once = k; });
   return p;
 }
 // Hamleden sonra oyun kendiliğinden bittiyse sonucu verir (kilit ya da hamle sınırı)
@@ -767,6 +799,7 @@ function linkBaslat(onceki) {
   clearInterval(zamanlayici); zamanlayici = setInterval(tik, 100); tik();
 }
 function linkHamle(aday, idx) {
+  if (S.sun) { sunHamle(aday); return; }
   clearInterval(zamanlayici);
   const yerel = kayit.oku("d:" + S.D.id), t0 = yerel && yerel.basla && yerel.basla.n === S.D.h.length ? yerel.basla.t : null;
   S.D.h.push(aday); S.D.s.push(t0 ? Math.min(LINK_SURE / 1000, Math.max(1, Math.round((Date.now() - t0) / 1000))) : null);
@@ -782,6 +815,7 @@ function linkHamle(aday, idx) {
   birazdan(linkGonderKarti, 900);
 }
 function linkBirak(neden) {
+  if (S.sun) { sunPes(neden); return; }
   clearInterval(zamanlayici);
   S.D.e = { k: 1 - S.ben, n: neden }; S.durum = "bitti"; S.basladi = false; secili = null;
   linkKaydet(); el.sureKutu.hidden = true; linkCiz(); linkBittiDugmesi();
@@ -812,13 +846,15 @@ function linkMesaji() {
 }
 function linkGonderKarti() {
   if (!S || S.mod !== "link") return;
-  const metin = linkMesaji();
-  kartAc(`<h2>${S.D.e ? "Sonucu gönder" : "Hamleni gönder"}</h2>
-    <p>${linkAdres() ? "Arkadaşın bağlantıya dokununca oyun açılır." : "Arkadaşın mesajı kopyalayıp kendi Harf Kapan'ına yapıştıracak."}</p>
+  paylasKarti(S.D.e ? "Sonucu gönder" : "Hamleni gönder", linkAdres() ? "Arkadaşın bağlantıya dokununca oyun açılır." : "Arkadaşın mesajı kopyalayıp kendi Harf Kapan'ına yapıştıracak.", linkMesaji());
+}
+function paylasKarti(baslik, aciklama, metin) {
+  kartAc(`<h2>${baslik}</h2>
+    <p>${aciklama}</p>
     <div class="paylas kisa">${kacir(metin)}</div>
     <div class="alt-dugmeler">${YEREL_PAYLAS ? `<button class="btn dolu" id="gonder">Gönder</button>` : `<a class="btn dolu" id="wa" href="https://wa.me/?text=${encodeURIComponent(metin)}" target="_blank" rel="noopener">WhatsApp'ta gönder</a>`}</div>
     <div class="alt-dugmeler"><button class="btn" id="panoya">Kopyala</button><button class="btn ince" id="kapat">Kapat</button></div>`);
-  if (YEREL_PAYLAS) $("gonder").onclick = () => YEREL_PAYLAS.share({ text: metin, dialogTitle: "Hamleni gönder" }).catch(() => {});
+  if (YEREL_PAYLAS) $("gonder").onclick = () => YEREL_PAYLAS.share({ text: metin, dialogTitle: baslik }).catch(() => {});
   $("panoya").onclick = () => panoya(metin, $("panoya"), "Kopyala");
   $("kapat").onclick = kartKapat;
 }
@@ -829,18 +865,343 @@ function linkSonuc() {
   const birakan = k === null ? "" : 1 - k === S.ben ? "Sen" : ad[1 - k], puan = linkPuan(D);
   const neden = n === "kilit" ? `${S.kelime} kelimesinden sonra yazılabilecek kelime kalmadı.`
     : n === "puan" ? `${HAMLE_SINIRI} hamle doldu. Puanlar: ${ad[0]} ${puan[0]}, ${ad[1]} ${puan[1]}.`
-    : n === "sure" ? `Süresi dolan: ${birakan}.` : `Pes eden: ${birakan}.`;
+    : n === "gec" ? `Zamanında hamle yapmayan: ${birakan}.` : n === "sure" ? `Süresi dolan: ${birakan}.` : `Pes eden: ${birakan}.`;
   // Oyunu bitiren taraf karşıya haber verir; öbürü bilmiyor
-  const bitiren = n === "kilit" || n === "puan" ? (D.h.length - 1) % 2 : D.h.length % 2, haberVer = bitiren === S.ben;
+  const bitiren = n === "kilit" || n === "puan" ? (D.h.length - 1) % 2 : D.h.length % 2, haberVer = !S.sun && bitiren === S.ben;
   if (kazandim) konfeti(S.kelime);
   kartAc(`<h2>${kacir(ust)}</h2><p>${kacir(neden)}</p>
     <div class="paylas">${kacir(S.yol.join(" → "))}</div>
     ${haberVer ? `<p>Arkadaşın sonucu henüz bilmiyor.</p>` : ""}
-    <div class="alt-dugmeler">${haberVer ? `<button class="btn dolu" id="haber">Sonucu gönder</button>` : ""}${S.izleyici ? "" : `<button class="btn ${haberVer ? "" : "dolu"}" id="rovans">Rövanş</button>`}</div>
+    <div class="alt-dugmeler">${haberVer ? `<button class="btn dolu" id="haber">Sonucu gönder</button>` : ""}${S.izleyici ? "" : `<button class="btn ${haberVer ? "" : "dolu"}" id="rovans">${S.rovans ? "Rövanşa katıl" : "Rövanş"}</button>`}</div>
     <div class="alt-dugmeler"><button class="btn ince" id="kapat">Kapat</button></div>`);
   if (haberVer) $("haber").onclick = linkGonderKarti;
-  if (!S.izleyici) $("rovans").onclick = () => { harfSayisi = [...D.b].length; harfleriCiz(); linkYeni(D.o[S.ben] || kayit.oku("ad")); };
+  if (!S.izleyici) $("rovans").onclick = () => { if (S.sun) { sunRovans(); return; } harfSayisi = [...D.b].length; harfleriCiz(); linkYeni(D.o[S.ben] || kayit.oku("ad")); };
   $("kapat").onclick = kartKapat;
+}
+
+// ================= ARKADAŞLA: SUNUCUDAN DÜELLO =================
+// Davet bağlantısı bir kez gider; hamleler sunucudan kendiliğinden gelir (sunucu/ klasörü).
+// Adres boşken yukarıdaki, her hamlenin mesajla gittiği düello kullanılır.
+const SUNUCU = "";
+function sunucu() {
+  if (SUNUCU) return SUNUCU;
+  // Bilgisayarda denerken: php -S 127.0.0.1:8794 -t sunucu/web
+  return !YEREL && ["localhost", "127.0.0.1"].includes(location.hostname) ? "http://127.0.0.1:8794/index.php" : "";
+}
+const SUN_HATA = {
+  ag: ["Bağlantı kurulamadı", "İnternetini kontrol edip yeniden dene."],
+  yok: ["Oyun bulunamadı", "Bağlantı eksik kopyalanmış ya da oyun silinmiş olabilir. 30 gün oynanmayan oyunlar silinir."],
+  dolu: ["Bu oyun dolu", "Davete senden önce başka biri katıldı. Sen de yeni bir oyun başlatabilirsin."],
+  cok: ["Biraz ara ver", "Kısa sürede çok fazla deneme yapıldı. Bir saat sonra yeniden dene."],
+};
+SUN_HATA.es = ["Kod bulunamadı", "Kodu yanlış yazmış olabilirsin. Kodlar bir kez kullanılır ve 24 saat geçerlidir."];
+SUN_HATA.kendin = ["Bu senin kodun", "Kodu arkadaşın kendi oyununa yazmalı."];
+SUN_HATA.dost = ["Arkadaş bulunamadı", "Eşleşme silinmiş olabilir. Yeniden eşleşebilirsiniz."];
+let sunZaman = null, sunBilet = 0; // bilet: ekran değişince yoldaki yanıtlar yok sayılır
+const oyunKodu = m => { const b = [...m.matchAll(/#oyun=([a-z0-9]{10})(?![a-z0-9])/g)]; return b.length ? b[b.length - 1][1] : null; };
+const yeniAnahtar = () => [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join("");
+async function iste(islem, veri = {}) {
+  const dur = new AbortController(), t = setTimeout(() => dur.abort(), 8000); let j;
+  // text/plain: tarayıcı her istekten önce ayrıca izin sormasın
+  try { j = await (await fetch(sunucu(), { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ islem, ...veri }), signal: dur.signal })).json(); }
+  catch { j = { hata: "ag" }; } finally { clearTimeout(t); }
+  if (j.hata) throw Object.assign(new Error(j.hata), { kod: j.hata });
+  return j;
+}
+const kimlik = () => ({ kod: S.kod, anahtar: S.anahtar });
+const bekle = ms => new Promise(r => setTimeout(r, ms));
+function sunHataKarti(h) {
+  const [baslik, yazi] = SUN_HATA[h.kod] || ["Bir sorun oldu", "Biraz sonra yeniden dene. Sürerse oyunu güncelle."];
+  kartAc(`<h2>${baslik}</h2><p>${yazi}</p><div class="alt-dugmeler"><button class="btn dolu" id="kapat">Tamam</button></div>`);
+  $("kapat").onclick = kartKapat;
+}
+// Uzun süren istekte düğmeye iki kez basılmasın; ekran bu arada değiştiyse yanıt atılır
+async function sunIste(dugme, is, sonra) {
+  const bilet = sunBilet; if (dugme) dugme.disabled = true;
+  try { const y = await is(); if (bilet === sunBilet) sonra(y); }
+  catch (h) { if (!h.kod) throw h; if (bilet === sunBilet) { if (dugme) dugme.disabled = false; sunHataKarti(h); } }
+}
+function sunKur(ad) {
+  const anahtar = yeniAnahtar();
+  sunIste($("yeniLink"), () => iste("kur", { ad, harf: harfSayisi, anahtar }), y => { temizle(); sunGoster(y, anahtar); acilisDonusu(); });
+}
+// Davet bağlantısı ya da listedeki oyun
+function sunDavetAc(kod) {
+  aktifMod = "arkadas"; navIsaretle(); lobiGoster();
+  const o = kayit.oku("s:" + kod);
+  sunIste(null, () => o ? iste("durum", { kod, anahtar: o.anahtar }) : iste("bak", { kod }), y => { temizle(); sunGoster(y, o ? o.anahtar : null); });
+}
+function sunKaydet(y, anahtar, zaman = Date.now()) {
+  kayit.yaz("s:" + y.kod, { anahtar, ben: y.ben, ad: y.o[1 - y.ben], harf: [...y.b].length, hamle: y.h.length, sira: y.sira, e: y.e, zaman });
+}
+async function sunListeYenile() {
+  const acik = kayit.anahtarlar("s:").map(k => ({ kod: k.slice(2), ...kayit.oku(k) })).filter(o => o.anahtar && !o.e).sort((a, b) => b.zaman - a.zaman).slice(0, 8);
+  if (!sunucu() || !acik.length) return;
+  const bilet = sunBilet; let y;
+  try { y = await iste("liste", { oyunlar: acik.map(({ kod, anahtar }) => ({ kod, anahtar })) }); } catch { return; }
+  for (const o of y.oyunlar) {
+    const eski = acik.find(a => a.kod === o.kod);
+    if (o.hata === "yok") kayit.sil("s:" + o.kod); else if (!o.hata && eski) sunKaydet(o, eski.anahtar, eski.zaman);
+  }
+  if (bilet === sunBilet && !el.lobi.hidden) lobiListesi();
+}
+// Sunucunun söylediği hâli ekrana koyar. anahtar yoksa davet açılmış ama henüz katılınmamıştır.
+function sunGoster(y, anahtar) {
+  const once = S && S.sun && S.kod === y.kod ? S : null;
+  if (once && (y.surum < once.surum || (y.surum === once.surum && once.anahtar === anahtar && once.cizildi))) { sunYokla(); return; }
+  clearInterval(zamanlayici); secili = null;
+  if (once && !once.katildi && y.katildi) kartKapat(); // davet penceresi açık kalmasın
+  const h = y.h.map(k => k || "?".repeat([...y.b].length)), D = { v: 2, id: y.kod, o: y.o, b: y.b, h, s: y.s, e: y.e }, yol = [y.b, ...h];
+  const benim = !y.e && y.sira === y.ben, rakip = y.o[1 - y.ben] || "Arkadaşın";
+  S = { mod: "link", sun: true, cizildi: true, kod: y.kod, surum: y.surum, anahtar, katildi: y.katildi, rovans: y.rovans, D, ben: y.ben, izleyici: false, yol,
+        kelime: yol[yol.length - 1], kullanilan: new Set(yol), sira: y.sira, durum: y.e ? "bitti" : "oyun", basladi: benim && !y.gizli, degisti: Date.now() };
+  ekranGoster("oyun"); $("harfler").hidden = true; el.gunler.innerHTML = ""; el.alt.innerHTML = "";
+  if (anahtar) { sunKaydet(y, anahtar); try { history.replaceState(null, "", "#oyun=" + y.kod); } catch {} }
+  const acildi = once && !y.gizli && h.length && (h.length > once.D.h.length || once.kelime[0] === "?");
+  linkCiz(acildi ? farkIndex(yol[yol.length - 2], S.kelime) : -1, y.gizli);
+  el.sureKutu.hidden = true;
+  if (y.e) {
+    linkBittiDugmesi();
+    if (once && once.durum === "bitti") { if (y.rovans && !once.rovans) sunRovansDaveti(rakip); }
+    else {
+      mesaj(y.e.n === "puan" ? `${HAMLE_SINIRI} hamle doldu.` : y.e.n === "kilit" ? `${S.kelime} kelimesinden çıkış yok!` : y.e.k === y.ben ? `${rakip} ${y.e.n === "pes" ? "pes etti" : "yetişemedi"}.` : "Süre doldu.", y.e.k === y.ben ? "iyi" : "");
+      birazdan(linkSonuc, once ? 1500 : 400);
+    }
+  } else if (benim && !h.length) mesaj("İlk hamle senden. Bir harfe dokun.");
+  else if (benim && !y.gizli) {
+    const pes = document.createElement("button"); pes.className = "btn ince"; pes.textContent = "Bulamıyorum, pes";
+    pes.onclick = () => { if (girisAcik()) sunPes("pes"); };
+    el.alt.appendChild(pes); mesaj("Bir harfe dokun, değiştir."); sunSaat(y.kalan, true);
+  } else if (benim) {
+    // Ekrana bakıyorsa beklemeden başlat; başka işteyken gelen hamlede süreyi o başlatır
+    if (once && once.sira !== y.ben && anahtar && !document.hidden && Date.now() - once.degisti < 90000) {
+      mesaj(`${rakip} hamlesini yaptı. Sıra sende!`, "iyi"); birazdan(sunBasla, 1400);
+    } else sunHazir();
+  } else if (!y.katildi) {
+    altDugmeler(["Daveti gönder", sunDavetKarti, "dolu"], ["Geri dön", lobiGoster, "ince"]); mesaj("Arkadaşının katılması bekleniyor.");
+  } else {
+    altDugmeler(["Geri dön", lobiGoster, "ince"]);
+    mesaj(!h.length ? `${rakip} ilk hamleyi yapacak.` : y.kalan === null ? `Hamlen ulaştı, ${rakip} bekleniyor.` : `${rakip} düşünüyor…`);
+    if (y.kalan !== null) sunSaat(y.kalan, false);
+  }
+  sunYokla();
+}
+function sunSaat(kalan, benim) {
+  const son = Date.now() + kalan; el.sureKutu.hidden = false;
+  const tik = () => {
+    const k = Math.max(0, son - Date.now());
+    el.sure.style.width = (k / LINK_SURE * 100) + "%"; el.sure.classList.toggle("az", k < 15000);
+    if (k === 0) { clearInterval(zamanlayici); if (benim) sunPes("sure"); }
+  };
+  clearInterval(zamanlayici); zamanlayici = setInterval(tik, 100); tik();
+}
+// Karşı taraftan bir şey bekleniyorsa birkaç saniyede bir sor; uzun sessizlikte seyrekleş
+function sunYokla() {
+  clearTimeout(sunZaman);
+  if (!S || !S.sun || !S.anahtar || document.hidden) return;
+  const sessiz = Date.now() - S.degisti;
+  if (S.durum === "bitti" ? S.rovans || sessiz > 300000 : S.sira === S.ben) return;
+  sunZaman = setTimeout(sunSor, sessiz < 120000 ? 2000 : sessiz < 600000 ? 5000 : 15000);
+}
+async function sunSor() {
+  if (!S || !S.sun || !S.anahtar) return;
+  const bilet = sunBilet, anahtar = S.anahtar; let y;
+  try { y = await iste("durum", { ...kimlik(), surum: S.surum }); }
+  catch (h) {
+    if (bilet !== sunBilet) return;
+    if (h.kod === "yok") { sunHataKarti(h); return; }
+    if (S.durum !== "bitti" && S.sira !== S.ben) { S.koptu = true; mesaj("Bağlantı yok, yeniden deneniyor…", "kotu"); }
+    sunYokla(); return;
+  }
+  if (bilet !== sunBilet) return;
+  if (y.degismedi) { if (S.koptu) { S.koptu = false; mesaj("Bağlantı geldi. Sıra arkadaşında."); } sunYokla(); } else sunGoster(y, anahtar);
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { clearTimeout(sunZaman); return; }
+  if (S && S.sun && S.anahtar) sunSor(); else if (!el.lobi.hidden) { sunListeYenile(); dostYenile(); }
+});
+function sunHazir() {
+  el.sureKutu.hidden = false; el.sure.style.width = "100%"; el.sure.classList.remove("az");
+  const katilacak = !S.anahtar, rakip = S.D.o[1 - S.ben];
+  mesaj(katilacak ? `${rakip} seni oyuna çağırdı.` : `${rakip} hamlesini yaptı.`);
+  el.alt.innerHTML = `<div class="baslat-panel"><p>Bir harfi değiştirip yeni kelime bul. Başla'ya basınca kelime açılır, ${LINK_SURE / 1000} saniyen var.</p>
+    ${katilacak ? `<input class="ad" id="katilAd" maxlength="12" placeholder="Adın" aria-label="Adın" value="${kacir(kayit.oku("ad") || "")}" autocomplete="nickname">` : ""}
+    <button class="btn dolu genis" id="linkBasla">Başla</button></div>`;
+  $("linkBasla").onclick = () => {
+    if (!katilacak) { sunBasla(); return; }
+    const ad = adAl("katilAd"), kod = S.kod; if (!ad) return;
+    const anahtar = S.yeniAnahtar = S.yeniAnahtar || yeniAnahtar();
+    sunIste($("linkBasla"), async () => { sunKaydet(await iste("katil", { kod, ad, anahtar }), anahtar); return iste("basla", { kod, anahtar }); }, y => sunGoster(y, anahtar));
+  };
+}
+async function sunBasla() {
+  if (!S || !S.sun || S.basladi) return;
+  const bilet = sunBilet, anahtar = S.anahtar, d = $("linkBasla"); if (d) d.disabled = true;
+  try { const y = await iste("basla", kimlik()); if (bilet === sunBilet) sunGoster(y, anahtar); }
+  catch (h) { if (!h.kod) throw h; if (bilet === sunBilet) { sunHazir(); mesaj("Bağlantı kurulamadı, yeniden dene.", "kotu"); } }
+}
+// Hamle ve pes: internet anlık koparsa birkaç kez dener (sunucu aynı hamleyi iki kez saymaz)
+async function sunGonder(islem, veri, yeniden) {
+  const bilet = sunBilet, anahtar = S.anahtar, k = kimlik();
+  S.basladi = false; secili = null; clearInterval(zamanlayici); el.klavye.classList.add("kapali"); el.alt.innerHTML = "";
+  mesaj("Gönderiliyor…");
+  for (let i = 0; ; i++) {
+    try { const y = await iste(islem, { ...k, ...veri }); if (bilet !== sunBilet) return false; S.cizildi = false; sunGoster(y, anahtar); return true; }
+    catch (h) {
+      if (!h.kod) throw h; if (bilet !== sunBilet) return false;
+      if (["ag", "mesgul", "sunucu"].includes(h.kod)) {
+        if (i < 2) { mesaj("Bağlantı zayıf, yeniden deneniyor…"); await bekle(1500); if (bilet !== sunBilet) return false; continue; }
+        mesaj("Gönderilemedi.", "kotu"); altDugmeler(["Yeniden gönder", yeniden, "dolu"]); return false;
+      }
+      // Kabul edilmedi (örneğin iki sürümün kelimeleri farklı): sunucudaki hâle dön
+      S.cizildi = false; S.surum = 0; await sunSor(); if (bilet === sunBilet && S.durum === "oyun") mesaj("Bu hamle kabul edilmedi, başka kelime dene.", "kotu"); return false;
+    }
+  }
+}
+async function sunHamle(aday) {
+  const n = S.D.h.length;
+  if (!await sunGonder("hamle", { n, kelime: aday }, () => sunHamle(aday)) || S.durum === "bitti") return;
+  if (!S.katildi) birazdan(sunDavetKarti, 700);
+}
+async function sunPes(neden) {
+  const bos = komsular(S.kelime).filter(k => !S.kullanilan.has(k)), ip = bos.find(k => YAYGIN.has(k)) || bos[0];
+  if (await sunGonder("pes", { neden }, () => sunPes(neden))) { mesaj(`${neden === "sure" ? "Süren doldu." : "Pes ettin."} Olabilirdi: ${ip}`, "kotu"); birazdan(linkSonuc, 1800); }
+}
+function sunDavetKarti() {
+  if (!S || !S.sun || S.katildi) return;
+  paylasKarti("Arkadaşını çağır", "Bağlantıyı bir kez göndermen yeterli. Arkadaşın katılınca hamleler bu ekrana kendiliğinden gelir.",
+    `${S.D.o[0]} seni harf kapan oynamaya çağırıyor! Bir harfi değiştir, yeni kelime bul. Bulamayan kaybeder.\n${linkAdres()}#oyun=${S.kod}`);
+}
+function sunRovansDaveti(rakip) {
+  kartAc(`<h2>${kacir(rakip)} rövanş istiyor</h2><p>İlk hamleyi ${kacir(rakip)} yapacak.</p>
+    <div class="alt-dugmeler"><button class="btn dolu" id="rovans">Oyna</button><button class="btn ince" id="kapat">Şimdi değil</button></div>`);
+  $("rovans").onclick = sunRovans; $("kapat").onclick = kartKapat;
+}
+function sunRovans() {
+  const anahtar = S.anahtar, k = kimlik();
+  sunIste($("rovans"), () => iste("rovans", k), y => { temizle(); sunGoster(y, anahtar); acilisDonusu(); });
+}
+
+// ================= ARKADAŞLA: KODLA EŞLEŞME =================
+// Kod bir kez verilir, veren onaylar. Sonra oyunlar listeden açılır; her arkadaşlığın kendi anahtarı var.
+const DOST_SINIRI = 20, esYaz = k => (k.slice(0, 3) + "-" + k.slice(3)).toUpperCase();
+let dostSoruldu = new Set(), dostBasla = 0; // onay penceresi kendiliğinden bir kez açılır
+const dostlar = () => kayit.anahtarlar("a:").map(k => ({ kod: k.slice(2), ...kayit.oku(k) })).filter(x => x.anahtar);
+function dostKaydet(y, anahtar) {
+  const eski = kayit.oku("a:" + y.kod) || {};
+  kayit.yaz("a:" + y.kod, { zaman: Date.now(), ...eski, anahtar, ben: y.ben, ad: y.ad, durum: y.durum, es: y.es, oyun: y.oyun ? y.oyun.kod : y.oyun === null ? null : eski.oyun });
+}
+function dostListesi() {
+  const kutu = $("dostListesi"), oyun = x => x.oyun && kayit.oku("s:" + x.oyun);
+  const liste = dostlar().filter(x => x.durum !== "bekliyor").map(x => {
+    const o = oyun(x), suren = o && !o.e, sende = suren && o.sira === o.ben, onay = x.durum === "istek" && x.ben === 0;
+    return { ...x, onay, dikkat: sende || onay, yazi: onay ? "Eşleşmek istiyor" : x.durum === "istek" ? "Onay bekleniyor" : sende ? "Sıra sende" : suren ? "Sıra arkadaşında" : "Oyna" };
+  }).sort((a, b) => (b.dikkat - a.dikkat) || a.zaman - b.zaman);
+  kutu.innerHTML = "";
+  for (const x of liste) {
+    const s = document.createElement("div"); s.className = "satir";
+    s.innerHTML = `<button class="${x.dikkat ? "sende" : ""}"><span>${kacir(x.ad)}</span><small>${x.yazi}</small></button><button class="sil" aria-label="${kacir(x.ad)} arkadaşını sil">✕</button>`;
+    const [ac, sil] = s.children;
+    ac.onclick = () => { if (x.onay) dostOnayKarti(x); else if (x.durum === "tamam") dostOyna(x, ac); };
+    sil.onclick = () => dostSilKarti(x);
+    kutu.appendChild(s);
+  }
+}
+function dostDolu() {
+  if (dostlar().filter(x => x.durum !== "bekliyor").length < DOST_SINIRI) return false;
+  kartAc(`<h2>Listen dolu</h2><p>En çok ${DOST_SINIRI} arkadaş ekleyebilirsin. Yeni biri için listeden birini sil.</p><div class="alt-dugmeler"><button class="btn dolu" id="kapat">Tamam</button></div>`);
+  $("kapat").onclick = kartKapat; return true;
+}
+function dostKodum() {
+  const ad = adAl("benimAd"); if (!ad || dostDolu()) return;
+  const eski = dostlar().find(x => x.durum === "bekliyor" && Date.now() - x.zaman < 23 * 3600000); // aynı kod geçerliyken yenisi açılmaz
+  if (eski && eski.benimAd === ad) { dostKodKarti(eski.es); return; }
+  const anahtar = yeniAnahtar();
+  sunIste($("esVer"), () => iste("dost_kur", { ad, anahtar }), y => {
+    $("esVer").disabled = false;
+    if (eski) { kayit.sil("a:" + eski.kod); iste("dost_sil", { kod: eski.kod, anahtar: eski.anahtar }).catch(() => {}); } // adı değişti
+    dostKaydet(y, anahtar); kayit.yaz("a:" + y.kod, { ...kayit.oku("a:" + y.kod), benimAd: ad });
+    dostKodKarti(y.es); dostBasla = Date.now(); dostYokla();
+  });
+}
+function dostKodKarti(es) {
+  const metin = `Harf Kapan'da eşleşelim! Kodum: ${esYaz(es)}\n${linkAdres()}#es=${es}`;
+  kartAc(`<h2>Eşleşme kodun</h2><p>Arkadaşın bu kodu kendi oyununda Arkadaşla ekranına yazsın. Yazınca sana sorulur. Kod bir kişilik ve 24 saat geçerli.</p>
+    <div class="es-kod" id="esKodum">${esYaz(es)}</div>
+    <div class="alt-dugmeler">${YEREL_PAYLAS ? `<button class="btn dolu" id="gonder">Gönder</button>` : `<button class="btn dolu" id="panoya">Kopyala</button>`}<button class="btn ince" id="kapat">Kapat</button></div>`);
+  if (YEREL_PAYLAS) $("gonder").onclick = () => YEREL_PAYLAS.share({ text: metin, dialogTitle: "Eşleşme kodun" }).catch(() => {});
+  else $("panoya").onclick = () => panoya(metin, $("panoya"), "Kopyala");
+  $("kapat").onclick = kartKapat;
+}
+let dostDeneme = null; // yanıt yolda kaybolursa aynı anahtarla yeniden denenir
+function dostIste() {
+  const es = $("esKod").value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (es.length !== 6) { $("esKod").focus(); sunHataKarti({ kod: "es" }); return; }
+  if (dostlar().some(x => x.es === es)) { sunHataKarti({ kod: "kendin" }); return; }
+  const ad = adAl("benimAd"); if (!ad || dostDolu()) return;
+  if (!dostDeneme || dostDeneme.es !== es) dostDeneme = { es, anahtar: yeniAnahtar() };
+  const anahtar = dostDeneme.anahtar;
+  sunIste($("esGir"), () => iste("dost_iste", { es, ad, anahtar }), y => {
+    $("esGir").disabled = false; $("esKod").value = ""; dostKaydet(y, anahtar); lobiListesi(); dostBasla = Date.now(); dostYokla();
+    kartAc(`<h2>İstek gitti</h2><p>${kacir(y.ad)} onaylayınca listende "Oyna" yazar.</p><div class="alt-dugmeler"><button class="btn dolu" id="kapat">Tamam</button></div>`);
+    $("kapat").onclick = kartKapat;
+  });
+}
+function dostOnayKarti(x) {
+  dostSoruldu.add(x.kod);
+  kartAc(`<h2>${kacir(x.ad)} seninle eşleşmek istiyor</h2><p>Kabul edersen ikiniz de istediğiniz zaman birbirinize oyun açabilirsiniz. Tanımıyorsan reddet.</p>
+    <div class="alt-dugmeler"><button class="btn dolu" id="kabul">Kabul et</button><button class="btn ince" id="ret">Reddet</button></div>`);
+  const k = { kod: x.kod, anahtar: x.anahtar };
+  $("kabul").onclick = () => sunIste($("kabul"), () => iste("dost_kabul", k), y => { dostKaydet(y, x.anahtar); kartKapat(); lobiListesi(); dostYokla(); });
+  $("ret").onclick = () => dostSil(x, $("ret"));
+}
+function dostSilKarti(x) {
+  kartAc(`<h2>${kacir(x.ad)} silinsin mi?</h2><p>İkinizin listesinden de çıkar. Süren oyununuz silinmez. Yeniden oynamak için tekrar eşleşmeniz gerekir.</p>
+    <div class="alt-dugmeler"><button class="btn dolu" id="sil">Sil</button><button class="btn ince" id="kapat">Vazgeç</button></div>`);
+  $("sil").onclick = () => dostSil(x, $("sil")); $("kapat").onclick = kartKapat;
+}
+function dostSil(x, dugme) {
+  sunIste(dugme, () => iste("dost_sil", { kod: x.kod, anahtar: x.anahtar }), () => { kayit.sil("a:" + x.kod); kartKapat(); lobiListesi(); });
+}
+function dostOyna(x, dugme) {
+  sunIste(dugme, () => iste("dost_oyun", { kod: x.kod, anahtar: x.anahtar, harf: harfSayisi }).catch(h => { throw h.kod === "yok" ? Object.assign(h, { kod: "dost" }) : h; }),
+    y => { kayit.yaz("a:" + x.kod, { ...x, oyun: y.kod }); temizle(); sunGoster(y, x.anahtar); if (!y.h.length) acilisDonusu(); });
+}
+async function dostYenile() {
+  if (!sunucu()) return;
+  dostBasla = Date.now(); await dostSor();
+}
+async function dostSor() {
+  clearTimeout(sunZaman);
+  const liste = dostlar().sort((a, b) => (a.durum === "bekliyor") - (b.durum === "bekliyor") || b.zaman - a.zaman).slice(0, DOST_SINIRI); if (!liste.length) return;
+  const bilet = sunBilet; let y;
+  try { y = await iste("dost_liste", { dostlar: liste.map(({ kod, anahtar }) => ({ kod, anahtar })) }); } catch (h) { if (!h.kod) throw h; if (bilet === sunBilet) dostYokla(); return; }
+  if (bilet !== sunBilet) return;
+  let onay = null, olmadi = null;
+  for (const o of y.dostlar) {
+    const x = kayit.oku("a:" + o.kod); if (!x) continue; // bu arada silindi
+    if (o.hata) { if (o.hata === "yok") { kayit.sil("a:" + o.kod); if (x.durum === "istek" && x.ben === 1) olmadi = x; } continue; }
+    if (x.durum === "tamam" && o.durum === "istek") continue; // onaydan önce yola çıkmış yanıt
+    dostKaydet(o, x.anahtar);
+    if (o.oyun) { const eski = kayit.oku("s:" + o.oyun.kod); sunKaydet(o.oyun, x.anahtar, eski ? eski.zaman : undefined); }
+    if (o.durum === "istek" && o.ben === 0 && !dostSoruldu.has(o.kod)) onay = { kod: o.kod, ...kayit.oku("a:" + o.kod) };
+  }
+  if (el.lobi.hidden) return;
+  lobiListesi();
+  // Açık pencerenin üstüne yazma; kendi kod penceresi açıksa yerini onay alır
+  if (onay && (!el.perde.classList.contains("acik") || $("esKodum"))) dostOnayKarti(onay);
+  else if (olmadi && !el.perde.classList.contains("acik")) {
+    kartAc(`<h2>Eşleşme olmadı</h2><p>${kacir(olmadi.ad)} isteği onaylamadı ya da süresi geçti.</p><div class="alt-dugmeler"><button class="btn dolu" id="kapat">Tamam</button></div>`);
+    $("kapat").onclick = kartKapat;
+  }
+  dostYokla();
+}
+// Ana ekran açıkken eşleşmeyi ve yeni oyunları izler; uzun sessizlikte seyrekleşir
+function dostYokla() {
+  clearTimeout(sunZaman);
+  const l = dostlar(); if (el.lobi.hidden || document.hidden || !l.length) return;
+  const sessiz = Date.now() - dostBasla;
+  sunZaman = setTimeout(dostSor, sessiz > 600000 ? 30000 : l.some(x => x.durum !== "tamam") ? 3000 : 10000);
 }
 
 // ================= AYNI TELEFONDA / BİLGİSAYARA KARŞI =================
@@ -1037,7 +1398,7 @@ function panoya(metin, dugme, yazi) {
     try { document.execCommand("copy"); } catch {} t.remove(); bitti(); };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(metin).then(bitti, yedek); else yedek();
 }
-function temizle() { clearInterval(zamanlayici); clearTimeout(botBekleme); clearTimeout(sonraZaman); secili = null; kartKapat(); el.mesaj.textContent = ""; }
+function temizle() { sunBilet++; clearTimeout(sunZaman); clearInterval(zamanlayici); clearTimeout(botBekleme); clearTimeout(sonraZaman); secili = null; kartKapat(); el.mesaj.textContent = ""; }
 function navIsaretle() { document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.mod === aktifMod)); }
 function modSec(mod) {
   aktifMod = mod; $("harfler").hidden = false; navIsaretle();
@@ -1052,7 +1413,7 @@ $("ad").innerHTML = [..."harf kapan"].map((h, i) => h === " " ? "<i></i>" : `<sp
 klavyeCiz();
 harfleriCiz();
 // Adreste gelen bir düello hamlesi varsa onunla, yoksa bugünün bulmacasıyla aç
-function adresiAc() { const kod = mesajdanKod(location.hash); if (kod) linkAc(kod); return !!kod; }
+function adresiAc() { return metniAc(location.hash); }
 window.addEventListener("hashchange", adresiAc);
 gun = bugunNo();
 if (!adresiAc()) gunlukBaslat(gun);
