@@ -23,13 +23,13 @@
 <h2>Kısaca</h2>
 <ul>
   <li>Hesap açman, e-posta ya da telefon numarası vermen gerekmez.</li>
-  <li>Günün bulmacası, bilgisayara karşı ve aynı telefonda oyunların yalnızca cihazında kalır.</li>
+  <li>Günün bulmacası, bilgisayara karşı ve aynı telefonda oyunların yalnızca cihazında kalır. Lige kendin katılırsan puan getiren oyunların sunucumuza gelir, takma adın ve puanın herkese görünür.</li>
   <li>Uzaktaki arkadaşınla düello yaparsan yazdığın ad ve hamlelerin sunucumuza gelir. Oyunlar son hamleden 30 gün sonra, arkadaş eşleşmeleri 180 gün oyun açılmazsa silinir.</li>
   <li>Reklam, analiz ve takip aracı yok. Verilerini satmayız.</li>
 </ul>
 
 <h2>Cihazında saklananlar</h2>
-<p>Bulmaca sonuçların, yarım kalan oyunların, seçtiğin harf sayısı, düello için yazdığın ad ve düellolarını ve arkadaş listeni yeniden açmaya yarayan rastgele anahtarlar cihazında durur. Uygulamayı ya da tarayıcının site verilerini silersen bunlar da silinir ve süren düellolarına dönemezsin. Telefonunun yedekleme özelliği açıksa bu bilgiler senin kendi yedeğine de girebilir; biz o yedeği göremeyiz.</p>
+<p>Bulmaca sonuçların, günlük serin, ayarların, yarım kalan oyunların, seçtiğin harf sayısı, düello ve lig için yazdığın adlar, lige gönderilmeyi bekleyen oyunların ve düellolarını, lig kaydını ve arkadaş listeni yeniden açmaya yarayan rastgele anahtarlar cihazında durur. Uygulamayı ya da tarayıcının site verilerini silersen bunlar da silinir ve süren düellolarına dönemezsin. Telefonunun yedekleme özelliği açıksa bu bilgiler senin kendi yedeğine de girebilir; biz o yedeği göremeyiz.</p>
 
 <h2>Uzaktan düelloda sunucuya gelenler</h2>
 <ul>
@@ -41,8 +41,16 @@
 </ul>
 <p>Bu bilgileri yalnızca düelloyu oynatmak ve kötüye kullanımı önlemek için kullanırız.</p>
 
+<h2>Lige katılırsan sunucuya gelenler</h2>
+<p>Lig isteğe bağlıdır. "Katıl"a basmadan hiçbir lig bilgisi gönderilmez. Katılınca şunlar gelir:</p>
+<ul>
+  <li><b>Takma adın:</b> en çok 12 harf. Herkes görür; gerçek adını yazma.</li>
+  <li><b>Puan getiren oyunların:</b> günün bulmacasında ve bilgisayara karşı oynadığın kelimeler ile biten düelloların. Katılmadan önceki son 7 günden bekleyenler de gider. Puanı hesaplarız; bulmaca ve bilgisayar oyunlarının kelimelerini saklamayız, yalnızca puanı ve aynı oyunu iki kez saymamaya yarayan bir işareti saklarız.</li>
+  <li><b>Lig anahtarının ve IP adresinin özeti:</b> düellodaki gibi, puanın senin olduğunu anlamak ve aşırı isteği önlemek için.</li>
+</ul>
+
 <h2>Kimler görür?</h2>
-<p>Adını ve hamlelerini rakibin görür. Gönderdiğin davet mesajında adın yazar; eşleşme kodunu ya da mesajdaki bağlantıyı kullanan kişi de adını hemen görür. Bu yüzden kodu tanıdığın kişilere ver. Arkadaş olmanız ve oyunun açılması için senin onayın gerekir. Genel bir sıralama ya da herkese açık bir oyuncu listesi yoktur.</p>
+<p>Adını ve hamlelerini rakibin görür. Gönderdiğin davet mesajında adın yazar; eşleşme kodunu ya da mesajdaki bağlantıyı kullanan kişi de adını hemen görür. Bu yüzden kodu tanıdığın kişilere ver. Arkadaş olmanız ve oyunun açılması için senin onayın gerekir. Lige katılırsan takma adını, haftalık puanını ve sıranı oyunu açan herkes görür; katılmazsan hiçbir listede görünmezsin.</p>
 <p>Düello sunucumuz Cloudflare üzerinde çalışır; veritabanı Avrupa Birliği'nde durur. Cloudflare merkezi ABD'de olan bir şirkettir ve istekler dünyadaki farklı veri merkezlerinden geçebilir; yani düello bilgilerin yurt dışında işlenir. Ayrıntılar <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare gizlilik bildiriminde</a>. Oyunun web sürümü GitHub Pages'te yayınlanır. Her web sitesinde olduğu gibi bu firmalar bağlantı sırasında IP adresini görebilir ve kendi kayıtlarında tutabilir. GitHub yurt dışındadır; ayrıntılar <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildiriminde</a>.</p>
 <p>Bir sonucu ya da daveti paylaştığında metni hangi uygulamayla kime göndereceğini sen seçersin. WhatsApp gibi uygulamaların kendi gizlilik kuralları geçerlidir.</p>
 
@@ -50,19 +58,20 @@
 <ul>
   <li>Düello kaydı ve içindeki adlar: son hamleden 30 gün sonra, en geç ertesi günkü temizlikte silinir.</li>
   <li>Arkadaş eşleşmesi: listenden sildiğinde hemen, 180 gün hiç oyun açılmazsa ertesi günkü temizlikte silinir. Kullanılmayan kod 24 saat, onaylanmayan istek 7 gün geçerlidir; süresi dolunca aynı temizlikte silinir.</li>
+  <li>Lig adı ve puanları: "Ligden çık" dediğinde hemen; yoksa hafta bittikten yaklaşık 5 hafta sonra silinir.</li>
   <li>IP adresinin özeti: en geç iki gün içinde silinir.</li>
   <li>Veritabanının geri yükleme yedeği: Cloudflare'da 7 gün. Silinen bir oyun bu süre boyunca yedekte kalabilir.</li>
   <li>Cloudflare'ın kendi bağlantı kayıtları: süresini Cloudflare belirler. Biz istek kaydı tutmayız.</li>
 </ul>
 
 <h2>Oyununu daha erken sildirmek</h2>
-<p>Arkadaşını listenden sildiğinde eşleşmeniz hemen silinir. Süren ya da biten bir oyunu sildirmek için iki oyuncunun oyunda yazdığı adları, başlangıç kelimesini ve oynadığınız günü <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a> adresine gönder. Hesap olmadığı için oyununu ancak bunlarla bulabiliriz. Oyunun sana ait olduğunu anlamak için kısa bir soru sorabiliriz. Oyun iki kişilik olduğundan silinince rakibin de o oyunu açamaz.</p>
+<p>Ayarlar'daki "Kayıtlarımı sil" cihazındaki kayıtları ve varsa lig kaydını hemen siler; sunucudaki düello kayıtları yukarıdaki süreler dolunca silinir. Lig ekranındaki "Ligden çık" düğmesi yalnızca lig adını ve puanlarını siler. Arkadaşını listenden sildiğinde eşleşmeniz hemen silinir. Süren ya da biten bir oyunu sildirmek için iki oyuncunun oyunda yazdığı adları, başlangıç kelimesini ve oynadığınız günü <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a> adresine gönder. Hesap olmadığı için oyununu ancak bunlarla bulabiliriz. Oyunun sana ait olduğunu anlamak için kısa bir soru sorabiliriz. Oyun iki kişilik olduğundan silinince rakibin de o oyunu açamaz.</p>
 
 <h2>Çocuklar</h2>
 <p>Oyunda sohbet yoktur ve yaş sormayız. Çocuklar gerçek adları yerine takma ad kullanmalı, bağlantıyı yalnızca tanıdıklarına göndermelidir. Bir çocuğun bilgisinin silinmesini isteyen veliler bize yazabilir.</p>
 
 <h2>Hukuki sebep ve hakların (KVKK)</h2>
-<p>Düello verilerini, istediğin hizmeti verebilmek için (KVKK m. 5/2-c); IP özetini, sunucuyu kötüye kullanıma karşı korumaktaki meşru menfaatimiz için (KVKK m. 5/2-f) işleriz. Veriler, oyuna yazdıkların ve oyunla sunucu arasındaki bağlantı yoluyla, otomatik olarak toplanır.</p>
+<p>Düello ve lig verilerini, istediğin hizmeti verebilmek için (KVKK m. 5/2-c); IP özetini, sunucuyu kötüye kullanıma karşı korumaktaki meşru menfaatimiz için (KVKK m. 5/2-f) işleriz. Veriler, oyuna yazdıkların ve oyunla sunucu arasındaki bağlantı yoluyla, otomatik olarak toplanır.</p>
 <p>KVKK'nın 11. maddesine göre verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, kimlere aktarıldığını bilme, düzeltilmesini ya da silinmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, yalnızca otomatik analizle çıkan aleyhine sonuca itiraz etme ve zararının giderilmesini isteme haklarına sahipsin. Başvurunu <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a> adresine yapabilirsin; en geç 30 gün içinde yanıtlarız. Yanıtımız seni tatmin etmezse Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsin.</p>
 
 <h2>Değişiklikler</h2>
@@ -76,7 +85,8 @@
 <p>No account, e-mail or phone number is needed. There are no ads, analytics or tracking tools, and we do not sell data.</p>
 <p><b>On your device:</b> puzzle results, unfinished games, settings, the name you type and random keys that reopen your duels. They are removed when you delete the app or the site data. Your phone's own backup may include them.</p>
 <p><b>Remote duels:</b> our server stores the name you type (up to 12 characters, a nickname is fine), the words played, move times, the result, and a hash of a random game key. If you pair with a friend by code, we also store both names, a short-lived pairing code and your latest game together; pairing needs the code owner's approval. When you start a game or use a pairing code we also store a hash of your IP address to prevent abuse. Your opponent can see your name; so can anyone who receives your invite message or uses your pairing code or link.</p>
-<p><b>Hosting:</b> our duel server runs on Cloudflare, a US-based company; the database is kept in the European Union, and requests may pass through its data centres in other countries. The web version is served by GitHub Pages. These providers may see and log your IP address.</p>
+<p><b>League (optional):</b> nothing is sent until you join. After that our server receives your nickname, the words of your daily puzzle and computer games (including those from the last 7 days waiting on your device) and references to your finished duels, works out the points, and keeps your nickname, points, a marker that stops a game counting twice, and a hash of a random league key. Your nickname, weekly points and rank are visible to everyone who opens the game. "Ligden çık" (leave the league) deletes them at once; otherwise they are deleted about 5 weeks after the week ends.</p>
+<p><b>Hosting:</b> our duel and league server runs on Cloudflare, a US-based company; the database is kept in the European Union, and requests may pass through its data centres in other countries. The web version is served by GitHub Pages. These providers may see and log your IP address.</p>
 <p><b>Retention:</b> duels are deleted 30 days after the last move, at the latest in the next day's clean-up; friend pairings when either of you removes them or after 180 days without a new game; unused pairing codes expire after 24 hours and unanswered requests after 7 days; IP hashes within two days. Database recovery backups are kept for 7 days. We do not keep request logs; Cloudflare sets the retention of its own connection logs.</p>
 <p><b>Your choices:</b> to delete a duel earlier, or for any privacy request, write to <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a> and include both player names as typed in the game, the starting word and the day you played.</p>
 </div>
