@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harf Kapan · Gizlilik Politikası</title>
-<!-- Sunucusuz sürüm (1.4) için. Sunuculu düello açılırken yerine docs/gizlilik-politikasi.html geçer
-     ve Play Console'daki Veri güvenliği formu yeniden doldurulur. -->
+<!-- Yayındaki metnin aslı; siteye araclar/siteye-kopyala.py kopyalar. Değişince iki yerdeki tarih de değişir.
+     Sunucu Cloudflare'dan taşınırsa barındırma ve saklama bölümleri güncellenir. -->
 <style>
   body{margin:0;background:#f5efe3;color:#2b2633;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   main{max-width:680px;margin:0 auto;padding:32px 20px 64px}
@@ -18,40 +18,67 @@
 <body>
 <main>
 <h1>Harf Kapan · Gizlilik Politikası</h1>
-<p class="meta">Metin sürümü: 1 Ocak 2027 · Sorumlu: Korhan Onat ÖRS (Mutuko Games) · İletişim: <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a></p>
+<p class="meta">Metin sürümü: 2 Ocak 2027 · Veri sorumlusu: Korhan Onat ÖRS (Mutuko Games) · İletişim: <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a></p>
 
 <h2>Kısaca</h2>
 <ul>
   <li>Hesap açman, e-posta ya da telefon numarası vermen gerekmez.</li>
-  <li>Oyun bize hiçbir bilgi göndermez; oyun sunucumuz yok.</li>
-  <li>Reklam, analiz ve takip aracı yok.</li>
+  <li>Günün bulmacası, bilgisayara karşı ve aynı telefonda oyunların yalnızca cihazında kalır.</li>
+  <li>Uzaktaki arkadaşınla düello yaparsan yazdığın ad ve hamlelerin sunucumuza gelir. Oyunlar son hamleden 30 gün sonra, arkadaş eşleşmeleri 180 gün oyun açılmazsa silinir.</li>
+  <li>Reklam, analiz ve takip aracı yok. Verilerini satmayız.</li>
 </ul>
 
 <h2>Cihazında saklananlar</h2>
-<p>Bulmaca sonuçların, yarım kalan oyunların, seçtiğin harf sayısı, düello için yazdığın ad ve düelloların yalnızca cihazında durur. Uygulamayı ya da tarayıcının site verilerini silersen bunlar da silinir. Telefonunun yedekleme özelliği açıksa bu bilgiler senin kendi yedeğine de girebilir; biz o yedeği göremeyiz.</p>
+<p>Bulmaca sonuçların, yarım kalan oyunların, seçtiğin harf sayısı, düello için yazdığın ad ve düellolarını ve arkadaş listeni yeniden açmaya yarayan rastgele anahtarlar cihazında durur. Uygulamayı ya da tarayıcının site verilerini silersen bunlar da silinir ve süren düellolarına dönemezsin. Telefonunun yedekleme özelliği açıksa bu bilgiler senin kendi yedeğine de girebilir; biz o yedeği göremeyiz.</p>
 
-<h2>Uzaktaki arkadaşınla düello</h2>
-<p>Hamleni gönderdiğinde hazırlanan mesajda yazdığın ad ve oyunun kelimeleri, süreleri ve sonucu bulunur. Mesajı hangi uygulamayla kime göndereceğini sen seçersin; mesaj bizden geçmez. Mesajı alan kişi bu bilgileri görebilir. Gerçek adın yerine takma ad yazabilirsin. WhatsApp gibi uygulamaların kendi gizlilik kuralları geçerlidir.</p>
+<h2>Uzaktan düelloda sunucuya gelenler</h2>
+<ul>
+  <li><b>Yazdığın ad:</b> en çok 12 harf. Gerçek adın olması gerekmez, takma ad yazabilirsin.</li>
+  <li><b>Oyun kaydı:</b> kelimeler, hamle süreleri, sıranın kimde olduğu ve sonuç.</li>
+  <li><b>Arkadaş eşleşmesi:</b> kodla eşleşirsen ikinizin yazdığı ad, aranızdaki son oyun ve kısa süreli eşleşme kodu.</li>
+  <li><b>Oyun anahtarının özeti:</b> hamlenin gerçekten senden geldiğini anlamak için. Anahtar rastgele üretilir, kimliğini göstermez.</li>
+  <li><b>IP adresinin özeti:</b> yeni oyun açarken ya da eşleşme kodu alıp yazarken, kısa sürede aşırı istek gönderilmesini önlemek için. Veritabanımıza adresin kendisini değil, karıştırılmış bir özetini yazarız.</li>
+</ul>
+<p>Bu bilgileri yalnızca düelloyu oynatmak ve kötüye kullanımı önlemek için kullanırız.</p>
 
-<h2>Oyunun web sürümü</h2>
-<p>Web sürümü ve bu sayfa GitHub Pages'te yayınlanır. Her web sitesinde olduğu gibi GitHub, sayfa açılırken IP adresini görebilir ve kendi kayıtlarında tutabilir; ayrıntılar <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildiriminde</a>. Telefon uygulaması oynarken bu sayfaları açmaz.</p>
+<h2>Kimler görür?</h2>
+<p>Adını ve hamlelerini rakibin görür. Gönderdiğin davet mesajında adın yazar; eşleşme kodunu ya da mesajdaki bağlantıyı kullanan kişi de adını hemen görür. Bu yüzden kodu tanıdığın kişilere ver. Arkadaş olmanız ve oyunun açılması için senin onayın gerekir. Genel bir sıralama ya da herkese açık bir oyuncu listesi yoktur.</p>
+<p>Düello sunucumuz Cloudflare üzerinde çalışır; veritabanı Avrupa Birliği'nde durur. Cloudflare merkezi ABD'de olan bir şirkettir ve istekler dünyadaki farklı veri merkezlerinden geçebilir; yani düello bilgilerin yurt dışında işlenir. Ayrıntılar <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare gizlilik bildiriminde</a>. Oyunun web sürümü GitHub Pages'te yayınlanır. Her web sitesinde olduğu gibi bu firmalar bağlantı sırasında IP adresini görebilir ve kendi kayıtlarında tutabilir. GitHub yurt dışındadır; ayrıntılar <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildiriminde</a>.</p>
+<p>Bir sonucu ya da daveti paylaştığında metni hangi uygulamayla kime göndereceğini sen seçersin. WhatsApp gibi uygulamaların kendi gizlilik kuralları geçerlidir.</p>
+
+<h2>Ne kadar saklarız?</h2>
+<ul>
+  <li>Düello kaydı ve içindeki adlar: son hamleden 30 gün sonra, en geç ertesi günkü temizlikte silinir.</li>
+  <li>Arkadaş eşleşmesi: listenden sildiğinde hemen, 180 gün hiç oyun açılmazsa ertesi günkü temizlikte silinir. Kullanılmayan kod 24 saat, onaylanmayan istek 7 gün geçerlidir; süresi dolunca aynı temizlikte silinir.</li>
+  <li>IP adresinin özeti: en geç iki gün içinde silinir.</li>
+  <li>Veritabanının geri yükleme yedeği: Cloudflare'da 7 gün. Silinen bir oyun bu süre boyunca yedekte kalabilir.</li>
+  <li>Cloudflare'ın kendi bağlantı kayıtları: süresini Cloudflare belirler. Biz istek kaydı tutmayız.</li>
+</ul>
+
+<h2>Oyununu daha erken sildirmek</h2>
+<p>Arkadaşını listenden sildiğinde eşleşmeniz hemen silinir. Süren ya da biten bir oyunu sildirmek için iki oyuncunun oyunda yazdığı adları, başlangıç kelimesini ve oynadığınız günü <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a> adresine gönder. Hesap olmadığı için oyununu ancak bunlarla bulabiliriz. Oyunun sana ait olduğunu anlamak için kısa bir soru sorabiliriz. Oyun iki kişilik olduğundan silinince rakibin de o oyunu açamaz.</p>
 
 <h2>Çocuklar</h2>
-<p>Oyunda sohbet yoktur ve yaş sormayız. Çocuklar gerçek adları yerine takma ad kullanmalı, düello mesajını yalnızca tanıdıklarına göndermelidir.</p>
+<p>Oyunda sohbet yoktur ve yaş sormayız. Çocuklar gerçek adları yerine takma ad kullanmalı, bağlantıyı yalnızca tanıdıklarına göndermelidir. Bir çocuğun bilgisinin silinmesini isteyen veliler bize yazabilir.</p>
 
-<h2>Sorular ve değişiklikler</h2>
-<p>Bizde sana ait oyun verisi olmadığı için silinecek bir kayıt da yoktur. Soruların için <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a> adresine yazabilirsin. Veri toplayan yeni bir özellik eklersek bu metni önceden güncelleriz ve üstteki tarih değişir.</p>
+<h2>Hukuki sebep ve hakların (KVKK)</h2>
+<p>Düello verilerini, istediğin hizmeti verebilmek için (KVKK m. 5/2-c); IP özetini, sunucuyu kötüye kullanıma karşı korumaktaki meşru menfaatimiz için (KVKK m. 5/2-f) işleriz. Veriler, oyuna yazdıkların ve oyunla sunucu arasındaki bağlantı yoluyla, otomatik olarak toplanır.</p>
+<p>KVKK'nın 11. maddesine göre verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, kimlere aktarıldığını bilme, düzeltilmesini ya da silinmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, yalnızca otomatik analizle çıkan aleyhine sonuca itiraz etme ve zararının giderilmesini isteme haklarına sahipsin. Başvurunu <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a> adresine yapabilirsin; en geç 30 gün içinde yanıtlarız. Yanıtımız seni tatmin etmezse Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsin.</p>
+
+<h2>Değişiklikler</h2>
+<p>Bildirim, hesap ya da analiz gibi yeni bir özellik eklersek bu metni önceden güncelleriz ve üstteki tarih değişir.</p>
 
 <hr>
 
 <div lang="en">
 <h1 style="font-size:23px">Harf Kapan · Privacy Policy</h1>
-<p class="meta">Version: 1 January 2027 · Responsible: Korhan Onat ÖRS (Mutuko Games) · Contact: <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a></p>
-<p>No account is needed. The game sends no information to us: there is no game server, and there are no ads, analytics or tracking tools.</p>
-<p><b>On your device:</b> puzzle results, unfinished games, settings, the name you type and your duels. They are removed when you delete the app or the site data. Your phone's own backup may include them.</p>
-<p><b>Remote duels:</b> each move is a message that you send yourself with an app of your choice. It contains the name you typed (a nickname is fine), the words, move times and result, and whoever receives it can read them. It does not pass through us.</p>
-<p><b>Web version:</b> it is served by GitHub Pages, which may see and log your IP address. The phone app does not load these pages during play.</p>
-<p>Questions: <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a></p>
+<p class="meta">Version: 2 January 2027 · Controller: Korhan Onat ÖRS (Mutuko Games) · Contact: <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a></p>
+<p>No account, e-mail or phone number is needed. There are no ads, analytics or tracking tools, and we do not sell data.</p>
+<p><b>On your device:</b> puzzle results, unfinished games, settings, the name you type and random keys that reopen your duels. They are removed when you delete the app or the site data. Your phone's own backup may include them.</p>
+<p><b>Remote duels:</b> our server stores the name you type (up to 12 characters, a nickname is fine), the words played, move times, the result, and a hash of a random game key. If you pair with a friend by code, we also store both names, a short-lived pairing code and your latest game together; pairing needs the code owner's approval. When you start a game or use a pairing code we also store a hash of your IP address to prevent abuse. Your opponent can see your name; so can anyone who receives your invite message or uses your pairing code or link.</p>
+<p><b>Hosting:</b> our duel server runs on Cloudflare, a US-based company; the database is kept in the European Union, and requests may pass through its data centres in other countries. The web version is served by GitHub Pages. These providers may see and log your IP address.</p>
+<p><b>Retention:</b> duels are deleted 30 days after the last move, at the latest in the next day's clean-up; friend pairings when either of you removes them or after 180 days without a new game; unused pairing codes expire after 24 hours and unanswered requests after 7 days; IP hashes within two days. Database recovery backups are kept for 7 days. We do not keep request logs; Cloudflare sets the retention of its own connection logs.</p>
+<p><b>Your choices:</b> to delete a duel earlier, or for any privacy request, write to <a href="mailto:destek@mutukogames.com">destek@mutukogames.com</a> and include both player names as typed in the game, the starting word and the day you played.</p>
 </div>
 </main>
 </body>

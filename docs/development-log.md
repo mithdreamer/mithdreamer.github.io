@@ -4,6 +4,12 @@ Bu dosya commit sirasinda staged degisikliklere gore otomatik guncellenir.
 
 <!-- AUTOLOG:START -->
 
+<!-- AUTOLOG:6387f67e802f -->
+## 2027-01-02 16:15 - 02c1225 sonrasi
+- Branch: `main`
+- Guncellendi: `games/harfkapan/gizlilik.html`
+- Guncellendi: `games/harfkapan/index.html`
+
 <!-- AUTOLOG:9252bedb8e3b -->
 ## 2027-01-01 20:50 - b076825 sonrasi
 - Branch: `main`
